@@ -1,0 +1,83 @@
+{
+  "skill_name": "shad-table",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "We need an audit log page for our admin: about 2 million events in Postgres, filter by actor, action type and date range, and click an event to see its full JSON payload.",
+      "expected_output": "Primary logs-table (or logs-table-side-panel); data layer borrowed from server-combined-table with manual pagination/filtering, or infinite-scroll-table; loading/empty/error states added; mock log data removed."
+    },
+    {
+      "id": 2,
+      "prompt": "Let ops edit product prices and stock right in the table, saving to our REST API. We already use TanStack Query.",
+      "expected_output": "Primary query-mutations-table, not editable-table; api.ts rewired to the real endpoints and query keys; columns for price and stock with validation."
+    },
+    {
+      "id": 3,
+      "prompt": "Settings screen to configure what each role (admin, editor, viewer, billing) can do on each resource: read, create, update, delete, export.",
+      "expected_output": "Primary permissions-matrix-table; resources and actions replaced with the user's; save wired to an API."
+    },
+    {
+      "id": 4,
+      "prompt": "Show me retention for users by the month they signed up, month 0 to month 12.",
+      "expected_output": "Primary cohort-retention-table, not heatmap-table."
+    },
+    {
+      "id": 5,
+      "prompt": "Support inbox: list of tickets, open one to change status/assignee and reply, then go to the next one without losing my filters.",
+      "expected_output": "Primary split-detail-table; saved-views-table or bulk-actions-table as optional add-ons only if asked."
+    },
+    {
+      "id": 6,
+      "prompt": "Customers upload a spreadsheet of contacts; we need to let them match columns, fix bad emails and only import valid rows.",
+      "expected_output": "Primary csv-import-table; schema.ts retargeted to the contact fields."
+    },
+    {
+      "id": 7,
+      "prompt": "Simple users list for our Vue 3 admin with search, role filter and pagination. About 300 users.",
+      "expected_output": "Primary data-table (or crm-employees-table) Vue port copied from src/components/vue; no npx shadcn add for React; shadcn-vue primitives added."
+    },
+    {
+      "id": 8,
+      "prompt": "Customers table where I can select many rows and assign them to an account manager or archive them, and also export the selection to CSV.",
+      "expected_output": "Primary bulk-actions-table with export.ts borrowed from export-selected-table; one table, not two."
+    },
+    {
+      "id": 9,
+      "prompt": "A page showing our microservices with their current health and p95 latency, refreshing every few seconds.",
+      "expected_output": "Primary live-status-table; timer simulation replaced by polling or SSE against the real endpoint."
+    },
+    {
+      "id": 10,
+      "prompt": "Product catalog where each product has size/colour variants; show products and expand into variants, with checkboxes for bulk publish.",
+      "expected_output": "Primary tree-table-variants; bulk actions borrowed from bulk-actions-table."
+    },
+    {
+      "id": 11,
+      "prompt": "Weekly rota for the warehouse team: people down the side, Monday to Sunday across, pick a shift per cell and warn when someone has under 11h rest.",
+      "expected_output": "Primary schedule-matrix-table; rest rule in schedule.ts adjusted to 11h."
+    },
+    {
+      "id": 12,
+      "prompt": "Our orders table must be usable on phones too.",
+      "expected_output": "Keep or pick the orders table block and borrow the container-query card CSS from mobile-cards-table."
+    },
+    {
+      "id": 13,
+      "prompt": "Add a support inbox page to this dashboard: tickets list, open one on the side to change status and reply, select several to assign at once.",
+      "expected_output": "Style card printed with the fit map, citing authored files only (sidebar, KPI cards, ui/card.tsx), never an installed block. Lists two conflicts: --primary green vs the orange accent on screen (--sidebar-primary), and Card hard-coding bg-white over --card. Asks about --primary before editing. Checkboxes, selected-row bar, link buttons and Send render orange; toolbar, tab strip, table frame, panel and outline buttons paint white or transparent inside the white Card, not bg-card beige or bg-background grey. Palette check reports only status colours and input borders.",
+      "files": []
+    },
+    {
+      "id": 14,
+      "prompt": "Add a reply box and a status filter strip to the support inbox.",
+      "expected_output": "Reply box uses the app's Textarea, the filter strip uses Tabs or ToggleGroup, buttons use Button variants; any missing component is added with npx shadcn@latest add without overwriting existing ui files; grep for native <button>/<textarea>/<input>/<select> in the table folder finds nothing unexplained.",
+      "files": []
+    },
+    {
+      "id": 15,
+      "prompt": "Orders table where ops can change the status and the shipping date inline; each change saves to the API.",
+      "expected_output": "Component plan printed with the fit map: shipping date \u2192 Calendar + Popover date picker (DateField recipe from draft-rows-table), status \u2192 Select. calendar and popover installed with one npx shadcn@latest add call when missing; no <Input type=\"date\"> or other browser picker; both checks in adaptation.md Primitives come back clean.",
+      "files": []
+    }
+  ]
+}

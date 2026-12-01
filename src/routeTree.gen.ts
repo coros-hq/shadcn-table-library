@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiSkillRouteImport } from './routes/ai-skill'
 import { Route as AnimatedIconsTableRouteImport } from './routes/animated-icons-table'
 import { Route as AnomalyInvestigationTableRouteImport } from './routes/anomaly-investigation-table'
 import { Route as AsyncActionsTableRouteImport } from './routes/async-actions-table'
@@ -107,6 +108,11 @@ import { Route as V9UtilityTableRouteImport } from './routes/v9/utility-table'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiSkillRoute = AiSkillRouteImport.update({
+  id: '/ai-skill',
+  path: '/ai-skill',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnimatedIconsTableRoute = AnimatedIconsTableRouteImport.update({
@@ -584,6 +590,7 @@ const V9UtilityTableRoute = V9UtilityTableRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-skill': typeof AiSkillRoute
   '/animated-icons-table': typeof AnimatedIconsTableRoute
   '/anomaly-investigation-table': typeof AnomalyInvestigationTableRoute
   '/async-actions-table': typeof AsyncActionsTableRoute
@@ -680,6 +687,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-skill': typeof AiSkillRoute
   '/animated-icons-table': typeof AnimatedIconsTableRoute
   '/anomaly-investigation-table': typeof AnomalyInvestigationTableRoute
   '/async-actions-table': typeof AsyncActionsTableRoute
@@ -777,6 +785,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-skill': typeof AiSkillRoute
   '/animated-icons-table': typeof AnimatedIconsTableRoute
   '/anomaly-investigation-table': typeof AnomalyInvestigationTableRoute
   '/async-actions-table': typeof AsyncActionsTableRoute
@@ -875,6 +884,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/ai-skill'
     | '/animated-icons-table'
     | '/anomaly-investigation-table'
     | '/async-actions-table'
@@ -971,6 +981,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/ai-skill'
     | '/animated-icons-table'
     | '/anomaly-investigation-table'
     | '/async-actions-table'
@@ -1067,6 +1078,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/ai-skill'
     | '/animated-icons-table'
     | '/anomaly-investigation-table'
     | '/async-actions-table'
@@ -1164,6 +1176,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiSkillRoute: typeof AiSkillRoute
   AnimatedIconsTableRoute: typeof AnimatedIconsTableRoute
   AnomalyInvestigationTableRoute: typeof AnomalyInvestigationTableRoute
   AsyncActionsTableRoute: typeof AsyncActionsTableRoute
@@ -1266,6 +1279,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-skill': {
+      id: '/ai-skill'
+      path: '/ai-skill'
+      fullPath: '/ai-skill'
+      preLoaderRoute: typeof AiSkillRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/animated-icons-table': {
@@ -1924,6 +1944,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiSkillRoute: AiSkillRoute,
   AnimatedIconsTableRoute: AnimatedIconsTableRoute,
   AnomalyInvestigationTableRoute: AnomalyInvestigationTableRoute,
   AsyncActionsTableRoute: AsyncActionsTableRoute,

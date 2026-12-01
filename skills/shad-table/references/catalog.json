@@ -1,0 +1,2600 @@
+{
+  "site": "https://www.shad-table.dev",
+  "categories": {
+    "basics": "Basics",
+    "server": "Server data",
+    "filtering": "Filtering & views",
+    "hierarchy": "Hierarchy & structure",
+    "editing": "Editing & data entry",
+    "workflow": "Review & workflow",
+    "layout": "Layout & columns",
+    "live": "Live & animated",
+    "analytics": "Analytics & dashboards",
+    "export": "Export & selection",
+    "states": "States & responsive",
+    "theme": "Theme"
+  },
+  "items": [
+    {
+      "name": "data-table",
+      "title": "Data Table",
+      "category": "basics",
+      "description": "Sortable, filterable, paginated client-side table with a composable filter toolbar.",
+      "useWhen": "Generic list of records under a few thousand rows that needs sort, a search box, simple column filters and pagination. The default starting point.",
+      "avoidWhen": "Rows live on a server or exceed ~10k; use server-combined-table or infinite-scroll-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "sort",
+        "filter",
+        "paginate"
+      ],
+      "pairsWith": [
+        "empty-state-table",
+        "loading-state-table",
+        "error-state-table"
+      ],
+      "docs": "https://www.shad-table.dev/data-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/data-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/data-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/basic",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/basic",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/basic"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx",
+        "data-table-filter.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "select",
+        "input"
+      ]
+    },
+    {
+      "name": "server-pagination-table",
+      "title": "SSR Pagination Table",
+      "category": "server",
+      "description": "Only the current page's rows are sent to the browser; the URL is the source of truth and a route loader resolves the page server-side.",
+      "useWhen": "Large dataset where only paging happens on the server; URL holds the page.",
+      "avoidWhen": "Users also sort or filter; take server-combined-table instead.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": [
+        "paginate",
+        "url-state"
+      ],
+      "pairsWith": [
+        "loading-state-table",
+        "error-state-table"
+      ],
+      "docs": "https://www.shad-table.dev/server-table",
+      "docsV9": "https://www.shad-table.dev/v9/server-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/server-pagination-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/server-pagination-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/ssr/pagination-example",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/ssr/pagination-example",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/ssr/pagination-example"
+      },
+      "files": [
+        "data.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx",
+        "server-table.ts"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@tanstack/react-router",
+        "@tanstack/react-start",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "select"
+      ]
+    },
+    {
+      "name": "server-filter-table",
+      "title": "SSR Filter Table",
+      "category": "server",
+      "description": "Column filtering resolved on the server the same way SSR pagination resolves pages, with manualFiltering and a URL-driven filter state.",
+      "useWhen": "Server-side column filtering driven by URL state, no server sort.",
+      "avoidWhen": "Sort and paging are also needed; take server-combined-table.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": [
+        "filter",
+        "url-state"
+      ],
+      "pairsWith": [
+        "loading-state-table"
+      ],
+      "docs": "https://www.shad-table.dev/server-filter",
+      "docsV9": "https://www.shad-table.dev/v9/server-filter",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/server-filter-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/server-filter-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/ssr/filter-example",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/ssr/filter-example",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/ssr/filter-example"
+      },
+      "files": [
+        "data.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx",
+        "server-filter.ts"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@tanstack/react-router",
+        "@tanstack/react-start",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "select"
+      ]
+    },
+    {
+      "name": "server-combined-table",
+      "title": "SSR Sort + Filter + Pagination",
+      "category": "server",
+      "description": "Sorting, filtering, and pagination all resolved together on the server from one URL and one request, in that order — the way real dashboards actually work.",
+      "useWhen": "The real-world server table: sort, filter and paginate resolved in one request from one URL. Reference pattern whenever any other block must go server-side.",
+      "avoidWhen": "Not on TanStack Start/Router: keep its manual* table options and move the URL/loader wiring to the app's router or fetch layer.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": [
+        "sort",
+        "filter",
+        "paginate",
+        "url-state"
+      ],
+      "pairsWith": [
+        "loading-state-table",
+        "error-state-table",
+        "empty-state-table"
+      ],
+      "docs": "https://www.shad-table.dev/server-combined-table",
+      "docsV9": "https://www.shad-table.dev/v9/server-combined-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/server-combined-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/server-combined-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/ssr/combined-example",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/ssr/combined-example",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/ssr/combined-example"
+      },
+      "files": [
+        "data.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx",
+        "server-combined-table.ts"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@tanstack/react-router",
+        "@tanstack/react-start",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "select"
+      ]
+    },
+    {
+      "name": "deployments-table",
+      "title": "Deployments Table",
+      "category": "filtering",
+      "description": "Hosting-platform style deployment history with status and build time, branch and commit, search, and environment, status, branch, and date filters with faceted counts.",
+      "useWhen": "Event/history list (deploys, builds, runs, orders) with status badges and faceted multi-filters showing counts.",
+      "avoidWhen": "Each row needs a full detail view; consider logs-table or split-detail-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "sort",
+        "search",
+        "faceted-filter",
+        "date-filter"
+      ],
+      "pairsWith": [
+        "empty-state-table"
+      ],
+      "docs": "https://www.shad-table.dev/deployments-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/deployments-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/deployments-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/deployments",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/deployments",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/deployments"
+      },
+      "files": [
+        "data.ts",
+        "columns.tsx",
+        "faceted-filter.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "badge",
+        "input",
+        "select",
+        "popover",
+        "command"
+      ]
+    },
+    {
+      "name": "logs-table",
+      "title": "Logs Table",
+      "category": "filtering",
+      "description": "Observability-style log explorer with a date range picker, multi-select level, service, and status filters with live counts, highlighted search, and rows that expand into the full event.",
+      "useWhen": "Log or audit-event explorer: date range, multi-select level/service/status with live counts, highlighted search, rows expand into the full event.",
+      "avoidWhen": "Events have rich payloads users step through one after another; use logs-table-side-panel.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": [
+        "search",
+        "faceted-filter",
+        "date-filter",
+        "expand",
+        "highlight"
+      ],
+      "pairsWith": [
+        "infinite-scroll-table",
+        "server-combined-table"
+      ],
+      "docs": "https://www.shad-table.dev/logs-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/logs-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/logs-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/logs",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/logs",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/logs"
+      },
+      "files": [
+        "data.ts",
+        "columns.tsx",
+        "use-logs-table.ts",
+        "log-fields.tsx",
+        "faceted-filter.tsx",
+        "date-range-filter.tsx",
+        "toolbar.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "react-day-picker",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "badge",
+        "input",
+        "popover",
+        "command",
+        "calendar"
+      ]
+    },
+    {
+      "name": "logs-table-side-panel",
+      "title": "Logs Table — Side Panel",
+      "category": "filtering",
+      "description": "The logs explorer with a details panel on the right: click or arrow through events while the table hides columns to make room.",
+      "useWhen": "Log explorer where the user inspects events one by one in a right-hand panel with keyboard stepping.",
+      "avoidWhen": "The panel must edit the record; use split-detail-table.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": [
+        "search",
+        "faceted-filter",
+        "date-filter",
+        "side-panel",
+        "keyboard"
+      ],
+      "pairsWith": [
+        "infinite-scroll-table"
+      ],
+      "docs": "https://www.shad-table.dev/logs-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/logs-table-side-panel.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/logs-table-side-panel-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/logs",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/logs",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/logs"
+      },
+      "files": [
+        "data.ts",
+        "columns.tsx",
+        "use-logs-table.ts",
+        "log-fields.tsx",
+        "faceted-filter.tsx",
+        "date-range-filter.tsx",
+        "toolbar.tsx",
+        "side-panel-data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "react-day-picker",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "badge",
+        "input",
+        "popover",
+        "command",
+        "calendar"
+      ]
+    },
+    {
+      "name": "tree-table",
+      "title": "Tree Table",
+      "category": "hierarchy",
+      "description": "Hierarchical rows with expand/collapse, sorting, and search that keeps a matching row's ancestors visible.",
+      "useWhen": "Parent/child records of arbitrary depth (org chart, categories, accounts) with expand/collapse and search that keeps ancestors visible.",
+      "avoidWhen": "Children are a different entity with their own columns; use master-detail-table.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": [
+        "expand",
+        "sort",
+        "search"
+      ],
+      "pairsWith": [
+        "tree-table-selection",
+        "tree-table-reorder"
+      ],
+      "docs": "https://www.shad-table.dev/tree-table",
+      "docsV9": "https://www.shad-table.dev/v9/tree-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/tree",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/tree",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/tree"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "input"
+      ]
+    },
+    {
+      "name": "tree-table-variants",
+      "title": "Tree Table — Product Variants",
+      "category": "hierarchy",
+      "description": "A product catalog table where a Show variants link opens a bracketed group of variant rows, with selectable products and row actions.",
+      "useWhen": "Product catalog where a product opens a bracketed group of variant rows (size, colour), with selection and row actions.",
+      "avoidWhen": "Hierarchy is deeper than two levels; use tree-table.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": [
+        "expand",
+        "select",
+        "row-actions"
+      ],
+      "pairsWith": [
+        "bulk-actions-table"
+      ],
+      "docs": "https://www.shad-table.dev/tree-table",
+      "docsV9": "https://www.shad-table.dev/v9/tree-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-variants.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-variants-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/tree/variants",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/tree/variants",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/tree/variants"
+      },
+      "files": [
+        "data.ts",
+        "product-actions.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "checkbox"
+      ]
+    },
+    {
+      "name": "tree-table-detail-card",
+      "title": "Tree Table — Detail Card",
+      "category": "hierarchy",
+      "description": "Orders with one shipment each: clicking the child row opens a details card beside the table, which makes room for it.",
+      "useWhen": "Each parent has exactly one child record (order → shipment) and clicking it opens a detail card beside the table.",
+      "avoidWhen": "Parents have many children; use tree-table or master-detail-table.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": [
+        "expand",
+        "side-panel"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/tree-table",
+      "docsV9": "https://www.shad-table.dev/v9/tree-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-detail-card.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-detail-card-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/tree/detail",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/tree/detail",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/tree/detail"
+      },
+      "files": [
+        "data.ts",
+        "columns.tsx",
+        "shipment-card.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button"
+      ]
+    },
+    {
+      "name": "tree-table-selection",
+      "title": "Tree Table — Selection",
+      "category": "hierarchy",
+      "description": "Tree table with cascading checkbox selection and indeterminate state for partially-selected branches.",
+      "useWhen": "Hierarchical checkbox picking with cascading and indeterminate parents (folders, permissions groups, category pickers).",
+      "avoidWhen": "Selection is flat; use crm-employees-table or export-selected-table.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": [
+        "expand",
+        "select"
+      ],
+      "pairsWith": [
+        "bulk-actions-table"
+      ],
+      "docs": "https://www.shad-table.dev/tree-select",
+      "docsV9": "https://www.shad-table.dev/v9/tree-select",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-selection.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-selection-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/tree-select",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/tree-select",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/tree-select"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "checkbox"
+      ]
+    },
+    {
+      "name": "tree-table-reorder",
+      "title": "Tree Table — Reorder",
+      "category": "hierarchy",
+      "description": "Drag-handle row reordering scoped to siblings within the same parent, built on @dnd-kit/sortable.",
+      "useWhen": "Users reorder items within their own parent (menu builder, outline, nested priorities).",
+      "avoidWhen": "Rows are flat; use reorderable-table.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": [
+        "expand",
+        "reorder"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/tree-reorder",
+      "docsV9": "https://www.shad-table.dev/v9/tree-reorder",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-reorder.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-reorder-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/tree-reorder",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/tree-reorder",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/tree-reorder"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@dnd-kit/modifiers",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table"
+      ]
+    },
+    {
+      "name": "reorderable-table",
+      "title": "Reorderable Table",
+      "category": "layout",
+      "description": "Drag rows to reorder them, built on @dnd-kit/sortable.",
+      "useWhen": "Users set row order by drag (priorities, playlist, steps).",
+      "avoidWhen": "Rows are nested; use tree-table-reorder.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "reorder"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/reorder-table",
+      "docsV9": "https://www.shad-table.dev/v9/reorder-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/reorderable-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/reorderable-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/reorder",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/reorder",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/reorder"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@dnd-kit/modifiers",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table"
+      ]
+    },
+    {
+      "name": "resizable-reorderable-columns-table",
+      "title": "Resizable / Reorderable Columns",
+      "category": "layout",
+      "description": "Drag a header's grip to reorder columns, drag its edge to resize, with the resulting layout persisted to localStorage.",
+      "useWhen": "Users customize column width and order, persisted to localStorage.",
+      "avoidWhen": "Only freezing columns is needed; use column-pinning-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "column-resize",
+        "column-reorder",
+        "persist"
+      ],
+      "pairsWith": [
+        "column-pinning-table",
+        "saved-views-table"
+      ],
+      "docs": "https://www.shad-table.dev/resizable-table",
+      "docsV9": "https://www.shad-table.dev/v9/resizable-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/resizable-reorderable-columns-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/resizable-reorderable-columns-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/resizable-reorder",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/resizable-reorder",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/resizable-reorder"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@dnd-kit/core",
+        "@dnd-kit/sortable",
+        "@dnd-kit/utilities",
+        "@dnd-kit/modifiers",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button"
+      ]
+    },
+    {
+      "name": "column-pinning-table",
+      "title": "Column Pinning Table",
+      "category": "layout",
+      "description": "Excel/AG Grid-style column pinning — freeze columns to the left or right edge from a hover control in the header while the rest of the table scrolls underneath.",
+      "useWhen": "Wide tables where key columns stay frozen left/right while the rest scrolls horizontally.",
+      "avoidWhen": "Table fits the viewport; on phones use mobile-cards-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "column-pin",
+        "horizontal-scroll"
+      ],
+      "pairsWith": [
+        "resizable-reorderable-columns-table"
+      ],
+      "docs": "https://www.shad-table.dev/column-pinning-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/column-pinning-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/column-pinning-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/column-pinning",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/column-pinning",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/column-pinning"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "badge"
+      ]
+    },
+    {
+      "name": "grouped-table",
+      "title": "Grouped Table",
+      "category": "hierarchy",
+      "description": "Rows grouped by a column value with collapsible group headers and live subtotals via aggregationFn.",
+      "useWhen": "Flat rows bucketed by one column value with collapsible group headers and subtotals.",
+      "avoidWhen": "Users choose the row and column dimensions themselves; use pivot-table. Groups are dates on a ledger; use transactions-table.",
+      "dataShape": "grouped",
+      "dataSource": "client",
+      "interactions": [
+        "group",
+        "aggregate",
+        "expand"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/grouped-table",
+      "docsV9": "https://www.shad-table.dev/v9/grouped-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/grouped-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/grouped-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/grouped",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/grouped",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/grouped"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table"
+      ]
+    },
+    {
+      "name": "pivot-table",
+      "title": "Pivot Table",
+      "category": "hierarchy",
+      "description": "Dashboard-style analytics: pick which dimension becomes rows, which becomes columns, and how to aggregate (sum, average, count).",
+      "useWhen": "Ad-hoc analysis: user picks the row dimension, column dimension and aggregation (sum/avg/count).",
+      "avoidWhen": "Grouping is fixed; grouped-table is simpler.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": [
+        "pivot",
+        "aggregate"
+      ],
+      "pairsWith": [
+        "heatmap-table"
+      ],
+      "docs": "https://www.shad-table.dev/pivot-table",
+      "docsV9": "https://www.shad-table.dev/v9/pivot-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/pivot-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/pivot-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/pivot",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/pivot",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/pivot"
+      },
+      "files": [
+        "pivot.ts",
+        "data.ts",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "registryDependencies": [
+        "table",
+        "select"
+      ]
+    },
+    {
+      "name": "master-detail-table",
+      "title": "Master-Detail Table",
+      "category": "hierarchy",
+      "description": "Expand a row to reveal a nested sub-table detail panel, rendered as a full-width row beneath the row that owns it.",
+      "useWhen": "Expanding a row reveals a different related dataset as a nested sub-table (order → line items, customer → invoices).",
+      "avoidWhen": "The detail must be edited side by side with the list; use split-detail-table.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": [
+        "expand"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/master-detail",
+      "docsV9": "https://www.shad-table.dev/v9/master-detail",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/master-detail-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/master-detail-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/master-detail",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/master-detail",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/master-detail"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "order-detail.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table"
+      ]
+    },
+    {
+      "name": "editable-table",
+      "title": "Editable Table",
+      "category": "editing",
+      "description": "Inline cell editing with per-cell validation, optimistic updates against a simulated save, and single-step undo.",
+      "useWhen": "Inline cell editing with per-cell validation, optimistic save and undo, without a data-fetching library.",
+      "avoidWhen": "App uses TanStack Query; use query-mutations-table. Users need Excel keyboard/range behaviour; use spreadsheet-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "edit",
+        "validate",
+        "undo"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/editable-table",
+      "docsV9": "https://www.shad-table.dev/v9/editable-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/editable-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/editable-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/editable",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/editable",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/editable"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input"
+      ]
+    },
+    {
+      "name": "animated-icons-table",
+      "title": "Animated Icons Table",
+      "category": "live",
+      "description": "Row actions built with Iconimate animated icons (favorite, notify, archive, delete) that animate on hover, focus, and click instead of static glyphs.",
+      "useWhen": "Polished row actions (favorite, notify, archive, delete) with animated icons.",
+      "avoidWhen": "Actions call an API and must show pending/failed; use async-actions-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "row-actions",
+        "animation"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/animated-icons-table",
+      "docsV9": "https://www.shad-table.dev/v9/animated-icons-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/animated-icons-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/animated-icons-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/animated-icons",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/animated-icons",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/animated-icons"
+      },
+      "files": [
+        "animated-icon.ts",
+        "star-icon.tsx",
+        "bell-ringing-icon.tsx",
+        "archive-icon.tsx",
+        "trash-icon.tsx",
+        "arrows-clockwise-icon.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "motion"
+      ],
+      "registryDependencies": [
+        "table",
+        "button"
+      ]
+    },
+    {
+      "name": "async-actions-table",
+      "title": "Async Row Actions",
+      "category": "live",
+      "description": "Row actions with animated icons that reflect request state: sync spins while pending and becomes Retry on failure, archive offers Undo, and delete needs a confirming second click.",
+      "useWhen": "Row actions that hit an API and must show pending, failure with retry, undo, and confirm-on-delete.",
+      "avoidWhen": "The edits happen inside cells; use query-mutations-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "row-actions",
+        "retry",
+        "undo",
+        "confirm"
+      ],
+      "pairsWith": [
+        "query-mutations-table"
+      ],
+      "docs": "https://www.shad-table.dev/async-actions-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/async-actions-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/async-actions-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/async-actions",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/async-actions",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/async-actions"
+      },
+      "files": [
+        "animated-icon.ts",
+        "arrows-clockwise-icon.tsx",
+        "archive-icon.tsx",
+        "trash-icon.tsx",
+        "data.ts",
+        "action-buttons.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "motion"
+      ],
+      "registryDependencies": [
+        "table",
+        "button"
+      ]
+    },
+    {
+      "name": "infinite-scroll-table",
+      "title": "Infinite Scroll Table",
+      "category": "server",
+      "description": "A table that loads the next page as you scroll: an IntersectionObserver sentinel, a reusable cursor-based useInfiniteRows hook, skeleton loading rows, inline retry on errors, and a sticky header.",
+      "useWhen": "Long feeds loaded page by page as the user scrolls: cursor-based hook, skeleton rows, inline retry, sticky header.",
+      "avoidWhen": "Users need to jump to page N or know the total; use server-combined-table.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": [
+        "infinite-scroll",
+        "retry"
+      ],
+      "pairsWith": [
+        "logs-table",
+        "error-state-table"
+      ],
+      "docs": "https://www.shad-table.dev/infinite-scroll-table",
+      "docsV9": "https://www.shad-table.dev/v9/infinite-scroll-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/infinite-scroll-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/infinite-scroll-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/infinite-scroll",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/infinite-scroll",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/infinite-scroll"
+      },
+      "files": [
+        "data.ts",
+        "use-infinite-rows.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "skeleton"
+      ]
+    },
+    {
+      "name": "spreadsheet-table",
+      "title": "Excel-like Table",
+      "category": "editing",
+      "description": "A spreadsheet grid: A1 headers, keyboard navigation, range selection, type-to-edit, copy and paste, and a small formula engine (cell references, ranges, SUM, AVERAGE, MIN, MAX, COUNT).",
+      "useWhen": "Excel-like grid: A1 headers, arrow-key navigation, range selection, type-to-edit, copy/paste, simple formulas.",
+      "avoidWhen": "Rows are typed records with validation; use editable-table or draft-rows-table.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": [
+        "edit",
+        "keyboard",
+        "range-select",
+        "clipboard",
+        "formula"
+      ],
+      "pairsWith": [
+        "column-pinning-table"
+      ],
+      "docs": "https://www.shad-table.dev/spreadsheet-table",
+      "docsV9": "https://www.shad-table.dev/v9/spreadsheet-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/spreadsheet-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/spreadsheet-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/spreadsheet",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/spreadsheet",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/spreadsheet"
+      },
+      "files": [
+        "formula.ts",
+        "data.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "registryDependencies": [
+        "table"
+      ]
+    },
+    {
+      "name": "live-status-table",
+      "title": "Live Status Indicators",
+      "category": "live",
+      "description": "A service-health table whose status and latency columns update on their own on a timer, with a pulsing indicator for actively-monitored states and a Live/Paused toggle.",
+      "useWhen": "Service health / monitoring: status and latency update on a timer, pulsing indicators, Live/Paused toggle.",
+      "avoidWhen": "Rows are jobs with progress and retries; use job-queue-table.",
+      "dataShape": "flat",
+      "dataSource": "live",
+      "interactions": [
+        "realtime",
+        "pause"
+      ],
+      "pairsWith": [
+        "kpi-table"
+      ],
+      "docs": "https://www.shad-table.dev/live-status-table",
+      "docsV9": "https://www.shad-table.dev/v9/live-status-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/live-status-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/live-status-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/live-status",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/live-status",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/live-status"
+      },
+      "files": [
+        "status-indicator.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "registryDependencies": [
+        "table"
+      ]
+    },
+    {
+      "name": "kpi-table",
+      "title": "Summary / KPI Table",
+      "category": "analytics",
+      "description": "Compact metrics table with period-over-period change and a hand-rolled SVG sparkline per row.",
+      "useWhen": "Compact metric list with period-over-period change and a sparkline per row.",
+      "avoidWhen": "Metrics must be judged against expected ranges; use anomaly-investigation-table.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": [
+        "sparkline",
+        "delta"
+      ],
+      "pairsWith": [
+        "anomaly-investigation-table"
+      ],
+      "docs": "https://www.shad-table.dev/kpi-table",
+      "docsV9": "https://www.shad-table.dev/v9/kpi-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/kpi-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/kpi-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/kpi",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/kpi",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/kpi"
+      },
+      "files": [
+        "kpi.ts",
+        "sparkline.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table"
+      ]
+    },
+    {
+      "name": "comparison-table",
+      "title": "Comparison Table",
+      "category": "analytics",
+      "description": "Pricing plans as columns in an ordinary bordered table, with dynamically generated columns and the recommended plan tinted.",
+      "useWhen": "Entities as columns, features as rows (pricing plans, product comparison) with a highlighted recommended column.",
+      "avoidWhen": "Values are numeric intensities; use heatmap-table.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": [
+        "dynamic-columns"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/comparison-table",
+      "docsV9": "https://www.shad-table.dev/v9/comparison-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/comparison-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/comparison-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/comparison",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/comparison",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/comparison"
+      },
+      "files": [
+        "comparison.ts",
+        "data.ts",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button"
+      ]
+    },
+    {
+      "name": "heatmap-table",
+      "title": "Heatmap Table",
+      "category": "analytics",
+      "description": "Matrix data with cell background intensity mapped to value, normalized globally across the whole table.",
+      "useWhen": "Numeric matrix where colour intensity shows magnitude (hour × weekday, region × product).",
+      "avoidWhen": "Rows are signup cohorts over time; use cohort-retention-table.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": [
+        "color-scale"
+      ],
+      "pairsWith": [
+        "pivot-table"
+      ],
+      "docs": "https://www.shad-table.dev/heatmap-table",
+      "docsV9": "https://www.shad-table.dev/v9/heatmap-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/heatmap-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/heatmap-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/heatmap",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/heatmap",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/heatmap"
+      },
+      "files": [
+        "heatmap.ts",
+        "data.ts",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "registryDependencies": [
+        "table"
+      ]
+    },
+    {
+      "name": "conditional-formatting-table",
+      "title": "Conditional Formatting Table",
+      "category": "analytics",
+      "description": "Excel-style conditional formatting — a small rule engine highlights cells, colors text, and re-colors badges based on the whole row, not just one value.",
+      "useWhen": "Rule-driven highlighting of cells/badges based on the whole row (thresholds, SLAs, risk flags).",
+      "avoidWhen": "Also needs progress bars and trends; production-dashboard-table bundles them.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "rules",
+        "highlight"
+      ],
+      "pairsWith": [
+        "production-dashboard-table"
+      ],
+      "docs": "https://www.shad-table.dev/conditional-formatting-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/conditional-formatting-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/conditional-formatting-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/conditional-formatting",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/conditional-formatting",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/conditional-formatting"
+      },
+      "files": [
+        "rules.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge"
+      ]
+    },
+    {
+      "name": "production-dashboard-table",
+      "title": "Production Dashboard Table",
+      "category": "analytics",
+      "description": "A production-line status table combining conditional formatting, output/utilization progress bars, and 7-day trend sparklines on one realistic dataset.",
+      "useWhen": "Operational status board: conditional formatting, progress/utilization bars and 7-day trend sparklines together.",
+      "avoidWhen": "Only one of those features is needed; take the smaller block.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": [
+        "rules",
+        "sparkline",
+        "progress"
+      ],
+      "pairsWith": [
+        "live-status-table"
+      ],
+      "docs": "https://www.shad-table.dev/production-dashboard-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/production-dashboard-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/production-dashboard-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/production-dashboard",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/production-dashboard",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/production-dashboard"
+      },
+      "files": [
+        "rules.ts",
+        "progress-bar.tsx",
+        "sparkline.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge"
+      ]
+    },
+    {
+      "name": "crm-employees-table",
+      "title": "CRM Employees Table",
+      "category": "filtering",
+      "description": "A data-dense employee directory with stacked cells, status badges, performance bars, salary formatting, search, department and status filters, sorting, row selection and pagination.",
+      "useWhen": "Data-dense directory of people or entities with stacked avatar cells, status badges, progress bars, currency, single-select filters and row selection.",
+      "avoidWhen": "Filters need multiple values each; use crm-employees-multi-select-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "sort",
+        "search",
+        "filter",
+        "select",
+        "paginate"
+      ],
+      "pairsWith": [
+        "bulk-actions-table",
+        "export-selected-table"
+      ],
+      "docs": "https://www.shad-table.dev/crm-employees-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/crm-employees-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/crm-employees-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/crm-employees",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/crm-employees",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/crm-employees"
+      },
+      "files": [
+        "data.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "checkbox",
+        "input",
+        "select"
+      ]
+    },
+    {
+      "name": "crm-employees-multi-select-table",
+      "title": "CRM Employees Table (Multi-select Filters)",
+      "category": "filtering",
+      "description": "The CRM employees table with multi-select department and status filters, live option counts from the faceted model, a reset button, density toggle, search, sorting and pagination.",
+      "useWhen": "Same dense directory with multi-select faceted filters, live option counts, reset and density toggle.",
+      "avoidWhen": "A single value per filter is enough; crm-employees-table is lighter.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "sort",
+        "search",
+        "faceted-filter",
+        "density",
+        "paginate"
+      ],
+      "pairsWith": [
+        "saved-views-table"
+      ],
+      "docs": "https://www.shad-table.dev/crm-employees-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/crm-employees-multi-select-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/crm-employees-multi-select-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/crm-employees-multi",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/crm-employees-multi",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/crm-employees-multi"
+      },
+      "files": [
+        "data.ts",
+        "columns.tsx",
+        "multi-select-filter.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "checkbox",
+        "command",
+        "input",
+        "popover",
+        "select"
+      ]
+    },
+    {
+      "name": "loading-state-table",
+      "title": "Loading State Table",
+      "category": "states",
+      "description": "Skeleton placeholder rows that match the column layout for first loads, plus a dimmed refetch state that keeps existing rows on screen.",
+      "useWhen": "Skeleton rows matching the column layout on first load and dimmed rows during refetch. Pattern to fold into any async table.",
+      "avoidWhen": "Data is static and local.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": [
+        "loading"
+      ],
+      "pairsWith": [
+        "error-state-table",
+        "empty-state-table"
+      ],
+      "docs": "https://www.shad-table.dev/loading-state-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/loading-state-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/loading-state-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/loading-state",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/loading-state",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/loading-state"
+      },
+      "files": [
+        "data.ts",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "skeleton"
+      ]
+    },
+    {
+      "name": "empty-state-table",
+      "title": "Empty State Table",
+      "category": "states",
+      "description": "Reusable EmptyState component with a first-use state (call to action) and a no-results state (clear search) rendered inside the table body.",
+      "useWhen": "Reusable EmptyState: first-use call to action and no-results-with-clear-search, inside the table body.",
+      "avoidWhen": "Never; add to any table whose data can be empty.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "empty"
+      ],
+      "pairsWith": [
+        "loading-state-table",
+        "error-state-table"
+      ],
+      "docs": "https://www.shad-table.dev/empty-state-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/empty-state-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/empty-state-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/empty-state",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/empty-state",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/empty-state"
+      },
+      "files": [
+        "data.ts",
+        "empty-state.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "input"
+      ]
+    },
+    {
+      "name": "error-state-table",
+      "title": "Error State Table",
+      "category": "states",
+      "description": "Reusable ErrorState component with a panel variant for empty tables and a banner variant over stale rows, both with a retry button and retrying state.",
+      "useWhen": "Reusable ErrorState: panel when nothing loaded, banner over stale rows, retry with retrying state.",
+      "avoidWhen": "Data cannot fail to load.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": [
+        "error",
+        "retry"
+      ],
+      "pairsWith": [
+        "loading-state-table",
+        "empty-state-table"
+      ],
+      "docs": "https://www.shad-table.dev/error-state-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/error-state-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/error-state-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/error-state",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/error-state",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/error-state"
+      },
+      "files": [
+        "data.ts",
+        "error-state.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button"
+      ]
+    },
+    {
+      "name": "inventory-allocation-table",
+      "title": "Inventory Allocation Table",
+      "category": "editing",
+      "description": "Editable inventory grid with expandable batch allocation and live formula columns — reorder point, days of cover, and suggested PO recalculate on every edit, with FEFO auto-allocation.",
+      "useWhen": "Editable operational grid with derived formula columns that recalc on every edit and expandable sub-allocations (stock, budgets, capacity).",
+      "avoidWhen": "Free-form cells with user-written formulas; use spreadsheet-table.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": [
+        "edit",
+        "expand",
+        "formula"
+      ],
+      "pairsWith": [
+        "conditional-formatting-table"
+      ],
+      "docs": "https://www.shad-table.dev/inventory-allocation-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/inventory-allocation-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/inventory-allocation-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/inventory-allocation",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/inventory-allocation",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/inventory-allocation"
+      },
+      "files": [
+        "formulas.ts",
+        "editable-cell.tsx",
+        "columns.tsx",
+        "batch-detail.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "input"
+      ]
+    },
+    {
+      "name": "permissions-matrix-table",
+      "title": "Permissions Matrix Table",
+      "category": "editing",
+      "description": "Roles and access management grid: resources as rows, actions as columns, with inherited, required and unavailable checkbox states, tri-state group and column toggles, and unsaved-change tracking.",
+      "useWhen": "Roles/access grid: resources as rows, actions as columns, inherited/required/unavailable checkbox states, tri-state group toggles, unsaved changes.",
+      "avoidWhen": "Cells hold values other than on/off; use schedule-matrix-table.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": [
+        "select",
+        "group",
+        "batch-save"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/permissions-matrix-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/permissions-matrix-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/permissions-matrix-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/permissions-matrix",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/permissions-matrix",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/permissions-matrix"
+      },
+      "files": [
+        "data.ts",
+        "permissions.ts",
+        "permission-checkbox.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "checkbox",
+        "tooltip",
+        "button"
+      ]
+    },
+    {
+      "name": "csv-import-table",
+      "title": "CSV Import Review Table",
+      "category": "workflow",
+      "description": "Review a CSV before importing: map its columns to fields in the table header, highlight invalid cells, flag duplicate emails, fix rows inline or skip them, and import only the rows that are ready.",
+      "useWhen": "Import a CSV: map columns to fields in the header, highlight invalid cells, flag duplicates, fix or skip rows, import only valid rows.",
+      "avoidWhen": "Users type new rows by hand; use draft-rows-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "column-mapping",
+        "validate",
+        "edit",
+        "select"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/csv-import-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/csv-import-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/csv-import-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/csv-import",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/csv-import",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/csv-import"
+      },
+      "files": [
+        "schema.ts",
+        "csv.ts",
+        "review.ts",
+        "sample.ts",
+        "review-cell.tsx",
+        "mapping-select.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "checkbox",
+        "input",
+        "select",
+        "tooltip"
+      ]
+    },
+    {
+      "name": "change-review-table",
+      "title": "Diff / Change Review Table",
+      "category": "workflow",
+      "description": "Review a bulk update: products with changes are highlighted in the catalog, and each opens in a panel that slides into the table as a git-style diff to accept or reject, field by field or all at once.",
+      "useWhen": "Review a proposed bulk update as git-style field diffs; accept or reject per field or all.",
+      "avoidWhen": "Changes are applied directly; use editable-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "diff",
+        "side-panel",
+        "select",
+        "approve"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/change-review-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/change-review-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/change-review-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/change-review",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/change-review",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/change-review"
+      },
+      "files": [
+        "data.ts",
+        "diff.ts",
+        "diff-panel.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "checkbox"
+      ]
+    },
+    {
+      "name": "job-queue-table",
+      "title": "Job Queue Table",
+      "category": "workflow",
+      "description": "Background job queue with live progress, attempts and duration, automatic retries with backoff, expandable error history with stack traces, and retry or cancel per job.",
+      "useWhen": "Background jobs/tasks with live progress, attempts, backoff retries, expandable error history, retry/cancel per job.",
+      "avoidWhen": "Rows are services/health checks rather than jobs; use live-status-table.",
+      "dataShape": "flat",
+      "dataSource": "live",
+      "interactions": [
+        "realtime",
+        "expand",
+        "row-actions",
+        "retry"
+      ],
+      "pairsWith": [
+        "live-status-table"
+      ],
+      "docs": "https://www.shad-table.dev/job-queue-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/job-queue-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/job-queue-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/job-queue",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/job-queue",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/job-queue"
+      },
+      "files": [
+        "data.ts",
+        "queue.ts",
+        "columns.tsx",
+        "job-errors.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button"
+      ]
+    },
+    {
+      "name": "realtime-collab-table",
+      "title": "Realtime Collaborative Table",
+      "category": "editing",
+      "description": "Multiplayer table: other people's cursors and selected cells in their color, rows highlighted as their edits arrive live, cells locked while someone types, and a pause control.",
+      "useWhen": "Multiplayer editing: peer cursors and selections, live incoming edits highlighted, cells locked while someone types.",
+      "avoidWhen": "Single user; presence.ts is a simulation to replace with the app's socket/CRDT layer.",
+      "dataShape": "flat",
+      "dataSource": "live",
+      "interactions": [
+        "edit",
+        "presence",
+        "realtime"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/realtime-collab-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/realtime-collab-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/realtime-collab-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/realtime-collab",
+      "ports": {
+        "vue": null,
+        "svelte": null
+      },
+      "files": [
+        "data.ts",
+        "presence.ts",
+        "columns.tsx",
+        "cell-editor.tsx",
+        "peer-cursors.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "select"
+      ]
+    },
+    {
+      "name": "schedule-matrix-table",
+      "title": "Schedule Matrix Table",
+      "category": "editing",
+      "description": "Staff schedule with people as rows and days as columns: editable shift cells by click or keyboard, coverage per shift, rest-rule conflicts and hours against contract, with draft and publish.",
+      "useWhen": "People × days (or resources × slots) matrix with editable cells, coverage counts, rule conflicts, draft/publish.",
+      "avoidWhen": "Cells are booleans for access rules; use permissions-matrix-table.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": [
+        "edit",
+        "keyboard",
+        "validate",
+        "batch-save"
+      ],
+      "pairsWith": [
+        "column-pinning-table"
+      ],
+      "docs": "https://www.shad-table.dev/schedule-matrix-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/schedule-matrix-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/schedule-matrix-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/schedule-matrix",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/schedule-matrix",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/schedule-matrix"
+      },
+      "files": [
+        "data.ts",
+        "schedule.ts",
+        "shift-cell.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "popover"
+      ]
+    },
+    {
+      "name": "draft-rows-table",
+      "title": "Table with Draft Rows",
+      "category": "editing",
+      "description": "Add several rows inline as drafts, validate them as you type with errors shown once a field is left, flag likely duplicates, then save or discard the whole batch.",
+      "useWhen": "Quick batch entry: add several new rows inline, validate as you type, flag duplicates, then save or discard the batch.",
+      "avoidWhen": "Rows come from a file; use csv-import-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "create",
+        "validate",
+        "batch-save"
+      ],
+      "pairsWith": [
+        "query-mutations-table"
+      ],
+      "docs": "https://www.shad-table.dev/draft-rows-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/draft-rows-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/draft-rows-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/draft-rows",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/draft-rows",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/draft-rows"
+      },
+      "files": [
+        "data.ts",
+        "drafts.ts",
+        "pickers.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "select",
+        "popover",
+        "calendar"
+      ]
+    },
+    {
+      "name": "file-browser-table",
+      "title": "File Browser Table",
+      "category": "workflow",
+      "description": "Folders and files in a table: breadcrumb navigation with focus kept in place, folders sorted first, file selection with total size and bulk download or delete, and expandable file details.",
+      "useWhen": "Folders and files: breadcrumb navigation, folders first, selection with total size, bulk download/delete, expandable details.",
+      "avoidWhen": "Users need to see the whole tree at once; use tree-table.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": [
+        "navigate",
+        "select",
+        "bulk-actions",
+        "expand"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/file-browser-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/file-browser-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/file-browser-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/file-browser",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/file-browser",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/file-browser"
+      },
+      "files": [
+        "data.ts",
+        "files.ts",
+        "file-icon.tsx",
+        "file-details.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "checkbox"
+      ]
+    },
+    {
+      "name": "split-detail-table",
+      "title": "Table with Split Detail Panel",
+      "category": "workflow",
+      "description": "Support ticket queue where a ticket opens in a side panel that pushes the table aside: edit status, priority and assignee, reply, and step to the previous or next ticket while the table keeps its filter, sort, page and scroll.",
+      "useWhen": "Queue/inbox (tickets, leads, applications): a row opens a side panel that pushes the table aside to edit and reply, with prev/next while filters, sort, page and scroll persist.",
+      "avoidWhen": "Detail is read-only; logs-table-side-panel or master-detail-table are lighter.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "side-panel",
+        "edit",
+        "keyboard",
+        "sort",
+        "filter"
+      ],
+      "pairsWith": [
+        "saved-views-table",
+        "bulk-actions-table"
+      ],
+      "docs": "https://www.shad-table.dev/split-detail-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/split-detail-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/split-detail-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/split-detail",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/split-detail",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/split-detail"
+      },
+      "files": [
+        "data.ts",
+        "tickets.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "ticket-panel.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "label",
+        "select"
+      ]
+    },
+    {
+      "name": "saved-views-table",
+      "title": "Table with Saved Views",
+      "category": "filtering",
+      "description": "View tabs that each store filters, sort, visible columns and density, with unsaved-change markers, reset, save, and Save as view persisted to localStorage.",
+      "useWhen": "Power users switch between named views (filters, sort, visible columns, density) as tabs, like Linear or Airtable views.",
+      "avoidWhen": "Views must be shared across users; keep the UI and move views.ts persistence to the backend.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "sort",
+        "filter",
+        "column-visibility",
+        "density",
+        "persist"
+      ],
+      "pairsWith": [
+        "bulk-actions-table"
+      ],
+      "docs": "https://www.shad-table.dev/saved-views-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/saved-views-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/saved-views-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/saved-views",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/saved-views",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/saved-views"
+      },
+      "files": [
+        "data.ts",
+        "views.ts",
+        "columns.tsx",
+        "view-tabs.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "dropdown-menu",
+        "input",
+        "popover"
+      ]
+    },
+    {
+      "name": "query-mutations-table",
+      "title": "Table with TanStack Query Mutations",
+      "category": "editing",
+      "description": "Inline edits saved with TanStack Query: optimistic updates, per-row Saving… and error states, rollback with retry on failure, and cache invalidation once saves settle.",
+      "useWhen": "Inline edits persisted to an API via TanStack Query: optimistic update, per-row saving/error, rollback and retry, cache invalidation.",
+      "avoidWhen": "No TanStack Query in the app and none wanted; use editable-table.",
+      "dataShape": "flat",
+      "dataSource": "query",
+      "interactions": [
+        "edit",
+        "optimistic",
+        "retry"
+      ],
+      "pairsWith": [
+        "loading-state-table",
+        "error-state-table"
+      ],
+      "docs": "https://www.shad-table.dev/query-mutations-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/query-mutations-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/query-mutations-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/query-mutations",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/query-mutations",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/query-mutations"
+      },
+      "files": [
+        "data.ts",
+        "api.ts",
+        "use-projects.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@tanstack/react-query@^5",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "label",
+        "select",
+        "skeleton",
+        "switch"
+      ]
+    },
+    {
+      "name": "bulk-actions-table",
+      "title": "Table with Bulk Actions Bar",
+      "category": "workflow",
+      "description": "Select rows and a floating toolbar appears to assign, change status or delete them with undo, or to select every row matching the filter across pages.",
+      "useWhen": "Select rows and act on them together (assign, change status, delete with undo), including select-all-matching across pages.",
+      "avoidWhen": "The only bulk action is export; use export-selected-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "select",
+        "bulk-actions",
+        "undo"
+      ],
+      "pairsWith": [
+        "saved-views-table",
+        "export-selected-table"
+      ],
+      "docs": "https://www.shad-table.dev/bulk-actions-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/bulk-actions-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/bulk-actions-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/bulk-actions",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/bulk-actions",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/bulk-actions"
+      },
+      "files": [
+        "data.ts",
+        "selection.ts",
+        "columns.tsx",
+        "bulk-actions-bar.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "input"
+      ]
+    },
+    {
+      "name": "transactions-table",
+      "title": "Bank Transactions Table",
+      "category": "analytics",
+      "description": "A bank statement: transactions grouped by day with debit and credit columns, a running balance computed before filtering, and pending transactions kept out of the balance until they clear.",
+      "useWhen": "Bank statement / ledger: grouped by day, debit and credit columns, running balance computed before filtering, pending excluded.",
+      "avoidWhen": "No running balance; grouped-table is simpler.",
+      "dataShape": "ledger",
+      "dataSource": "client",
+      "interactions": [
+        "group",
+        "search",
+        "filter"
+      ],
+      "pairsWith": [
+        "export-config-table"
+      ],
+      "docs": "https://www.shad-table.dev/transactions-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/transactions-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/transactions-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/transactions",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/transactions",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/transactions"
+      },
+      "files": [
+        "data.ts",
+        "ledger.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "label",
+        "switch"
+      ]
+    },
+    {
+      "name": "cohort-retention-table",
+      "title": "Cohort Retention Table",
+      "category": "analytics",
+      "description": "Users grouped by signup month with retention for each month since: a one-hue heatmap, counts or percentages, a weighted average row, cohort highlighting, and months not reached yet kept distinct from real zeros.",
+      "useWhen": "Retention by signup cohort × months since: one-hue heatmap, counts/percent toggle, weighted average row.",
+      "avoidWhen": "Generic numeric matrix; use heatmap-table.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": [
+        "color-scale",
+        "toggle-units",
+        "highlight"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/cohort-retention-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/cohort-retention-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/cohort-retention-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/cohort-retention",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/cohort-retention",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/cohort-retention"
+      },
+      "files": [
+        "data.ts",
+        "cohorts.ts",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button"
+      ]
+    },
+    {
+      "name": "anomaly-investigation-table",
+      "title": "Anomaly Investigation Table",
+      "category": "analytics",
+      "description": "Metrics against their expected ranges with spikes and drops flagged by severity, a range bar per row, two weeks of history with a band chart on expand, spike/drop filters and a review queue.",
+      "useWhen": "Metrics against expected ranges with spikes/drops by severity, range bar, history band chart on expand, review queue.",
+      "avoidWhen": "Money lines where up can be good or bad; use anomaly-investigation-finance-table.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": [
+        "expand",
+        "filter",
+        "review-queue",
+        "chart"
+      ],
+      "pairsWith": [
+        "kpi-table"
+      ],
+      "docs": "https://www.shad-table.dev/anomaly-investigation-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/anomaly-investigation-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/anomaly-investigation-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/anomaly-investigation",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/anomaly-investigation",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/anomaly-investigation"
+      },
+      "files": [
+        "data.ts",
+        "anomalies.ts",
+        "history-chart.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "label",
+        "switch"
+      ]
+    },
+    {
+      "name": "anomaly-investigation-finance-table",
+      "title": "Anomaly Investigation Table (Finance)",
+      "category": "analytics",
+      "description": "The anomaly investigation table over a company's daily money in and out: spend, refunds, chargebacks, fees, collections, revenue and cash against expected ranges, read as better or worse per line, with history on expand and a review queue.",
+      "useWhen": "Finance anomaly review (spend, refunds, chargebacks, revenue, cash) read as better/worse per line.",
+      "avoidWhen": "Non-financial metrics; use anomaly-investigation-table.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": [
+        "expand",
+        "filter",
+        "review-queue",
+        "chart"
+      ],
+      "pairsWith": [
+        "transactions-table"
+      ],
+      "docs": "https://www.shad-table.dev/anomaly-investigation-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/anomaly-investigation-finance-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/anomaly-investigation-finance-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/anomaly-investigation",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/anomaly-investigation",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/anomaly-investigation"
+      },
+      "files": [
+        "data.ts",
+        "finance.ts",
+        "anomalies.ts",
+        "history-chart.tsx",
+        "columns.tsx",
+        "data-table.tsx",
+        "index.tsx",
+        "finance-demo.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "label",
+        "switch"
+      ]
+    },
+    {
+      "name": "density-export-table",
+      "title": "Density & Export",
+      "category": "export",
+      "description": "Compact/comfortable/spacious density toggle, CSV/Excel export, and a print-optimized PDF view via window.print().",
+      "useWhen": "Density toggle plus one-click CSV/Excel export and print-to-PDF of the current view.",
+      "avoidWhen": "Users choose columns or filters for the export; use export-config-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "density",
+        "export",
+        "print"
+      ],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/utility-table",
+      "docsV9": "https://www.shad-table.dev/v9/utility-table",
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/density-export-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/density-export-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/utility",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/utility",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/utility"
+      },
+      "files": [
+        "columns.tsx",
+        "export.ts",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "select"
+      ]
+    },
+    {
+      "name": "export-config-table",
+      "title": "Export Configuration",
+      "category": "export",
+      "description": "Export button opens a dialog to filter by status, region, and date, pick columns and CSV or Excel, with a live count of matching rows before download.",
+      "useWhen": "Export dialog: filter by status/region/date, pick columns and CSV or Excel, live count before download.",
+      "avoidWhen": "Exporting hand-picked rows; use export-selected-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "export",
+        "dialog"
+      ],
+      "pairsWith": [
+        "transactions-table"
+      ],
+      "docs": "https://www.shad-table.dev/export-config-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/export-config-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/export-config-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/export-config",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/export-config",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/export-config"
+      },
+      "files": [
+        "columns.tsx",
+        "data.ts",
+        "export.ts",
+        "export-config.ts",
+        "export-dialog.tsx",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "dialog",
+        "checkbox",
+        "label",
+        "select",
+        "badge"
+      ]
+    },
+    {
+      "name": "export-selected-table",
+      "title": "Export Selected Rows",
+      "category": "export",
+      "description": "Row checkboxes with selection that persists across pages, a page-level select-all plus a Select all shortcut, and CSV or Excel export of only the selected rows.",
+      "useWhen": "Checkbox selection that persists across pages, select-all, export only selected rows.",
+      "avoidWhen": "Selection drives actions other than export; use bulk-actions-table.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "select",
+        "export",
+        "paginate"
+      ],
+      "pairsWith": [
+        "bulk-actions-table"
+      ],
+      "docs": "https://www.shad-table.dev/export-selected-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/export-selected-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/export-selected-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/export-selected",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/export-selected",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/export-selected"
+      },
+      "files": [
+        "columns.tsx",
+        "data.ts",
+        "export.ts",
+        "data-table.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "checkbox",
+        "badge"
+      ]
+    },
+    {
+      "name": "mobile-cards-table",
+      "title": "Mobile Cards Table",
+      "category": "states",
+      "description": "Transforms into stacked, labeled cards below a container-query breakpoint using pure CSS display overrides on the same markup — no separate mobile component, no JS media query, no viewport dependency.",
+      "useWhen": "Table must work on phones: becomes labelled stacked cards below a container-query breakpoint, pure CSS, same markup.",
+      "avoidWhen": "Desktop-only dense grids (spreadsheet, matrices).",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "responsive"
+      ],
+      "pairsWith": [
+        "data-table"
+      ],
+      "docs": "https://www.shad-table.dev/mobile-cards-table",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/mobile-cards-table.json",
+        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/mobile-cards-table-v9.json"
+      },
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/mobile-cards",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/mobile-cards",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/mobile-cards"
+      },
+      "files": [
+        "columns.tsx",
+        "data-table.tsx",
+        "viewport-toggle.tsx",
+        "index.tsx"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3"
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "tabs"
+      ]
+    },
+    {
+      "name": "shadtable-theme",
+      "title": "ShadTable theme",
+      "category": "theme",
+      "description": "Optional. The look of shad-table.dev: grey surfaces, one orange for selection and the main action, and muted status colours.",
+      "useWhen": "Only when the user wants the shad-table.dev look. Otherwise the blocks inherit the app's shadcn theme.",
+      "avoidWhen": "The app has its own theme (almost always).",
+      "dataShape": "none",
+      "dataSource": "none",
+      "interactions": [],
+      "pairsWith": [],
+      "docs": "https://www.shad-table.dev/",
+      "docsV9": null,
+      "install": {
+        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/shadtable-theme.json",
+        "v9": null
+      },
+      "source": null,
+      "ports": {
+        "vue": null,
+        "svelte": null
+      },
+      "files": [],
+      "dependencies": [],
+      "registryDependencies": []
+    }
+  ],
+  "patterns": [
+    {
+      "name": "toolbar-filter-table",
+      "useWhen": "Simple filter row: dropdown selects plus search, applied immediately. The 80% filtering case.",
+      "docs": "https://www.shad-table.dev/toolbar-filter-table",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/toolbar-filter",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/toolbar-filter",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/toolbar-filter"
+      }
+    },
+    {
+      "name": "filter-state-shape-table",
+      "useWhen": "Normalized ActiveFilter[] as single source of truth for multi-select and date-range filters with a chips row.",
+      "docs": "https://www.shad-table.dev/filter-state-shape-table",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/filter-state-shape",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/filter-state-shape",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/filter-state-shape"
+      }
+    },
+    {
+      "name": "filter-toolbar-table",
+      "useWhen": "Config-driven filters generated from column.meta with operators (is, contains, between) and active-filter chips.",
+      "docs": "https://www.shad-table.dev/filter-toolbar-table",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/filter-toolbar",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/filter-toolbar",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/filter-toolbar"
+      }
+    },
+    {
+      "name": "params-filter-table",
+      "useWhen": "Filter state synced to URL search params (native or nuqs) so views are shareable and survive reload.",
+      "docs": "https://www.shad-table.dev/params-filter-table",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/params-filter",
+      "ports": {
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/params-filter",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/params-filter"
+      }
+    }
+  ]
+}

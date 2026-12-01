@@ -1,0 +1,638 @@
+{
+  "$comment": "Hand-maintained capability tags for every registry item. scripts/build-skill-catalog.mjs merges these with registry.json into references/catalog.{json,md} and fails if an item is missing here. Vocabulary: dataShape = flat | tree | grouped | matrix | time-series | ledger; dataSource = client | server | query | live; interactions from the list in references/decision-guide.md.",
+  "categories": {
+    "basics": "Basics",
+    "server": "Server data",
+    "filtering": "Filtering & views",
+    "hierarchy": "Hierarchy & structure",
+    "editing": "Editing & data entry",
+    "workflow": "Review & workflow",
+    "layout": "Layout & columns",
+    "live": "Live & animated",
+    "analytics": "Analytics & dashboards",
+    "export": "Export & selection",
+    "states": "States & responsive"
+  },
+  "items": {
+    "data-table": {
+      "category": "basics",
+      "page": "/data-table",
+      "useWhen": "Generic list of records under a few thousand rows that needs sort, a search box, simple column filters and pagination. The default starting point.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["sort", "filter", "paginate"],
+      "pairsWith": [
+        "empty-state-table",
+        "loading-state-table",
+        "error-state-table"
+      ],
+      "avoidWhen": "Rows live on a server or exceed ~10k; use server-combined-table or infinite-scroll-table."
+    },
+    "server-pagination-table": {
+      "category": "server",
+      "page": "/server-table",
+      "useWhen": "Large dataset where only paging happens on the server; URL holds the page.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": ["paginate", "url-state"],
+      "pairsWith": ["loading-state-table", "error-state-table"],
+      "avoidWhen": "Users also sort or filter; take server-combined-table instead."
+    },
+    "server-filter-table": {
+      "category": "server",
+      "page": "/server-filter",
+      "useWhen": "Server-side column filtering driven by URL state, no server sort.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": ["filter", "url-state"],
+      "pairsWith": ["loading-state-table"],
+      "avoidWhen": "Sort and paging are also needed; take server-combined-table."
+    },
+    "server-combined-table": {
+      "category": "server",
+      "page": "/server-combined-table",
+      "useWhen": "The real-world server table: sort, filter and paginate resolved in one request from one URL. Reference pattern whenever any other block must go server-side.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": ["sort", "filter", "paginate", "url-state"],
+      "pairsWith": [
+        "loading-state-table",
+        "error-state-table",
+        "empty-state-table"
+      ],
+      "avoidWhen": "Not on TanStack Start/Router: keep its manual* table options and move the URL/loader wiring to the app's router or fetch layer."
+    },
+    "deployments-table": {
+      "category": "filtering",
+      "page": "/deployments-table",
+      "useWhen": "Event/history list (deploys, builds, runs, orders) with status badges and faceted multi-filters showing counts.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["sort", "search", "faceted-filter", "date-filter"],
+      "pairsWith": ["empty-state-table"],
+      "avoidWhen": "Each row needs a full detail view; consider logs-table or split-detail-table."
+    },
+    "logs-table": {
+      "category": "filtering",
+      "page": "/logs-table",
+      "useWhen": "Log or audit-event explorer: date range, multi-select level/service/status with live counts, highlighted search, rows expand into the full event.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": [
+        "search",
+        "faceted-filter",
+        "date-filter",
+        "expand",
+        "highlight"
+      ],
+      "pairsWith": ["infinite-scroll-table", "server-combined-table"],
+      "avoidWhen": "Events have rich payloads users step through one after another; use logs-table-side-panel."
+    },
+    "logs-table-side-panel": {
+      "category": "filtering",
+      "page": "/logs-table",
+      "useWhen": "Log explorer where the user inspects events one by one in a right-hand panel with keyboard stepping.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": [
+        "search",
+        "faceted-filter",
+        "date-filter",
+        "side-panel",
+        "keyboard"
+      ],
+      "pairsWith": ["infinite-scroll-table"],
+      "avoidWhen": "The panel must edit the record; use split-detail-table."
+    },
+    "saved-views-table": {
+      "category": "filtering",
+      "page": "/saved-views-table",
+      "useWhen": "Power users switch between named views (filters, sort, visible columns, density) as tabs, like Linear or Airtable views.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "sort",
+        "filter",
+        "column-visibility",
+        "density",
+        "persist"
+      ],
+      "pairsWith": ["bulk-actions-table"],
+      "avoidWhen": "Views must be shared across users; keep the UI and move views.ts persistence to the backend."
+    },
+    "crm-employees-table": {
+      "category": "filtering",
+      "page": "/crm-employees-table",
+      "useWhen": "Data-dense directory of people or entities with stacked avatar cells, status badges, progress bars, currency, single-select filters and row selection.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["sort", "search", "filter", "select", "paginate"],
+      "pairsWith": ["bulk-actions-table", "export-selected-table"],
+      "avoidWhen": "Filters need multiple values each; use crm-employees-multi-select-table."
+    },
+    "crm-employees-multi-select-table": {
+      "category": "filtering",
+      "page": "/crm-employees-table",
+      "useWhen": "Same dense directory with multi-select faceted filters, live option counts, reset and density toggle.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": [
+        "sort",
+        "search",
+        "faceted-filter",
+        "density",
+        "paginate"
+      ],
+      "pairsWith": ["saved-views-table"],
+      "avoidWhen": "A single value per filter is enough; crm-employees-table is lighter."
+    },
+    "tree-table": {
+      "category": "hierarchy",
+      "page": "/tree-table",
+      "useWhen": "Parent/child records of arbitrary depth (org chart, categories, accounts) with expand/collapse and search that keeps ancestors visible.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": ["expand", "sort", "search"],
+      "pairsWith": ["tree-table-selection", "tree-table-reorder"],
+      "avoidWhen": "Children are a different entity with their own columns; use master-detail-table."
+    },
+    "tree-table-variants": {
+      "category": "hierarchy",
+      "page": "/tree-table",
+      "useWhen": "Product catalog where a product opens a bracketed group of variant rows (size, colour), with selection and row actions.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": ["expand", "select", "row-actions"],
+      "pairsWith": ["bulk-actions-table"],
+      "avoidWhen": "Hierarchy is deeper than two levels; use tree-table."
+    },
+    "tree-table-detail-card": {
+      "category": "hierarchy",
+      "page": "/tree-table",
+      "useWhen": "Each parent has exactly one child record (order → shipment) and clicking it opens a detail card beside the table.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": ["expand", "side-panel"],
+      "pairsWith": [],
+      "avoidWhen": "Parents have many children; use tree-table or master-detail-table."
+    },
+    "tree-table-selection": {
+      "category": "hierarchy",
+      "page": "/tree-select",
+      "useWhen": "Hierarchical checkbox picking with cascading and indeterminate parents (folders, permissions groups, category pickers).",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": ["expand", "select"],
+      "pairsWith": ["bulk-actions-table"],
+      "avoidWhen": "Selection is flat; use crm-employees-table or export-selected-table."
+    },
+    "tree-table-reorder": {
+      "category": "hierarchy",
+      "page": "/tree-reorder",
+      "useWhen": "Users reorder items within their own parent (menu builder, outline, nested priorities).",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": ["expand", "reorder"],
+      "pairsWith": [],
+      "avoidWhen": "Rows are flat; use reorderable-table."
+    },
+    "grouped-table": {
+      "category": "hierarchy",
+      "page": "/grouped-table",
+      "useWhen": "Flat rows bucketed by one column value with collapsible group headers and subtotals.",
+      "dataShape": "grouped",
+      "dataSource": "client",
+      "interactions": ["group", "aggregate", "expand"],
+      "pairsWith": [],
+      "avoidWhen": "Users choose the row and column dimensions themselves; use pivot-table. Groups are dates on a ledger; use transactions-table."
+    },
+    "pivot-table": {
+      "category": "hierarchy",
+      "page": "/pivot-table",
+      "useWhen": "Ad-hoc analysis: user picks the row dimension, column dimension and aggregation (sum/avg/count).",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": ["pivot", "aggregate"],
+      "pairsWith": ["heatmap-table"],
+      "avoidWhen": "Grouping is fixed; grouped-table is simpler."
+    },
+    "master-detail-table": {
+      "category": "hierarchy",
+      "page": "/master-detail",
+      "useWhen": "Expanding a row reveals a different related dataset as a nested sub-table (order → line items, customer → invoices).",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": ["expand"],
+      "pairsWith": [],
+      "avoidWhen": "The detail must be edited side by side with the list; use split-detail-table."
+    },
+    "editable-table": {
+      "category": "editing",
+      "page": "/editable-table",
+      "useWhen": "Inline cell editing with per-cell validation, optimistic save and undo, without a data-fetching library.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["edit", "validate", "undo"],
+      "pairsWith": [],
+      "avoidWhen": "App uses TanStack Query; use query-mutations-table. Users need Excel keyboard/range behaviour; use spreadsheet-table."
+    },
+    "query-mutations-table": {
+      "category": "editing",
+      "page": "/query-mutations-table",
+      "useWhen": "Inline edits persisted to an API via TanStack Query: optimistic update, per-row saving/error, rollback and retry, cache invalidation.",
+      "dataShape": "flat",
+      "dataSource": "query",
+      "interactions": ["edit", "optimistic", "retry"],
+      "pairsWith": ["loading-state-table", "error-state-table"],
+      "avoidWhen": "No TanStack Query in the app and none wanted; use editable-table."
+    },
+    "spreadsheet-table": {
+      "category": "editing",
+      "page": "/spreadsheet-table",
+      "useWhen": "Excel-like grid: A1 headers, arrow-key navigation, range selection, type-to-edit, copy/paste, simple formulas.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": [
+        "edit",
+        "keyboard",
+        "range-select",
+        "clipboard",
+        "formula"
+      ],
+      "pairsWith": ["column-pinning-table"],
+      "avoidWhen": "Rows are typed records with validation; use editable-table or draft-rows-table."
+    },
+    "draft-rows-table": {
+      "category": "editing",
+      "page": "/draft-rows-table",
+      "useWhen": "Quick batch entry: add several new rows inline, validate as you type, flag duplicates, then save or discard the batch.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["create", "validate", "batch-save"],
+      "pairsWith": ["query-mutations-table"],
+      "avoidWhen": "Rows come from a file; use csv-import-table."
+    },
+    "inventory-allocation-table": {
+      "category": "editing",
+      "page": "/inventory-allocation-table",
+      "useWhen": "Editable operational grid with derived formula columns that recalc on every edit and expandable sub-allocations (stock, budgets, capacity).",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": ["edit", "expand", "formula"],
+      "pairsWith": ["conditional-formatting-table"],
+      "avoidWhen": "Free-form cells with user-written formulas; use spreadsheet-table."
+    },
+    "schedule-matrix-table": {
+      "category": "editing",
+      "page": "/schedule-matrix-table",
+      "useWhen": "People × days (or resources × slots) matrix with editable cells, coverage counts, rule conflicts, draft/publish.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": ["edit", "keyboard", "validate", "batch-save"],
+      "pairsWith": ["column-pinning-table"],
+      "avoidWhen": "Cells are booleans for access rules; use permissions-matrix-table."
+    },
+    "permissions-matrix-table": {
+      "category": "editing",
+      "page": "/permissions-matrix-table",
+      "useWhen": "Roles/access grid: resources as rows, actions as columns, inherited/required/unavailable checkbox states, tri-state group toggles, unsaved changes.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": ["select", "group", "batch-save"],
+      "pairsWith": [],
+      "avoidWhen": "Cells hold values other than on/off; use schedule-matrix-table."
+    },
+    "realtime-collab-table": {
+      "category": "editing",
+      "page": "/realtime-collab-table",
+      "useWhen": "Multiplayer editing: peer cursors and selections, live incoming edits highlighted, cells locked while someone types.",
+      "dataShape": "flat",
+      "dataSource": "live",
+      "interactions": ["edit", "presence", "realtime"],
+      "pairsWith": [],
+      "avoidWhen": "Single user; presence.ts is a simulation to replace with the app's socket/CRDT layer."
+    },
+    "csv-import-table": {
+      "category": "workflow",
+      "page": "/csv-import-table",
+      "useWhen": "Import a CSV: map columns to fields in the header, highlight invalid cells, flag duplicates, fix or skip rows, import only valid rows.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["column-mapping", "validate", "edit", "select"],
+      "pairsWith": [],
+      "avoidWhen": "Users type new rows by hand; use draft-rows-table."
+    },
+    "change-review-table": {
+      "category": "workflow",
+      "page": "/change-review-table",
+      "useWhen": "Review a proposed bulk update as git-style field diffs; accept or reject per field or all.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["diff", "side-panel", "select", "approve"],
+      "pairsWith": [],
+      "avoidWhen": "Changes are applied directly; use editable-table."
+    },
+    "split-detail-table": {
+      "category": "workflow",
+      "page": "/split-detail-table",
+      "useWhen": "Queue/inbox (tickets, leads, applications): a row opens a side panel that pushes the table aside to edit and reply, with prev/next while filters, sort, page and scroll persist.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["side-panel", "edit", "keyboard", "sort", "filter"],
+      "pairsWith": ["saved-views-table", "bulk-actions-table"],
+      "avoidWhen": "Detail is read-only; logs-table-side-panel or master-detail-table are lighter."
+    },
+    "bulk-actions-table": {
+      "category": "workflow",
+      "page": "/bulk-actions-table",
+      "useWhen": "Select rows and act on them together (assign, change status, delete with undo), including select-all-matching across pages.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["select", "bulk-actions", "undo"],
+      "pairsWith": ["saved-views-table", "export-selected-table"],
+      "avoidWhen": "The only bulk action is export; use export-selected-table."
+    },
+    "job-queue-table": {
+      "category": "workflow",
+      "page": "/job-queue-table",
+      "useWhen": "Background jobs/tasks with live progress, attempts, backoff retries, expandable error history, retry/cancel per job.",
+      "dataShape": "flat",
+      "dataSource": "live",
+      "interactions": ["realtime", "expand", "row-actions", "retry"],
+      "pairsWith": ["live-status-table"],
+      "avoidWhen": "Rows are services/health checks rather than jobs; use live-status-table."
+    },
+    "file-browser-table": {
+      "category": "workflow",
+      "page": "/file-browser-table",
+      "useWhen": "Folders and files: breadcrumb navigation, folders first, selection with total size, bulk download/delete, expandable details.",
+      "dataShape": "tree",
+      "dataSource": "client",
+      "interactions": ["navigate", "select", "bulk-actions", "expand"],
+      "pairsWith": [],
+      "avoidWhen": "Users need to see the whole tree at once; use tree-table."
+    },
+    "transactions-table": {
+      "category": "analytics",
+      "page": "/transactions-table",
+      "useWhen": "Bank statement / ledger: grouped by day, debit and credit columns, running balance computed before filtering, pending excluded.",
+      "dataShape": "ledger",
+      "dataSource": "client",
+      "interactions": ["group", "search", "filter"],
+      "pairsWith": ["export-config-table"],
+      "avoidWhen": "No running balance; grouped-table is simpler."
+    },
+    "reorderable-table": {
+      "category": "layout",
+      "page": "/reorder-table",
+      "useWhen": "Users set row order by drag (priorities, playlist, steps).",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["reorder"],
+      "pairsWith": [],
+      "avoidWhen": "Rows are nested; use tree-table-reorder."
+    },
+    "resizable-reorderable-columns-table": {
+      "category": "layout",
+      "page": "/resizable-table",
+      "useWhen": "Users customize column width and order, persisted to localStorage.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["column-resize", "column-reorder", "persist"],
+      "pairsWith": ["column-pinning-table", "saved-views-table"],
+      "avoidWhen": "Only freezing columns is needed; use column-pinning-table."
+    },
+    "column-pinning-table": {
+      "category": "layout",
+      "page": "/column-pinning-table",
+      "useWhen": "Wide tables where key columns stay frozen left/right while the rest scrolls horizontally.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["column-pin", "horizontal-scroll"],
+      "pairsWith": ["resizable-reorderable-columns-table"],
+      "avoidWhen": "Table fits the viewport; on phones use mobile-cards-table."
+    },
+    "animated-icons-table": {
+      "category": "live",
+      "page": "/animated-icons-table",
+      "useWhen": "Polished row actions (favorite, notify, archive, delete) with animated icons.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["row-actions", "animation"],
+      "pairsWith": [],
+      "avoidWhen": "Actions call an API and must show pending/failed; use async-actions-table."
+    },
+    "async-actions-table": {
+      "category": "live",
+      "page": "/async-actions-table",
+      "useWhen": "Row actions that hit an API and must show pending, failure with retry, undo, and confirm-on-delete.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["row-actions", "retry", "undo", "confirm"],
+      "pairsWith": ["query-mutations-table"],
+      "avoidWhen": "The edits happen inside cells; use query-mutations-table."
+    },
+    "live-status-table": {
+      "category": "live",
+      "page": "/live-status-table",
+      "useWhen": "Service health / monitoring: status and latency update on a timer, pulsing indicators, Live/Paused toggle.",
+      "dataShape": "flat",
+      "dataSource": "live",
+      "interactions": ["realtime", "pause"],
+      "pairsWith": ["kpi-table"],
+      "avoidWhen": "Rows are jobs with progress and retries; use job-queue-table."
+    },
+    "infinite-scroll-table": {
+      "category": "server",
+      "page": "/infinite-scroll-table",
+      "useWhen": "Long feeds loaded page by page as the user scrolls: cursor-based hook, skeleton rows, inline retry, sticky header.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": ["infinite-scroll", "retry"],
+      "pairsWith": ["logs-table", "error-state-table"],
+      "avoidWhen": "Users need to jump to page N or know the total; use server-combined-table."
+    },
+    "kpi-table": {
+      "category": "analytics",
+      "page": "/kpi-table",
+      "useWhen": "Compact metric list with period-over-period change and a sparkline per row.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": ["sparkline", "delta"],
+      "pairsWith": ["anomaly-investigation-table"],
+      "avoidWhen": "Metrics must be judged against expected ranges; use anomaly-investigation-table."
+    },
+    "comparison-table": {
+      "category": "analytics",
+      "page": "/comparison-table",
+      "useWhen": "Entities as columns, features as rows (pricing plans, product comparison) with a highlighted recommended column.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": ["dynamic-columns"],
+      "pairsWith": [],
+      "avoidWhen": "Values are numeric intensities; use heatmap-table."
+    },
+    "heatmap-table": {
+      "category": "analytics",
+      "page": "/heatmap-table",
+      "useWhen": "Numeric matrix where colour intensity shows magnitude (hour × weekday, region × product).",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": ["color-scale"],
+      "pairsWith": ["pivot-table"],
+      "avoidWhen": "Rows are signup cohorts over time; use cohort-retention-table."
+    },
+    "conditional-formatting-table": {
+      "category": "analytics",
+      "page": "/conditional-formatting-table",
+      "useWhen": "Rule-driven highlighting of cells/badges based on the whole row (thresholds, SLAs, risk flags).",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["rules", "highlight"],
+      "pairsWith": ["production-dashboard-table"],
+      "avoidWhen": "Also needs progress bars and trends; production-dashboard-table bundles them."
+    },
+    "production-dashboard-table": {
+      "category": "analytics",
+      "page": "/production-dashboard-table",
+      "useWhen": "Operational status board: conditional formatting, progress/utilization bars and 7-day trend sparklines together.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": ["rules", "sparkline", "progress"],
+      "pairsWith": ["live-status-table"],
+      "avoidWhen": "Only one of those features is needed; take the smaller block."
+    },
+    "cohort-retention-table": {
+      "category": "analytics",
+      "page": "/cohort-retention-table",
+      "useWhen": "Retention by signup cohort × months since: one-hue heatmap, counts/percent toggle, weighted average row.",
+      "dataShape": "matrix",
+      "dataSource": "client",
+      "interactions": ["color-scale", "toggle-units", "highlight"],
+      "pairsWith": [],
+      "avoidWhen": "Generic numeric matrix; use heatmap-table."
+    },
+    "anomaly-investigation-table": {
+      "category": "analytics",
+      "page": "/anomaly-investigation-table",
+      "useWhen": "Metrics against expected ranges with spikes/drops by severity, range bar, history band chart on expand, review queue.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": ["expand", "filter", "review-queue", "chart"],
+      "pairsWith": ["kpi-table"],
+      "avoidWhen": "Money lines where up can be good or bad; use anomaly-investigation-finance-table."
+    },
+    "anomaly-investigation-finance-table": {
+      "category": "analytics",
+      "page": "/anomaly-investigation-table",
+      "useWhen": "Finance anomaly review (spend, refunds, chargebacks, revenue, cash) read as better/worse per line.",
+      "dataShape": "time-series",
+      "dataSource": "client",
+      "interactions": ["expand", "filter", "review-queue", "chart"],
+      "pairsWith": ["transactions-table"],
+      "avoidWhen": "Non-financial metrics; use anomaly-investigation-table."
+    },
+    "density-export-table": {
+      "category": "export",
+      "page": "/utility-table",
+      "useWhen": "Density toggle plus one-click CSV/Excel export and print-to-PDF of the current view.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["density", "export", "print"],
+      "pairsWith": [],
+      "avoidWhen": "Users choose columns or filters for the export; use export-config-table."
+    },
+    "export-config-table": {
+      "category": "export",
+      "page": "/export-config-table",
+      "useWhen": "Export dialog: filter by status/region/date, pick columns and CSV or Excel, live count before download.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["export", "dialog"],
+      "pairsWith": ["transactions-table"],
+      "avoidWhen": "Exporting hand-picked rows; use export-selected-table."
+    },
+    "export-selected-table": {
+      "category": "export",
+      "page": "/export-selected-table",
+      "useWhen": "Checkbox selection that persists across pages, select-all, export only selected rows.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["select", "export", "paginate"],
+      "pairsWith": ["bulk-actions-table"],
+      "avoidWhen": "Selection drives actions other than export; use bulk-actions-table."
+    },
+    "loading-state-table": {
+      "category": "states",
+      "page": "/loading-state-table",
+      "useWhen": "Skeleton rows matching the column layout on first load and dimmed rows during refetch. Pattern to fold into any async table.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": ["loading"],
+      "pairsWith": ["error-state-table", "empty-state-table"],
+      "avoidWhen": "Data is static and local."
+    },
+    "empty-state-table": {
+      "category": "states",
+      "page": "/empty-state-table",
+      "useWhen": "Reusable EmptyState: first-use call to action and no-results-with-clear-search, inside the table body.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["empty"],
+      "pairsWith": ["loading-state-table", "error-state-table"],
+      "avoidWhen": "Never; add to any table whose data can be empty."
+    },
+    "error-state-table": {
+      "category": "states",
+      "page": "/error-state-table",
+      "useWhen": "Reusable ErrorState: panel when nothing loaded, banner over stale rows, retry with retrying state.",
+      "dataShape": "flat",
+      "dataSource": "server",
+      "interactions": ["error", "retry"],
+      "pairsWith": ["loading-state-table", "empty-state-table"],
+      "avoidWhen": "Data cannot fail to load."
+    },
+    "mobile-cards-table": {
+      "category": "states",
+      "page": "/mobile-cards-table",
+      "useWhen": "Table must work on phones: becomes labelled stacked cards below a container-query breakpoint, pure CSS, same markup.",
+      "dataShape": "flat",
+      "dataSource": "client",
+      "interactions": ["responsive"],
+      "pairsWith": ["data-table"],
+      "avoidWhen": "Desktop-only dense grids (spreadsheet, matrices)."
+    },
+    "shadtable-theme": {
+      "category": "theme",
+      "page": "/",
+      "useWhen": "Only when the user wants the shad-table.dev look. Otherwise the blocks inherit the app's shadcn theme.",
+      "dataShape": "none",
+      "dataSource": "none",
+      "interactions": [],
+      "pairsWith": [],
+      "avoidWhen": "The app has its own theme (almost always)."
+    }
+  },
+  "patterns": {
+    "toolbar-filter-table": {
+      "page": "/toolbar-filter-table",
+      "source": "src/components/toolbar-filter",
+      "useWhen": "Simple filter row: dropdown selects plus search, applied immediately. The 80% filtering case."
+    },
+    "filter-state-shape-table": {
+      "page": "/filter-state-shape-table",
+      "source": "src/components/filter-state-shape",
+      "useWhen": "Normalized ActiveFilter[] as single source of truth for multi-select and date-range filters with a chips row."
+    },
+    "filter-toolbar-table": {
+      "page": "/filter-toolbar-table",
+      "source": "src/components/filter-toolbar",
+      "useWhen": "Config-driven filters generated from column.meta with operators (is, contains, between) and active-filter chips."
+    },
+    "params-filter-table": {
+      "page": "/params-filter-table",
+      "source": "src/components/params-filter",
+      "useWhen": "Filter state synced to URL search params (native or nuqs) so views are shareable and survive reload."
+    }
+  }
+}

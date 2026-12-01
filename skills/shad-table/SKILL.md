@@ -1,0 +1,68 @@
+---
+name: shad-table
+description: Pick the right shad-table.dev block (55 shadcn/ui + TanStack Table components) for a table need, install it, and adapt it to the app's data, UI and logic. Use when building or replacing a table, data table, data grid, list view, admin list, log viewer, matrix, pivot, tree table, editable grid, import/review screen or any tabular UI in a React, Vue or Svelte app using shadcn.
+---
+
+# shad-table
+
+shad-table.dev ships 55 production table blocks, each a shadcn registry item. Your job is **fit**: one block that already does most of what the user needs, installed and then **adapted** until nothing of the demo is left. Start from a block every time; build only the gaps.
+
+## 1. Requirements card
+
+Turn the request into this card. Fill each line from the user's words, then the codebase; ask only for lines that change the pick (usually data source and size).
+
+```
+task:          what the user does with the table (scan, find, compare, edit, enter, import, review, triage, monitor, analyse)
+entity:        row type and its fields (read the real type/schema/API if it exists)
+shape:         flat | tree | grouped | matrix | time-series | ledger
+source/size:   client (all rows in memory, < ~10k) | server (paged/filtered by API) | query (TanStack Query) | live (polled/pushed)
+interactions:  must-haves only (sort, faceted filter, select + bulk, inline edit, expand, side panel, export, reorder, pin…)
+stack:         react | vue | svelte · @tanstack/*-table v8 | v9 (package.json) · router/fetching lib · shadcn installed? (components.json)
+```
+
+Done when every line is filled or explicitly marked "unknown, defaulting to X".
+
+Then write the **style card**: the app's colour roles, surfaces, type and density as its authored screens actually **paint** them, following [`references/design-match.md`](references/design-match.md) steps 1–4. Token names and primitives drift: `--primary` can be a leftover default while the brand lives elsewhere, and a local `Card` can hard-code `bg-white` over `--card`. Installed blocks are never evidence. Print the card in your reply with the fit map. Done when every line cites an authored file, and each conflict is listed; when the user is present, ask about each conflict before step 4.
+
+## 2. Pick
+
+Read [`references/catalog.md`](references/catalog.md) end to end, then apply [`references/decision-guide.md`](references/decision-guide.md) to break ties and plan add-ons.
+
+Output a **fit map** before touching code:
+
+```
+primary:  <block>  — why, in one line
+add-ons:  <block or pattern>: the one feature borrowed from it
+gaps:     card requirements no block covers → build by hand
+dropped:  block features the user doesn't need → delete in step 4
+```
+
+Add a **component plan**: every control the table needs, the shadcn component for its interaction, and whether `components/ui/` has it ([`adaptation.md`](references/adaptation.md#primitives)). Done when every card interaction maps to primary, an add-on, or a gap, and every control has a component. When the user is present and two blocks fit about equally, show both with the one-line difference and let them choose; otherwise pick and say why.
+
+## 3. Install
+
+- React: `npx shadcn@latest add https://www.shad-table.dev/r/<name>.json`, or `<name>-v9.json` when the app is on TanStack Table v9. Files land in `components/tables/<name>/` and the command installs npm deps, shadcn primitives and status colour tokens.
+- No `components.json`: run `npx shadcn@latest init` first, with the user's go-ahead.
+- Install every component the plan marks missing in one `npx shadcn@latest add <names>` call, and confirm the files exist. The app is built on shadcn: a missing component is installed, never replaced by a native control or a misused one (`<Input type="date">`). If the install fails, stop and report it.
+- The install pulls in shadcn components the block needs (`button`, `select`…). When the CLI asks to overwrite one the app already has, answer no: the app's copy may be customised (design-match.md step 2).
+- Vue / Svelte: no registry items. Copy the folder from the catalog's `vue` / `svelte` link (`gh api` or raw.githubusercontent.com) into the app's components folder, then add the shadcn-vue / shadcn-svelte primitives it imports.
+- Add-ons: read their source from the catalog link and lift only the borrowed piece (a hook, a toolbar, a cell); install the whole block only when most of it is used.
+- Skip `shadtable-theme` unless the user asks for the shad-table.dev look.
+
+Done when the block renders its demo data in the app (or typechecks, when nothing can be run).
+
+## 4. Adapt
+
+Follow [`references/adaptation.md`](references/adaptation.md). Done when:
+
+- the demo entity and mock data are gone, replaced by the user's type and real data source;
+- every column comes from the user's fields, with formatting that fits each value;
+- every `dropped` feature is deleted, not hidden;
+- every `gap` is built, matching the block's own patterns;
+- every control is the shadcn component the plan chose for its interaction, installed if it was missing; no native controls and no browser pickers (`type="date"`, `"time"`, `"color"`) are left except ones named in the report;
+- every colour, surface and density in the table matches a style-card line, with conflicts resolved as design-match.md says (no hard-coded hues);
+- the demo wrapper (`index.tsx` / page) is replaced by the user's own usage site.
+
+## 5. Verify
+
+Run the app's typecheck and lint. Render the table and exercise each card interaction once, plus empty, loading and error states when the data is async. Then run the palette check from design-match.md step 6 until it reports no unexplained colour. A screenshot that looks close is not a pass. Report the fit map, the style card with how each conflict was resolved, the palette check result, what was adapted, and any gap built by hand.

@@ -35,6 +35,16 @@ This drops the component's files into `components/tables/<name>/` in your projec
 
 The full list of installable names is in [`registry.json`](./registry.json), and the published index is at https://www.shad-table.dev/r/registry.json.
 
+## Use with AI agents
+
+[`skills/shad-table`](./skills/shad-table) is an agent skill for Claude Code, Cursor, Codex and other agents that read `SKILL.md`. Describe the table you need ("an audit log for 2M events", "edit prices and save to our API", "roles × permissions"); the agent fills in a requirements card, picks the block that fits from a [catalog](./skills/shad-table/references/catalog.md) of all 55, installs it, and adapts it to your data, data source and UI.
+
+```bash
+npx skills add coros-hq/shadcn-table-library
+```
+
+Or copy `skills/shad-table/` into your project's `.claude/skills/` (or your agent's skills folder).
+
 ## TanStack Table v8 and v9
 
 Every example ships for both major versions of `@tanstack/react-table`:
@@ -126,6 +136,8 @@ Registry item JSON files are generated from [`registry.json`](./registry.json) i
 ```bash
 npm run registry:build
 ```
+
+This also regenerates the agent skill's block catalog from `registry.json` and [`skills/shad-table/tags.json`](./skills/shad-table/tags.json). A new registry item needs a tags entry (when to use it, data shape, interactions), or the build fails.
 
 Then check that every item installs and compiles in a clean project, using the real shadcn CLI (needs network access):
 

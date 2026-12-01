@@ -41,7 +41,9 @@ interface Category {
 const categories: Category[] = [
   {
     title: 'Data Table',
-    links: topLevelLinks.filter((link) => link.to !== '/migrate-v9' && link.to !== '/builder'),
+    links: topLevelLinks.filter(
+      (link) => !['/migrate-v9', '/builder', '/ai-skill'].includes(link.to),
+    ),
   },
   ...navGroups.map((group) => ({ title: group.title, links: group.items })),
 ]

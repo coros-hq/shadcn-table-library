@@ -66,6 +66,8 @@ Add an item to [`registry.json`](./registry.json) so the example is installable 
 - `dependencies` are real npm packages beyond `@tanstack/react-table` — e.g. the `@dnd-kit/*` packages for drag-and-drop examples.
 - `target` always points into `@components/tables/<item-name>/...` so installs land in a predictable, collision-free folder in a consumer's project. Route files are the exception — target them at a literal `src/routes/<file>.ts`.
 
+Add a matching entry under `items` in [`skills/shad-table/tags.json`](./skills/shad-table/tags.json): `category`, docs `page`, `useWhen`, `avoidWhen` (name the block to take instead), `dataShape`, `dataSource`, `interactions` and `pairsWith`. The agent skill uses it to decide when your block is the right pick; `registry:build` fails without it. If your block overlaps an existing one, add the tie-break to [`skills/shad-table/references/decision-guide.md`](./skills/shad-table/references/decision-guide.md).
+
 Then regenerate the built registry files:
 
 ```bash

@@ -63,6 +63,7 @@ export const topLevelLinks: NavLink[] = [
   { title: 'Data Table', to: '/data-table' },
   { title: 'v8 → v9 migration', to: '/migrate-v9' },
   { title: 'Table Builder', to: '/builder' },
+  { title: 'Agent skill', to: '/ai-skill', shipped: '2026-12-01' },
 ]
 
 export const navGroups: NavGroup[] = [
