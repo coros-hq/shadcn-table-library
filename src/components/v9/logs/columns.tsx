@@ -9,9 +9,9 @@ import { utcDayStart } from './date-range-filter'
 import type { V9Features } from '#/lib/table-v9-features.ts'
 
 const levelStyles: Record<LogLevel, { dot: string; text: string }> = {
-  error: { dot: 'bg-red-500', text: 'text-red-600 dark:text-red-400' },
-  warn: { dot: 'bg-amber-500', text: 'text-amber-600 dark:text-amber-400' },
-  info: { dot: 'bg-sky-500', text: 'text-sky-600 dark:text-sky-400' },
+  error: { dot: 'bg-destructive', text: 'text-destructive' },
+  warn: { dot: 'bg-warning', text: 'text-warning' },
+  info: { dot: 'bg-info', text: 'text-info' },
   debug: { dot: 'bg-muted-foreground/40', text: 'text-muted-foreground' },
 }
 
@@ -40,8 +40,8 @@ export function LevelLabel({ level }: { level: LogLevel }) {
 }
 
 export function statusTone(status: number) {
-  if (status >= 500) return 'text-red-600 dark:text-red-400'
-  if (status >= 400) return 'text-amber-600 dark:text-amber-400'
+  if (status >= 500) return 'text-destructive'
+  if (status >= 400) return 'text-warning'
   return 'text-muted-foreground'
 }
 
@@ -56,7 +56,7 @@ function Highlight({ text, query }: { text: string; query: string }) {
     i % 2 === 1 ? (
       <mark
         key={i}
-        className="rounded-[2px] bg-yellow-300/60 text-foreground dark:bg-yellow-500/40"
+        className="rounded-[2px] bg-warning/60 text-foreground dark:bg-warning/40"
       >
         {part}
       </mark>

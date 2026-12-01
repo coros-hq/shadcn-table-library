@@ -64,7 +64,7 @@
         {#if r.locked}<Lock class="size-3.5" />{/if}
         {r.name}
         {#if isDirty(r.id)}
-          <span aria-hidden="true" class="size-1.5 rounded-full bg-amber-500"
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-warning"
           ></span>
           <span class="sr-only">(unsaved changes)</span>
         {/if}

@@ -24,7 +24,7 @@ export function JobErrors({ job }: { job: Job }) {
               {attempt.error ? (
                 <CircleAlert className="size-4 text-destructive" />
               ) : running ? (
-                <LoaderCircle className="size-4 text-sky-600 motion-safe:animate-spin dark:text-sky-400" />
+                <LoaderCircle className="size-4 text-info motion-safe:animate-spin" />
               ) : (
                 <CircleCheck className="size-4 text-muted-foreground" />
               )}

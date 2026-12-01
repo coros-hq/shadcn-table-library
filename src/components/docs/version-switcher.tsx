@@ -37,7 +37,7 @@ export function VersionSwitcher() {
             className={cn(
               'rounded-sm px-2 py-1 font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
               active
-                ? 'bg-primary text-primary-foreground'
+                ? 'bg-foreground text-background'
                 : 'text-muted-foreground hover:text-foreground',
             )}
             aria-current={active ? 'page' : undefined}

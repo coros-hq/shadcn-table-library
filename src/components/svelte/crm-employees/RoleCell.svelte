@@ -3,13 +3,13 @@
   import type { Department } from './data'
 
   const departmentDot: Record<Department, string> = {
-    Engineering: 'bg-blue-500',
-    Design: 'bg-pink-500',
-    Sales: 'bg-emerald-500',
-    Marketing: 'bg-orange-500',
-    Finance: 'bg-teal-500',
-    'People Ops': 'bg-violet-500',
-    Support: 'bg-amber-500',
+    Engineering: 'bg-info',
+    Design: 'bg-destructive',
+    Sales: 'bg-success',
+    Marketing: 'bg-warning',
+    Finance: 'bg-success',
+    'People Ops': 'bg-tag',
+    Support: 'bg-warning',
   }
 
   let { role, department }: { role: string; department: Department } = $props()

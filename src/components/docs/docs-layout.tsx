@@ -1,9 +1,7 @@
 import type * as React from 'react'
-import { useState } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
-import { SiteHeader } from '#/components/docs/site-header.tsx'
+import { SiteFrame } from '#/components/docs/site-header.tsx'
 import {
-  NavContent,
   navGroups,
   topLevelLinks,
   V9_PORTED_ROUTES,
@@ -81,40 +79,19 @@ function VersionTwinLink({ pathname }: { pathname: string }) {
 
 interface DocsLayoutProps {
   children: React.ReactNode
-  hideSidebar?: boolean
 }
 
-export function DocsLayout({ children, hideSidebar }: DocsLayoutProps) {
+export function DocsLayout({ children }: DocsLayoutProps) {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const [mobileNavOpen, setMobileNavOpen] = useState(false)
-  const version = pathname.startsWith('/v9') ? 'v9' : 'v8'
 
   return (
-    <div className="min-h-svh">
+    <SiteFrame>
       <BreadcrumbJsonLd pathname={pathname} />
-      <SiteHeader
-        mobileNavOpen={mobileNavOpen}
-        onMobileNavOpenChange={setMobileNavOpen}
-        wide
-      />
-
-      <div className="mx-auto max-w-[96rem] px-6 pt-12 pb-20">
-        <div className="flex gap-8 lg:gap-12">
-          <aside
-            className={hideSidebar ? 'hidden' : 'hidden shrink-0 md:block'}
-          >
-            <div className="sticky top-20 max-h-[calc(100svh-6rem)] overflow-x-hidden overflow-y-auto pr-2 pb-6">
-              <NavContent pathname={pathname} version={version} />
-            </div>
-          </aside>
-
-          <main className="min-w-0 flex-1 space-y-16">
-            {children}
-            <VersionTwinLink pathname={pathname} />
-            <DocsPager pathname={pathname} />
-          </main>
-        </div>
-      </div>
-    </div>
+      <main className="mx-auto w-full max-w-6xl min-w-0 flex-1 space-y-16 px-5 pt-10 pb-20 sm:px-8 lg:px-12">
+        {children}
+        <VersionTwinLink pathname={pathname} />
+        <DocsPager pathname={pathname} />
+      </main>
+    </SiteFrame>
   )
 }

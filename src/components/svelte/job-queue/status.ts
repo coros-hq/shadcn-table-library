@@ -20,20 +20,20 @@ export const statusStyle: Record<
   running: {
     label: 'Running',
     icon: LoaderCircle,
-    badge: 'border-sky-500/40 text-sky-700 dark:text-sky-400',
-    bar: 'bg-sky-500',
+    badge: 'border-info/40 text-info',
+    bar: 'bg-info',
   },
   retrying: {
     label: 'Retrying',
     icon: RotateCw,
-    badge: 'border-amber-500/50 text-amber-800 dark:text-amber-300',
-    bar: 'bg-amber-500',
+    badge: 'border-warning/50 text-warning',
+    bar: 'bg-warning',
   },
   succeeded: {
     label: 'Succeeded',
     icon: CircleCheck,
-    badge: 'border-emerald-500/40 text-emerald-700 dark:text-emerald-400',
-    bar: 'bg-emerald-500',
+    badge: 'border-success/40 text-success',
+    bar: 'bg-success',
   },
   failed: {
     label: 'Failed',

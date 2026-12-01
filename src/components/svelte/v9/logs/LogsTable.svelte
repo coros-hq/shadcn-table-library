@@ -81,7 +81,7 @@
             class={cn(
               'cursor-pointer',
               row.original.level === 'error' &&
-                'bg-red-500/[0.04] dark:bg-red-500/[0.07]',
+                'bg-destructive/[0.04] dark:bg-destructive/[0.07]',
             )}
             onclick={() => row.toggleExpanded()}
           >

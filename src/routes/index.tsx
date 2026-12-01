@@ -1,9 +1,7 @@
-import { useState } from 'react'
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
 
-import { SiteHeader } from '#/components/docs/site-header.tsx'
-import { AuroraBackground } from '#/components/docs/aurora-background.tsx'
+import { SiteFrame } from '#/components/docs/site-header.tsx'
 import { HeroTable } from '#/components/docs/hero-table.tsx'
 import { navGroups, topLevelLinks } from '#/components/docs/nav-content.tsx'
 import type { NavLink } from '#/components/docs/nav-content.tsx'
@@ -52,23 +50,13 @@ const categories: Category[] = [
 const tableCount = categories.reduce((n, c) => n + c.links.length, 0)
 
 function Home() {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false)
-
   return (
-    // overflow-clip rather than overflow-hidden so the sticky header still sticks
-    <div className="relative isolate flex min-h-svh flex-col overflow-clip">
-      <AuroraBackground />
-      <SiteHeader
-        mobileNavOpen={mobileNavOpen}
-        onMobileNavOpenChange={setMobileNavOpen}
-        transparent
-      />
-
+    <SiteFrame sidebar={false}>
       <main className="flex flex-1">
         <section className="relative flex flex-1 items-center">
           <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
             <div>
-              <h1 className="mt-5 text-4xl font-normal tracking-tight text-balance sm:text-5xl">
+              <h1 className="text-4xl font-semibold tracking-[-0.025em] text-balance sm:text-5xl">
                 Table components for the parts of your app that a design system
                 doesn&apos;t cover.
               </h1>
@@ -100,9 +88,9 @@ function Home() {
                 </Button>
               </div>
 
-              <p className="mt-6 text-sm text-muted-foreground">
-                TanStack Table v8 and v9 · React live demos, Vue and Svelte
-                source · MIT licensed
+              <p className="mt-6 max-w-2xl text-sm text-muted-foreground">
+                For TanStack Table v8 and v9, with live React demos and Vue and
+                Svelte source. MIT licensed.
               </p>
             </div>
 
@@ -112,6 +100,6 @@ function Home() {
           </div>
         </section>
       </main>
-    </div>
+    </SiteFrame>
   )
 }

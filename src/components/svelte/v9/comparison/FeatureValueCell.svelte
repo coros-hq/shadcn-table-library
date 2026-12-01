@@ -9,7 +9,7 @@
 <div class="text-center">
   {#if typeof value === 'boolean'}
     {#if value}
-      <Check class="mx-auto h-4 w-4 text-emerald-600 dark:text-emerald-500" />
+      <Check class="mx-auto h-4 w-4 text-success" />
     {:else}
       <X class="mx-auto h-4 w-4 text-muted-foreground/40" />
     {/if}

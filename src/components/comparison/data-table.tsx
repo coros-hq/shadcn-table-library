@@ -29,7 +29,7 @@ interface ComparisonTableProps {
 function renderValue(value: FeatureValue) {
   if (typeof value === 'boolean') {
     return value ? (
-      <Check className="mx-auto h-4 w-4 text-emerald-600 dark:text-emerald-500" />
+      <Check className="mx-auto h-4 w-4 text-success" />
     ) : (
       <X className="mx-auto h-4 w-4 text-muted-foreground/40" />
     )

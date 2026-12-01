@@ -14,7 +14,7 @@
   "files": [
     {
       "path": "registry-v9/tree-table-selection/columns.tsx",
-      "content": "'use client'\n\nimport type { ColumnDef } from '@tanstack/react-table'\nimport { ChevronRight } from 'lucide-react'\n\nimport { Checkbox } from '#/components/ui/checkbox.tsx'\nimport type { V9Features } from './features'\n\nexport type OrgNode = {\n  id: string\n  name: string\n  role: string\n  status: string\n  children?: OrgNode[]\n}\n\nexport const columns: ColumnDef<V9Features, OrgNode>[] = [\n  {\n    id: 'select',\n    header: ({ table }) => (\n      <Checkbox\n        checked={\n          table.getIsAllRowsSelected()\n            ? true\n            : table.getIsSomeRowsSelected()\n              ? 'indeterminate'\n              : false\n        }\n        onCheckedChange={(value) => table.toggleAllRowsSelected(!!value)}\n        aria-label=\"Select all rows\"\n      />\n    ),\n    cell: ({ row }) => (\n      <Checkbox\n        checked={\n          row.getIsSelected()\n            ? true\n            : row.getIsSomeSelected()\n              ? 'indeterminate'\n              : false\n        }\n        onCheckedChange={(value) => row.toggleSelected(!!value)}\n        aria-label=\"Select row\"\n      />\n    ),\n    enableSorting: false,\n  },\n  {\n    accessorKey: 'name',\n    header: 'Name',\n    cell: ({ row }) => (\n      <div\n        className=\"flex items-center gap-1.5\"\n        style={{ paddingLeft: `${row.depth * 1.25}rem` }}\n      >\n        {row.getCanExpand() ? (\n          <button\n            type=\"button\"\n            onClick={row.getToggleExpandedHandler()}\n            className=\"flex h-4 w-4 shrink-0 items-center justify-center text-muted-foreground\"\n            aria-label={row.getIsExpanded() ? 'Collapse row' : 'Expand row'}\n          >\n            <ChevronRight\n              className={`h-3.5 w-3.5 transition-transform ${\n                row.getIsExpanded() ? 'rotate-90' : ''\n              }`}\n            />\n          </button>\n        ) : (\n          <span className=\"w-4 shrink-0\" />\n        )}\n        {row.original.name}\n      </div>\n    ),\n  },\n  {\n    accessorKey: 'role',\n    header: 'Role',\n    sortFn: 'alphanumeric',\n  },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n    sortFn: 'basic',\n  },\n]\n",
+      "content": "'use client'\n\nimport type { ColumnDef } from '@tanstack/react-table'\nimport { ChevronRight } from 'lucide-react'\n\nimport { Checkbox } from '#/components/ui/checkbox.tsx'\nimport type { V9Features } from './features'\n\nexport type OrgNode = {\n  id: string\n  name: string\n  role: string\n  status: string\n  children?: OrgNode[]\n}\n\n// One hue per meaning, and the label always carries the status too\nconst statusStyle: Record<string, string> = {\n  Active: 'bg-success/10 text-success',\n  Pending: 'bg-warning/10 text-warning',\n  Inactive: 'bg-muted text-muted-foreground',\n}\n\nfunction StatusPill({ status }: { status: string }) {\n  return (\n    <span\n      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${statusStyle[status] ?? 'bg-muted text-muted-foreground'}`}\n    >\n      {status}\n    </span>\n  )\n}\n\nexport const columns: ColumnDef<V9Features, OrgNode>[] = [\n  {\n    id: 'select',\n    header: ({ table }) => (\n      <Checkbox\n        checked={\n          table.getIsAllRowsSelected()\n            ? true\n            : table.getIsSomeRowsSelected()\n              ? 'indeterminate'\n              : false\n        }\n        onCheckedChange={(value) => table.toggleAllRowsSelected(!!value)}\n        aria-label=\"Select all rows\"\n      />\n    ),\n    cell: ({ row }) => (\n      <Checkbox\n        checked={\n          row.getIsSelected()\n            ? true\n            : row.getIsSomeSelected()\n              ? 'indeterminate'\n              : false\n        }\n        onCheckedChange={(value) => row.toggleSelected(!!value)}\n        aria-label=\"Select row\"\n      />\n    ),\n    enableSorting: false,\n  },\n  {\n    accessorKey: 'name',\n    header: 'Name',\n    cell: ({ row }) => (\n      <div\n        className=\"flex items-center gap-1.5\"\n        style={{ paddingLeft: `${row.depth * 1.25}rem` }}\n      >\n        {row.getCanExpand() ? (\n          <button\n            type=\"button\"\n            onClick={row.getToggleExpandedHandler()}\n            className=\"flex h-4 w-4 shrink-0 items-center justify-center text-muted-foreground\"\n            aria-label={row.getIsExpanded() ? 'Collapse row' : 'Expand row'}\n          >\n            <ChevronRight\n              className={`h-3.5 w-3.5 transition-transform ${\n                row.getIsExpanded() ? 'rotate-90' : ''\n              }`}\n            />\n          </button>\n        ) : (\n          <span className=\"w-4 shrink-0\" />\n        )}\n        {row.original.name}\n      </div>\n    ),\n  },\n  {\n    accessorKey: 'role',\n    header: 'Role',\n    sortFn: 'alphanumeric',\n  },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n    cell: ({ row }) => <StatusPill status={row.original.status} />,\n    sortFn: 'basic',\n  },\n]\n",
       "type": "registry:component",
       "target": "@components/tables/tree-table-selection/columns.tsx"
     },
@@ -37,5 +37,19 @@
       "target": "@components/tables/tree-table-selection/features.ts"
     }
   ],
+  "cssVars": {
+    "theme": {
+      "color-success": "var(--success)",
+      "color-warning": "var(--warning)"
+    },
+    "light": {
+      "success": "oklch(0.52 0.09 160)",
+      "warning": "oklch(0.56 0.11 90)"
+    },
+    "dark": {
+      "success": "oklch(0.76 0.1 160)",
+      "warning": "oklch(0.85 0.12 95)"
+    }
+  },
   "type": "registry:block"
 }

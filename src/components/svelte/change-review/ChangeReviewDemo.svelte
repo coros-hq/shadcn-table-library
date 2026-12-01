@@ -115,7 +115,7 @@
 
 {#if applied}
   <div class="flex flex-col items-start gap-3 rounded-md border p-6">
-    <CircleCheck class="size-6 text-emerald-600" />
+    <CircleCheck class="size-6 text-success" />
     <div>
       <p class="font-medium">Applied {plural(summary.changes, 'change')}</p>
       <p class="text-sm text-muted-foreground">
@@ -149,7 +149,7 @@
       <div
         role="group"
         aria-label="Show rows"
-        class="inline-flex rounded-md border p-0.5"
+        class="inline-flex rounded-md border bg-background p-0.5"
       >
         {#each views as v (v.id)}
           <button
@@ -204,7 +204,7 @@
 
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p aria-live="polite" class="text-sm text-muted-foreground">
-        <span class="text-emerald-700 dark:text-emerald-400">
+        <span class="text-success">
           {counts.accepted} accepted
         </span>
         ·

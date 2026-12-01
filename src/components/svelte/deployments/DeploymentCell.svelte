@@ -10,7 +10,7 @@
   <p class="flex items-center gap-1.5 text-xs text-muted-foreground">
     {d.environment}
     {#if d.id === currentProductionId}
-      <span class="rounded-sm bg-sky-500/15 px-1 text-[11px] text-sky-700 dark:text-sky-300">
+      <span class="rounded-sm bg-info/15 px-1 text-[11px] text-info">
         Current
       </span>
     {/if}

@@ -10,7 +10,7 @@ export const fill = (percent: number) =>
 
 /** The one hue every retention cell is a shade of */
 export const hue =
-  '[--cohort:var(--color-blue-600)] dark:[--cohort:var(--color-blue-500)]'
+  '[--cohort:var(--info)] dark:[--cohort:var(--info)]'
 
 export interface CohortMeta {
   mode: 'percent' | 'count'

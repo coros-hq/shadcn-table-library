@@ -157,9 +157,9 @@ function leafCount(node: SpendNode): number {
 }
 
 const statusDot: Record<NonNullable<SpendNode['status']>, string> = {
-  Healthy: 'bg-emerald-500',
-  Degraded: 'bg-amber-500',
-  Down: 'bg-red-500',
+  Healthy: 'bg-success',
+  Degraded: 'bg-warning',
+  Down: 'bg-destructive',
 }
 
 const usd = new Intl.NumberFormat('en-US', {
@@ -251,8 +251,8 @@ const columns: ColumnDef<SpendNode>[] = [
         <span
           className={cn(
             'font-mono text-xs tabular-nums',
-            pct > 0 && 'text-rose-600 dark:text-rose-400',
-            pct < 0 && 'text-emerald-600 dark:text-emerald-400',
+            pct > 0 && 'text-destructive',
+            pct < 0 && 'text-success',
             pct === 0 && 'text-muted-foreground',
           )}
         >
@@ -299,7 +299,7 @@ export function HeroTable() {
   const rows = table.getRowModel().rows
 
   return (
-    <div className="rounded-xl border bg-card">
+    <div className="overflow-hidden rounded-xl border bg-card">
       <div className="flex items-center justify-between gap-3 border-b px-2 py-2">
         <label className="flex min-w-0 flex-1 items-center gap-2 text-muted-foreground">
           <Search className="size-3.5 shrink-0" />

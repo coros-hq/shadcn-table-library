@@ -10,9 +10,9 @@
   let { status }: { status: DeploymentStatus } = $props()
 
   const statusDot: Record<Exclude<DeploymentStatus, 'Queued'>, string> = {
-    Ready: 'bg-emerald-500',
-    Building: 'bg-amber-500 motion-safe:animate-pulse',
-    Error: 'bg-red-500',
+    Ready: 'bg-success',
+    Building: 'bg-warning motion-safe:animate-pulse',
+    Error: 'bg-destructive',
     Canceled: 'bg-muted-foreground/30',
   }
 </script>

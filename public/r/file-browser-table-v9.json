@@ -27,7 +27,7 @@
     },
     {
       "path": "registry-v9/file-browser-table/file-icon.tsx",
-      "content": "import {\n  File,\n  FileArchive,\n  FileImage,\n  FileSpreadsheet,\n  FileText,\n  FileVideo,\n  Folder,\n  PenTool,\n} from 'lucide-react'\nimport type { LucideIcon } from 'lucide-react'\n\nimport { cn } from '#/lib/utils'\nimport type { Entry, FileType } from './data'\n\nconst icons: Record<FileType, { icon: LucideIcon; color: string }> = {\n  pdf: { icon: FileText, color: 'text-red-600 dark:text-red-400' },\n  image: { icon: FileImage, color: 'text-violet-600 dark:text-violet-400' },\n  doc: { icon: FileText, color: 'text-blue-600 dark:text-blue-400' },\n  sheet: {\n    icon: FileSpreadsheet,\n    color: 'text-emerald-600 dark:text-emerald-400',\n  },\n  video: { icon: FileVideo, color: 'text-amber-600 dark:text-amber-400' },\n  archive: { icon: FileArchive, color: 'text-muted-foreground' },\n  design: { icon: PenTool, color: 'text-pink-600 dark:text-pink-400' },\n  text: { icon: File, color: 'text-muted-foreground' },\n}\n\n/** The icon is decoration: the Type column says the same in words */\nexport function FileIcon({\n  entry,\n  className,\n}: {\n  entry: Entry\n  className?: string\n}) {\n  const { icon: Icon, color } =\n    entry.kind === 'folder'\n      ? { icon: Folder, color: 'text-sky-600 dark:text-sky-400' }\n      : icons[entry.type]\n  return (\n    <Icon\n      aria-hidden\n      className={cn(\n        'size-4 shrink-0',\n        color,\n        entry.kind === 'folder' && 'fill-current/15',\n        className,\n      )}\n    />\n  )\n}\n",
+      "content": "import {\n  File,\n  FileArchive,\n  FileImage,\n  FileSpreadsheet,\n  FileText,\n  FileVideo,\n  Folder,\n  PenTool,\n} from 'lucide-react'\nimport type { LucideIcon } from 'lucide-react'\n\nimport { cn } from '#/lib/utils'\nimport type { Entry, FileType } from './data'\n\nconst icons: Record<FileType, { icon: LucideIcon; color: string }> = {\n  pdf: { icon: FileText, color: 'text-destructive' },\n  image: { icon: FileImage, color: 'text-tag' },\n  doc: { icon: FileText, color: 'text-info' },\n  sheet: {\n    icon: FileSpreadsheet,\n    color: 'text-success',\n  },\n  video: { icon: FileVideo, color: 'text-warning' },\n  archive: { icon: FileArchive, color: 'text-muted-foreground' },\n  design: { icon: PenTool, color: 'text-destructive' },\n  text: { icon: File, color: 'text-muted-foreground' },\n}\n\n/** The icon is decoration: the Type column says the same in words */\nexport function FileIcon({\n  entry,\n  className,\n}: {\n  entry: Entry\n  className?: string\n}) {\n  const { icon: Icon, color } =\n    entry.kind === 'folder'\n      ? { icon: Folder, color: 'text-info' }\n      : icons[entry.type]\n  return (\n    <Icon\n      aria-hidden\n      className={cn(\n        'size-4 shrink-0',\n        color,\n        entry.kind === 'folder' && 'fill-current/15',\n        className,\n      )}\n    />\n  )\n}\n",
       "type": "registry:component",
       "target": "@components/tables/file-browser-table/file-icon.tsx"
     },
@@ -62,5 +62,25 @@
       "target": "@components/tables/file-browser-table/features.ts"
     }
   ],
+  "cssVars": {
+    "theme": {
+      "color-info": "var(--info)",
+      "color-success": "var(--success)",
+      "color-tag": "var(--tag)",
+      "color-warning": "var(--warning)"
+    },
+    "light": {
+      "info": "oklch(0.52 0.09 240)",
+      "success": "oklch(0.52 0.09 160)",
+      "tag": "oklch(0.52 0.1 310)",
+      "warning": "oklch(0.56 0.11 90)"
+    },
+    "dark": {
+      "info": "oklch(0.76 0.09 240)",
+      "success": "oklch(0.76 0.1 160)",
+      "tag": "oklch(0.76 0.08 310)",
+      "warning": "oklch(0.85 0.12 95)"
+    }
+  },
   "type": "registry:block"
 }

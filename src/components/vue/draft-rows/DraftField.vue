@@ -92,7 +92,7 @@ function pickDate(date: DateValue | undefined) {
           :aria-label="`${label}: ${value ? formatDate(value) : 'not set'}`"
           :class="
             cn(
-              'h-8 w-28 justify-start px-2 font-normal tabular-nums',
+              'h-8 w-full justify-start bg-background px-2 font-normal tabular-nums',
               'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
               !value && 'text-muted-foreground',
             )
@@ -122,7 +122,11 @@ function pickDate(date: DateValue | undefined) {
       @update:model-value="(v) => set(String(v))"
       @update:open="(open) => !open && touch()"
     >
-      <SelectTrigger v-bind="common" :aria-label="label" class="h-8 w-32">
+      <SelectTrigger
+        v-bind="common"
+        :aria-label="label"
+        class="h-8 w-full bg-background px-2"
+      >
         <SelectValue placeholder="Choose…" />
       </SelectTrigger>
       <SelectContent>
@@ -141,9 +145,8 @@ function pickDate(date: DateValue | undefined) {
       :model-value="value"
       :class="
         cn(
-          'h-8 px-2',
-          field === 'description' && 'min-w-44',
-          field === 'amount' && 'ml-auto w-28 text-right tabular-nums',
+          'h-8 bg-background px-2',
+          field === 'amount' && 'text-right tabular-nums',
         )
       "
       @update:model-value="(v) => set(String(v))"

@@ -23,10 +23,10 @@ const usd = new Intl.NumberFormat('en-US', {
 
 // Soft status pills: one hue per meaning, never the solid default badge
 const statusStyle: Record<Order['status'], string> = {
-  Paid: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-  Pending: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
+  Paid: 'bg-success/10 text-success',
+  Pending: 'bg-warning/10 text-warning',
   Refunded: 'bg-muted text-muted-foreground',
-  Failed: 'bg-red-500/10 text-red-700 dark:text-red-400',
+  Failed: 'bg-destructive/10 text-destructive',
 }
 
 export const columns: ColumnDef<V9Features, Order>[] = [

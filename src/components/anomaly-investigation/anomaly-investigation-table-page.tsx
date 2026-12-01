@@ -356,7 +356,7 @@ const businessSteps: Step[] = [
   {
     title: 'The range and the value side by side',
     description:
-      'The Expected range column draws the range as a bar with a dot where today landed, stretched to fit both, so a value far outside is still on screen. Spikes are orange and drops violet, here and in the chart, and every flag also says Spike or Drop in words. Whether the move is good depends on the metric: a revenue spike is better than usual, a latency spike worse.',
+      'The Expected range column draws the range as a bar with a dot where today landed, stretched to fit both, so a value far outside is still on screen. Spikes and drops each keep one colour, here and in the chart, and every flag also says Spike or Drop in words. Whether the move is good depends on the metric: a revenue spike is better than usual, a latency spike worse.',
     file: 'src/components/anomaly-investigation/anomalies.ts',
     code: `export const isGood = (m: Metric) =>
   (kindOf(m.today) === 'spike') === (m.better === 'up')`,

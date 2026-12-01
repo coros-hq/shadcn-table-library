@@ -38,8 +38,8 @@ export const columns: ColumnDef<V9Features, Kpi>[] = [
             isFlat
               ? 'text-muted-foreground'
               : isUp
-                ? 'text-emerald-600 dark:text-emerald-500'
-                : 'text-rose-600 dark:text-rose-500',
+                ? 'text-success'
+                : 'text-destructive',
           )}
         >
           <Icon className="h-3.5 w-3.5" />
@@ -58,8 +58,8 @@ export const columns: ColumnDef<V9Features, Kpi>[] = [
         className={cn(
           'h-7 w-24',
           row.original.change >= 0
-            ? 'text-emerald-600 dark:text-emerald-500'
-            : 'text-rose-600 dark:text-rose-500',
+            ? 'text-success'
+            : 'text-destructive',
         )}
       />
     ),

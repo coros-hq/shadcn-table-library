@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { LoaderCircle, Plus, TriangleAlert } from 'lucide-react'
+import { CircleAlert, LoaderCircle, Plus, TriangleAlert } from 'lucide-react'
 
 import { Button } from '#/components/ui/button'
-import { cn } from '#/lib/utils'
 import { periodLabel, saved as initialSaved } from './data'
 import type { Expense } from './data'
 import type { DraftMeta, Row } from './columns'
@@ -220,91 +219,97 @@ export function DraftRowsDemo() {
         </p>
       </div>
 
-      <DraftRowsTable
-        rows={rows}
-        meta={meta}
-        fresh={fresh}
-        footer={
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <Button
-              data-add-row
-              variant="ghost"
-              size="sm"
-              disabled={saving}
-              onClick={() => addRow()}
-            >
-              <Plus /> Add row
-            </Button>
-            <span className="text-xs text-muted-foreground">
-              Enter in a description or amount moves down a row, and adds one at
-              the end.
-            </span>
-          </div>
-        }
-      />
+      <div className="overflow-hidden rounded-md border">
+        <DraftRowsTable
+          rows={rows}
+          meta={meta}
+          fresh={fresh}
+          footer={
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <Button
+                data-add-row
+                variant="ghost"
+                size="sm"
+                disabled={saving}
+                onClick={() => addRow()}
+              >
+                <Plus /> Add row
+              </Button>
+              <span className="pr-2 text-xs text-muted-foreground">
+                <kbd className="rounded border bg-muted px-1 font-sans text-[11px] text-foreground">
+                  Enter
+                </kbd>{' '}
+                in a description or amount goes down a row, or adds one
+              </span>
+            </div>
+          }
+        />
 
-      <div
-        className={cn(
-          'flex flex-wrap items-center justify-between gap-3 rounded-md border px-3 py-2',
-          !drafts.length && 'border-dashed',
-        )}
-      >
-        <div className="min-w-0 text-sm">
-          {drafts.length ? (
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="font-medium">
-                {summary.filled.length} new{' '}
-                {summary.filled.length === 1 ? 'row' : 'rows'}
-              </span>
-              <span className="text-muted-foreground tabular-nums">
-                {money(summary.total)}
-              </span>
-              {invalid ? (
-                <span className="text-destructive">
-                  · {invalid} {invalid === 1 ? 'needs' : 'need'} fixing
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t bg-muted/40 px-3 py-2.5">
+          <div className="min-w-0 space-y-0.5 text-sm">
+            {drafts.length ? (
+              <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span>
+                  <span className="font-medium">
+                    {summary.filled.length} new{' '}
+                    {summary.filled.length === 1 ? 'row' : 'rows'}
+                  </span>{' '}
+                  <span className="text-muted-foreground tabular-nums">
+                    {money(summary.total)}
+                  </span>
                 </span>
-              ) : null}
-              {dupes.size ? (
-                <span className="flex items-center gap-1 text-amber-700 dark:text-amber-400">
-                  <TriangleAlert aria-hidden className="size-3.5" />
-                  {dupes.size} possible{' '}
-                  {dupes.size === 1 ? 'duplicate' : 'duplicates'}
-                </span>
-              ) : null}
+                {invalid ? (
+                  <span className="flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">
+                    <CircleAlert aria-hidden className="size-3" />
+                    {invalid} {invalid === 1 ? 'needs' : 'need'} fixing
+                  </span>
+                ) : null}
+                {dupes.size ? (
+                  <span className="flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning">
+                    <TriangleAlert aria-hidden className="size-3" />
+                    {dupes.size} possible{' '}
+                    {dupes.size === 1 ? 'duplicate' : 'duplicates'}
+                  </span>
+                ) : null}
+              </p>
+            ) : (
+              <p className="text-muted-foreground">
+                No unsaved rows. Add some to start a batch.
+              </p>
+            )}
+            <p
+              aria-live="polite"
+              className="text-xs text-muted-foreground empty:hidden"
+            >
+              {message}
             </p>
-          ) : (
-            <p className="text-muted-foreground">
-              No unsaved rows. Add some to start a batch.
-            </p>
-          )}
-          <p
-            aria-live="polite"
-            className="text-xs text-muted-foreground empty:hidden"
-          >
-            {message}
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant={confirmDiscard ? 'destructive' : 'outline'}
-            size="sm"
-            disabled={!drafts.length || saving}
-            onClick={discard}
-          >
-            {confirmDiscard
-              ? `Discard ${summary.filled.length} ${summary.filled.length === 1 ? 'row' : 'rows'}?`
-              : 'Discard'}
-          </Button>
-          <Button size="sm" disabled={!drafts.length || saving} onClick={save}>
-            {saving ? (
-              <LoaderCircle className="motion-safe:animate-spin" />
-            ) : null}
-            {saving
-              ? 'Saving…'
-              : summary.filled.length
-                ? `Save ${summary.filled.length} ${summary.filled.length === 1 ? 'row' : 'rows'}`
-                : 'Save'}
-          </Button>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              variant={confirmDiscard ? 'destructive' : 'outline'}
+              size="sm"
+              disabled={!drafts.length || saving}
+              onClick={discard}
+            >
+              {confirmDiscard
+                ? `Discard ${summary.filled.length} ${summary.filled.length === 1 ? 'row' : 'rows'}?`
+                : 'Discard'}
+            </Button>
+            <Button
+              size="sm"
+              disabled={!drafts.length || saving}
+              onClick={save}
+            >
+              {saving ? (
+                <LoaderCircle className="motion-safe:animate-spin" />
+              ) : null}
+              {saving
+                ? 'Saving…'
+                : summary.filled.length
+                  ? `Save ${summary.filled.length} ${summary.filled.length === 1 ? 'row' : 'rows'}`
+                  : 'Save'}
+            </Button>
+          </div>
         </div>
       </div>
     </div>

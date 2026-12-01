@@ -13,7 +13,7 @@
 
 {#each parts as part, i (i)}
   {#if i % 2 === 1}
-    <mark class="rounded-[2px] bg-yellow-300/60 text-foreground dark:bg-yellow-500/40">{part}</mark>
+    <mark class="rounded-[2px] bg-warning/60 text-foreground dark:bg-warning/40">{part}</mark>
   {:else}
     {part}
   {/if}

@@ -12,8 +12,8 @@ export type Task = {
 
 // One hue per meaning, and the label always carries the status too
 const statusStyle: Record<string, string> = {
-  Done: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-  'In Progress': 'bg-sky-500/10 text-sky-700 dark:text-sky-400',
+  Done: 'bg-success/10 text-success',
+  'In Progress': 'bg-info/10 text-info',
   Open: 'bg-muted text-muted-foreground',
 }
 

@@ -35,19 +35,19 @@ export const statusStyle: Record<Status, { label: string; className: string }> =
   {
     open: {
       label: 'Open',
-      className: 'border-sky-500/40 text-sky-700 dark:text-sky-400',
+      className: 'border-info/40 text-info',
     },
     pending: {
       label: 'Pending',
-      className: 'border-amber-500/50 text-amber-800 dark:text-amber-300',
+      className: 'border-warning/50 text-warning',
     },
     solved: { label: 'Solved', className: 'text-muted-foreground' },
   }
 
 export const priorityStyle: Record<Priority, { label: string; dot: string }> = {
-  urgent: { label: 'Urgent', dot: 'bg-red-500' },
-  high: { label: 'High', dot: 'bg-amber-500' },
-  normal: { label: 'Normal', dot: 'bg-sky-500' },
+  urgent: { label: 'Urgent', dot: 'bg-destructive' },
+  high: { label: 'High', dot: 'bg-warning' },
+  normal: { label: 'Normal', dot: 'bg-info' },
   low: { label: 'Low', dot: 'bg-muted-foreground/40' },
 }
 
@@ -122,7 +122,7 @@ export const columns: ColumnDef<TicketRow>[] = [
             {ticket.customer.name}, {ticket.customer.company}
           </span>
           {isOpen && !inView(ticket, meta.view) ? (
-            <span className="text-xs text-amber-700 dark:text-amber-400">
+            <span className="text-xs text-warning">
               No longer {meta.view}: leaves this list when you close it
             </span>
           ) : null}

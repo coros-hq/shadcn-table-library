@@ -35,11 +35,11 @@ export function GithubStars() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Star ShadTable on GitHub"
-      className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-1 sm:px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
       <img src={GithubIcon} alt="" className="size-3.5 dark:invert" />
-      <span className="hidden sm:inline">Star</span>
-      <span className="flex items-center gap-1 border-l pl-1.5">
+      <span className="hidden lg:inline">Star</span>
+      <span className="hidden items-center gap-1 border-l pl-1.5 sm:flex">
         <Star className="size-3.5" />
         {stars === null ? '—' : formatStars(stars)}
       </span>

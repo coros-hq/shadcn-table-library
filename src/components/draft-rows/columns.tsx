@@ -117,7 +117,7 @@ export const columns: ColumnDef<Row>[] = [
               onChange={(e) =>
                 getMeta(table).update(row.id, 'description', e.target.value)
               }
-              className="h-8 min-w-44 px-2"
+              className="h-8 bg-background px-2"
             />
           )}
         </Cell>
@@ -174,7 +174,7 @@ export const columns: ColumnDef<Row>[] = [
                   meta.update(row.id, 'amount', n.toFixed(2))
                 props.onBlur()
               }}
-              className="ml-auto h-8 w-28 px-2 text-right tabular-nums"
+              className="h-8 bg-background px-2 text-right tabular-nums"
             />
           )}
         </Cell>
@@ -192,9 +192,9 @@ export const columns: ColumnDef<Row>[] = [
           {meta.duplicates.has(row.id) ? (
             <span
               title="Same date, amount and description as another expense"
-              className="flex items-center gap-1 text-xs whitespace-nowrap text-amber-700 dark:text-amber-400"
+              className="flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium whitespace-nowrap text-warning"
             >
-              <TriangleAlert aria-hidden className="size-3.5" />
+              <TriangleAlert aria-hidden className="size-3" />
               Duplicate?
             </span>
           ) : null}

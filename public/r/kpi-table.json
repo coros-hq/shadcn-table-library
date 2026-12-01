@@ -25,7 +25,7 @@
     },
     {
       "path": "src/components/kpi/columns.tsx",
-      "content": "'use client'\n\nimport type { ColumnDef } from '@tanstack/react-table'\nimport { Minus, TrendingDown, TrendingUp } from 'lucide-react'\n\nimport { cn } from '#/lib/utils.ts'\nimport type { Kpi } from './kpi'\nimport { formatKpiValue } from './kpi'\nimport { Sparkline } from './sparkline'\n\nexport const columns: ColumnDef<Kpi>[] = [\n  {\n    accessorKey: 'label',\n    header: 'Metric',\n    cell: ({ getValue }) => (\n      <span className=\"font-medium\">{getValue() as string}</span>\n    ),\n  },\n  {\n    accessorKey: 'value',\n    header: 'Value',\n    cell: ({ row }) => formatKpiValue(row.original.value, row.original.unit),\n  },\n  {\n    accessorKey: 'change',\n    header: 'Change',\n    cell: ({ getValue }) => {\n      const change = getValue() as number\n      const isFlat = change === 0\n      const isUp = change > 0\n      const Icon = isFlat ? Minus : isUp ? TrendingUp : TrendingDown\n\n      return (\n        <span\n          className={cn(\n            'inline-flex items-center gap-1 text-sm font-medium',\n            isFlat\n              ? 'text-muted-foreground'\n              : isUp\n                ? 'text-emerald-600 dark:text-emerald-500'\n                : 'text-rose-600 dark:text-rose-500',\n          )}\n        >\n          <Icon className=\"h-3.5 w-3.5\" />\n          {isUp ? '+' : ''}\n          {change.toFixed(1)}%\n        </span>\n      )\n    },\n  },\n  {\n    id: 'trend',\n    header: 'Trend',\n    cell: ({ row }) => (\n      <Sparkline\n        data={row.original.trend}\n        className={cn(\n          'h-7 w-24',\n          row.original.change >= 0\n            ? 'text-emerald-600 dark:text-emerald-500'\n            : 'text-rose-600 dark:text-rose-500',\n        )}\n      />\n    ),\n  },\n]\n",
+      "content": "'use client'\n\nimport type { ColumnDef } from '@tanstack/react-table'\nimport { Minus, TrendingDown, TrendingUp } from 'lucide-react'\n\nimport { cn } from '#/lib/utils.ts'\nimport type { Kpi } from './kpi'\nimport { formatKpiValue } from './kpi'\nimport { Sparkline } from './sparkline'\n\nexport const columns: ColumnDef<Kpi>[] = [\n  {\n    accessorKey: 'label',\n    header: 'Metric',\n    cell: ({ getValue }) => (\n      <span className=\"font-medium\">{getValue() as string}</span>\n    ),\n  },\n  {\n    accessorKey: 'value',\n    header: 'Value',\n    cell: ({ row }) => formatKpiValue(row.original.value, row.original.unit),\n  },\n  {\n    accessorKey: 'change',\n    header: 'Change',\n    cell: ({ getValue }) => {\n      const change = getValue() as number\n      const isFlat = change === 0\n      const isUp = change > 0\n      const Icon = isFlat ? Minus : isUp ? TrendingUp : TrendingDown\n\n      return (\n        <span\n          className={cn(\n            'inline-flex items-center gap-1 text-sm font-medium',\n            isFlat\n              ? 'text-muted-foreground'\n              : isUp\n                ? 'text-success'\n                : 'text-destructive',\n          )}\n        >\n          <Icon className=\"h-3.5 w-3.5\" />\n          {isUp ? '+' : ''}\n          {change.toFixed(1)}%\n        </span>\n      )\n    },\n  },\n  {\n    id: 'trend',\n    header: 'Trend',\n    cell: ({ row }) => (\n      <Sparkline\n        data={row.original.trend}\n        className={cn(\n          'h-7 w-24',\n          row.original.change >= 0\n            ? 'text-success'\n            : 'text-destructive',\n        )}\n      />\n    ),\n  },\n]\n",
       "type": "registry:component",
       "target": "@components/tables/kpi-table/columns.tsx"
     },
@@ -42,5 +42,16 @@
       "target": "@components/tables/kpi-table/index.tsx"
     }
   ],
+  "cssVars": {
+    "theme": {
+      "color-success": "var(--success)"
+    },
+    "light": {
+      "success": "oklch(0.52 0.09 160)"
+    },
+    "dark": {
+      "success": "oklch(0.76 0.1 160)"
+    }
+  },
   "type": "registry:block"
 }

@@ -24,9 +24,9 @@ const icons = {
 } satisfies Record<ProductKind, unknown>
 
 const statusDot: Record<StockStatus, string> = {
-  Ready: 'bg-emerald-500',
-  Low: 'bg-amber-500',
-  Backorder: 'bg-red-500',
+  Ready: 'bg-success',
+  Low: 'bg-warning',
+  Backorder: 'bg-destructive',
 }
 
 const number = new Intl.NumberFormat('en-US')

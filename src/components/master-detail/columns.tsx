@@ -23,8 +23,8 @@ export const currency = (value: number) =>
 
 // One hue per meaning, and the label always carries the status too
 const statusStyle: Record<string, string> = {
-  Delivered: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-  Processing: 'bg-sky-500/10 text-sky-700 dark:text-sky-400',
+  Delivered: 'bg-success/10 text-success',
+  Processing: 'bg-info/10 text-info',
   Cancelled: 'bg-muted text-muted-foreground',
 }
 

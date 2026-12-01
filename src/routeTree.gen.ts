@@ -14,6 +14,7 @@ import { Route as AnimatedIconsTableRouteImport } from './routes/animated-icons-
 import { Route as AnomalyInvestigationTableRouteImport } from './routes/anomaly-investigation-table'
 import { Route as AsyncActionsTableRouteImport } from './routes/async-actions-table'
 import { Route as BuilderRouteImport } from './routes/builder'
+import { Route as BulkActionsTableRouteImport } from './routes/bulk-actions-table'
 import { Route as ChangeReviewTableRouteImport } from './routes/change-review-table'
 import { Route as CohortRetentionTableRouteImport } from './routes/cohort-retention-table'
 import { Route as ColumnPinningTableRouteImport } from './routes/column-pinning-table'
@@ -48,8 +49,11 @@ import { Route as ParamsFilterTableRouteImport } from './routes/params-filter-ta
 import { Route as PermissionsMatrixTableRouteImport } from './routes/permissions-matrix-table'
 import { Route as PivotTableRouteImport } from './routes/pivot-table'
 import { Route as ProductionDashboardTableRouteImport } from './routes/production-dashboard-table'
+import { Route as QueryMutationsTableRouteImport } from './routes/query-mutations-table'
+import { Route as RealtimeCollabTableRouteImport } from './routes/realtime-collab-table'
 import { Route as ReorderTableRouteImport } from './routes/reorder-table'
 import { Route as ResizableTableRouteImport } from './routes/resizable-table'
+import { Route as SavedViewsTableRouteImport } from './routes/saved-views-table'
 import { Route as ScheduleMatrixTableRouteImport } from './routes/schedule-matrix-table'
 import { Route as ServerCombinedTableRouteImport } from './routes/server-combined-table'
 import { Route as ServerFilterRouteImport } from './routes/server-filter'
@@ -57,6 +61,7 @@ import { Route as ServerTableRouteImport } from './routes/server-table'
 import { Route as SplitDetailTableRouteImport } from './routes/split-detail-table'
 import { Route as SpreadsheetTableRouteImport } from './routes/spreadsheet-table'
 import { Route as ToolbarFilterTableRouteImport } from './routes/toolbar-filter-table'
+import { Route as TransactionsTableRouteImport } from './routes/transactions-table'
 import { Route as TreeReorderRouteImport } from './routes/tree-reorder'
 import { Route as TreeSelectRouteImport } from './routes/tree-select'
 import { Route as TreeTableRouteImport } from './routes/tree-table'
@@ -123,6 +128,11 @@ const AsyncActionsTableRoute = AsyncActionsTableRouteImport.update({
 const BuilderRoute = BuilderRouteImport.update({
   id: '/builder',
   path: '/builder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BulkActionsTableRoute = BulkActionsTableRouteImport.update({
+  id: '/bulk-actions-table',
+  path: '/bulk-actions-table',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ChangeReviewTableRoute = ChangeReviewTableRouteImport.update({
@@ -298,6 +308,16 @@ const ProductionDashboardTableRoute =
     path: '/production-dashboard-table',
     getParentRoute: () => rootRouteImport,
   } as any)
+const QueryMutationsTableRoute = QueryMutationsTableRouteImport.update({
+  id: '/query-mutations-table',
+  path: '/query-mutations-table',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RealtimeCollabTableRoute = RealtimeCollabTableRouteImport.update({
+  id: '/realtime-collab-table',
+  path: '/realtime-collab-table',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReorderTableRoute = ReorderTableRouteImport.update({
   id: '/reorder-table',
   path: '/reorder-table',
@@ -306,6 +326,11 @@ const ReorderTableRoute = ReorderTableRouteImport.update({
 const ResizableTableRoute = ResizableTableRouteImport.update({
   id: '/resizable-table',
   path: '/resizable-table',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SavedViewsTableRoute = SavedViewsTableRouteImport.update({
+  id: '/saved-views-table',
+  path: '/saved-views-table',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScheduleMatrixTableRoute = ScheduleMatrixTableRouteImport.update({
@@ -341,6 +366,11 @@ const SpreadsheetTableRoute = SpreadsheetTableRouteImport.update({
 const ToolbarFilterTableRoute = ToolbarFilterTableRouteImport.update({
   id: '/toolbar-filter-table',
   path: '/toolbar-filter-table',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TransactionsTableRoute = TransactionsTableRouteImport.update({
+  id: '/transactions-table',
+  path: '/transactions-table',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TreeReorderRoute = TreeReorderRouteImport.update({
@@ -558,6 +588,7 @@ export interface FileRoutesByFullPath {
   '/anomaly-investigation-table': typeof AnomalyInvestigationTableRoute
   '/async-actions-table': typeof AsyncActionsTableRoute
   '/builder': typeof BuilderRoute
+  '/bulk-actions-table': typeof BulkActionsTableRoute
   '/change-review-table': typeof ChangeReviewTableRoute
   '/cohort-retention-table': typeof CohortRetentionTableRoute
   '/column-pinning-table': typeof ColumnPinningTableRoute
@@ -592,8 +623,11 @@ export interface FileRoutesByFullPath {
   '/permissions-matrix-table': typeof PermissionsMatrixTableRoute
   '/pivot-table': typeof PivotTableRoute
   '/production-dashboard-table': typeof ProductionDashboardTableRoute
+  '/query-mutations-table': typeof QueryMutationsTableRoute
+  '/realtime-collab-table': typeof RealtimeCollabTableRoute
   '/reorder-table': typeof ReorderTableRoute
   '/resizable-table': typeof ResizableTableRoute
+  '/saved-views-table': typeof SavedViewsTableRoute
   '/schedule-matrix-table': typeof ScheduleMatrixTableRoute
   '/server-combined-table': typeof ServerCombinedTableRoute
   '/server-filter': typeof ServerFilterRoute
@@ -601,6 +635,7 @@ export interface FileRoutesByFullPath {
   '/split-detail-table': typeof SplitDetailTableRoute
   '/spreadsheet-table': typeof SpreadsheetTableRoute
   '/toolbar-filter-table': typeof ToolbarFilterTableRoute
+  '/transactions-table': typeof TransactionsTableRoute
   '/tree-reorder': typeof TreeReorderRoute
   '/tree-select': typeof TreeSelectRoute
   '/tree-table': typeof TreeTableRoute
@@ -649,6 +684,7 @@ export interface FileRoutesByTo {
   '/anomaly-investigation-table': typeof AnomalyInvestigationTableRoute
   '/async-actions-table': typeof AsyncActionsTableRoute
   '/builder': typeof BuilderRoute
+  '/bulk-actions-table': typeof BulkActionsTableRoute
   '/change-review-table': typeof ChangeReviewTableRoute
   '/cohort-retention-table': typeof CohortRetentionTableRoute
   '/column-pinning-table': typeof ColumnPinningTableRoute
@@ -683,8 +719,11 @@ export interface FileRoutesByTo {
   '/permissions-matrix-table': typeof PermissionsMatrixTableRoute
   '/pivot-table': typeof PivotTableRoute
   '/production-dashboard-table': typeof ProductionDashboardTableRoute
+  '/query-mutations-table': typeof QueryMutationsTableRoute
+  '/realtime-collab-table': typeof RealtimeCollabTableRoute
   '/reorder-table': typeof ReorderTableRoute
   '/resizable-table': typeof ResizableTableRoute
+  '/saved-views-table': typeof SavedViewsTableRoute
   '/schedule-matrix-table': typeof ScheduleMatrixTableRoute
   '/server-combined-table': typeof ServerCombinedTableRoute
   '/server-filter': typeof ServerFilterRoute
@@ -692,6 +731,7 @@ export interface FileRoutesByTo {
   '/split-detail-table': typeof SplitDetailTableRoute
   '/spreadsheet-table': typeof SpreadsheetTableRoute
   '/toolbar-filter-table': typeof ToolbarFilterTableRoute
+  '/transactions-table': typeof TransactionsTableRoute
   '/tree-reorder': typeof TreeReorderRoute
   '/tree-select': typeof TreeSelectRoute
   '/tree-table': typeof TreeTableRoute
@@ -741,6 +781,7 @@ export interface FileRoutesById {
   '/anomaly-investigation-table': typeof AnomalyInvestigationTableRoute
   '/async-actions-table': typeof AsyncActionsTableRoute
   '/builder': typeof BuilderRoute
+  '/bulk-actions-table': typeof BulkActionsTableRoute
   '/change-review-table': typeof ChangeReviewTableRoute
   '/cohort-retention-table': typeof CohortRetentionTableRoute
   '/column-pinning-table': typeof ColumnPinningTableRoute
@@ -775,8 +816,11 @@ export interface FileRoutesById {
   '/permissions-matrix-table': typeof PermissionsMatrixTableRoute
   '/pivot-table': typeof PivotTableRoute
   '/production-dashboard-table': typeof ProductionDashboardTableRoute
+  '/query-mutations-table': typeof QueryMutationsTableRoute
+  '/realtime-collab-table': typeof RealtimeCollabTableRoute
   '/reorder-table': typeof ReorderTableRoute
   '/resizable-table': typeof ResizableTableRoute
+  '/saved-views-table': typeof SavedViewsTableRoute
   '/schedule-matrix-table': typeof ScheduleMatrixTableRoute
   '/server-combined-table': typeof ServerCombinedTableRoute
   '/server-filter': typeof ServerFilterRoute
@@ -784,6 +828,7 @@ export interface FileRoutesById {
   '/split-detail-table': typeof SplitDetailTableRoute
   '/spreadsheet-table': typeof SpreadsheetTableRoute
   '/toolbar-filter-table': typeof ToolbarFilterTableRoute
+  '/transactions-table': typeof TransactionsTableRoute
   '/tree-reorder': typeof TreeReorderRoute
   '/tree-select': typeof TreeSelectRoute
   '/tree-table': typeof TreeTableRoute
@@ -834,6 +879,7 @@ export interface FileRouteTypes {
     | '/anomaly-investigation-table'
     | '/async-actions-table'
     | '/builder'
+    | '/bulk-actions-table'
     | '/change-review-table'
     | '/cohort-retention-table'
     | '/column-pinning-table'
@@ -868,8 +914,11 @@ export interface FileRouteTypes {
     | '/permissions-matrix-table'
     | '/pivot-table'
     | '/production-dashboard-table'
+    | '/query-mutations-table'
+    | '/realtime-collab-table'
     | '/reorder-table'
     | '/resizable-table'
+    | '/saved-views-table'
     | '/schedule-matrix-table'
     | '/server-combined-table'
     | '/server-filter'
@@ -877,6 +926,7 @@ export interface FileRouteTypes {
     | '/split-detail-table'
     | '/spreadsheet-table'
     | '/toolbar-filter-table'
+    | '/transactions-table'
     | '/tree-reorder'
     | '/tree-select'
     | '/tree-table'
@@ -925,6 +975,7 @@ export interface FileRouteTypes {
     | '/anomaly-investigation-table'
     | '/async-actions-table'
     | '/builder'
+    | '/bulk-actions-table'
     | '/change-review-table'
     | '/cohort-retention-table'
     | '/column-pinning-table'
@@ -959,8 +1010,11 @@ export interface FileRouteTypes {
     | '/permissions-matrix-table'
     | '/pivot-table'
     | '/production-dashboard-table'
+    | '/query-mutations-table'
+    | '/realtime-collab-table'
     | '/reorder-table'
     | '/resizable-table'
+    | '/saved-views-table'
     | '/schedule-matrix-table'
     | '/server-combined-table'
     | '/server-filter'
@@ -968,6 +1022,7 @@ export interface FileRouteTypes {
     | '/split-detail-table'
     | '/spreadsheet-table'
     | '/toolbar-filter-table'
+    | '/transactions-table'
     | '/tree-reorder'
     | '/tree-select'
     | '/tree-table'
@@ -1016,6 +1071,7 @@ export interface FileRouteTypes {
     | '/anomaly-investigation-table'
     | '/async-actions-table'
     | '/builder'
+    | '/bulk-actions-table'
     | '/change-review-table'
     | '/cohort-retention-table'
     | '/column-pinning-table'
@@ -1050,8 +1106,11 @@ export interface FileRouteTypes {
     | '/permissions-matrix-table'
     | '/pivot-table'
     | '/production-dashboard-table'
+    | '/query-mutations-table'
+    | '/realtime-collab-table'
     | '/reorder-table'
     | '/resizable-table'
+    | '/saved-views-table'
     | '/schedule-matrix-table'
     | '/server-combined-table'
     | '/server-filter'
@@ -1059,6 +1118,7 @@ export interface FileRouteTypes {
     | '/split-detail-table'
     | '/spreadsheet-table'
     | '/toolbar-filter-table'
+    | '/transactions-table'
     | '/tree-reorder'
     | '/tree-select'
     | '/tree-table'
@@ -1108,6 +1168,7 @@ export interface RootRouteChildren {
   AnomalyInvestigationTableRoute: typeof AnomalyInvestigationTableRoute
   AsyncActionsTableRoute: typeof AsyncActionsTableRoute
   BuilderRoute: typeof BuilderRoute
+  BulkActionsTableRoute: typeof BulkActionsTableRoute
   ChangeReviewTableRoute: typeof ChangeReviewTableRoute
   CohortRetentionTableRoute: typeof CohortRetentionTableRoute
   ColumnPinningTableRoute: typeof ColumnPinningTableRoute
@@ -1142,8 +1203,11 @@ export interface RootRouteChildren {
   PermissionsMatrixTableRoute: typeof PermissionsMatrixTableRoute
   PivotTableRoute: typeof PivotTableRoute
   ProductionDashboardTableRoute: typeof ProductionDashboardTableRoute
+  QueryMutationsTableRoute: typeof QueryMutationsTableRoute
+  RealtimeCollabTableRoute: typeof RealtimeCollabTableRoute
   ReorderTableRoute: typeof ReorderTableRoute
   ResizableTableRoute: typeof ResizableTableRoute
+  SavedViewsTableRoute: typeof SavedViewsTableRoute
   ScheduleMatrixTableRoute: typeof ScheduleMatrixTableRoute
   ServerCombinedTableRoute: typeof ServerCombinedTableRoute
   ServerFilterRoute: typeof ServerFilterRoute
@@ -1151,6 +1215,7 @@ export interface RootRouteChildren {
   SplitDetailTableRoute: typeof SplitDetailTableRoute
   SpreadsheetTableRoute: typeof SpreadsheetTableRoute
   ToolbarFilterTableRoute: typeof ToolbarFilterTableRoute
+  TransactionsTableRoute: typeof TransactionsTableRoute
   TreeReorderRoute: typeof TreeReorderRoute
   TreeSelectRoute: typeof TreeSelectRoute
   TreeTableRoute: typeof TreeTableRoute
@@ -1229,6 +1294,13 @@ declare module '@tanstack/react-router' {
       path: '/builder'
       fullPath: '/builder'
       preLoaderRoute: typeof BuilderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bulk-actions-table': {
+      id: '/bulk-actions-table'
+      path: '/bulk-actions-table'
+      fullPath: '/bulk-actions-table'
+      preLoaderRoute: typeof BulkActionsTableRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/change-review-table': {
@@ -1469,6 +1541,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProductionDashboardTableRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/query-mutations-table': {
+      id: '/query-mutations-table'
+      path: '/query-mutations-table'
+      fullPath: '/query-mutations-table'
+      preLoaderRoute: typeof QueryMutationsTableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/realtime-collab-table': {
+      id: '/realtime-collab-table'
+      path: '/realtime-collab-table'
+      fullPath: '/realtime-collab-table'
+      preLoaderRoute: typeof RealtimeCollabTableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reorder-table': {
       id: '/reorder-table'
       path: '/reorder-table'
@@ -1481,6 +1567,13 @@ declare module '@tanstack/react-router' {
       path: '/resizable-table'
       fullPath: '/resizable-table'
       preLoaderRoute: typeof ResizableTableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saved-views-table': {
+      id: '/saved-views-table'
+      path: '/saved-views-table'
+      fullPath: '/saved-views-table'
+      preLoaderRoute: typeof SavedViewsTableRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/schedule-matrix-table': {
@@ -1530,6 +1623,13 @@ declare module '@tanstack/react-router' {
       path: '/toolbar-filter-table'
       fullPath: '/toolbar-filter-table'
       preLoaderRoute: typeof ToolbarFilterTableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/transactions-table': {
+      id: '/transactions-table'
+      path: '/transactions-table'
+      fullPath: '/transactions-table'
+      preLoaderRoute: typeof TransactionsTableRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tree-reorder': {
@@ -1828,6 +1928,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnomalyInvestigationTableRoute: AnomalyInvestigationTableRoute,
   AsyncActionsTableRoute: AsyncActionsTableRoute,
   BuilderRoute: BuilderRoute,
+  BulkActionsTableRoute: BulkActionsTableRoute,
   ChangeReviewTableRoute: ChangeReviewTableRoute,
   CohortRetentionTableRoute: CohortRetentionTableRoute,
   ColumnPinningTableRoute: ColumnPinningTableRoute,
@@ -1862,8 +1963,11 @@ const rootRouteChildren: RootRouteChildren = {
   PermissionsMatrixTableRoute: PermissionsMatrixTableRoute,
   PivotTableRoute: PivotTableRoute,
   ProductionDashboardTableRoute: ProductionDashboardTableRoute,
+  QueryMutationsTableRoute: QueryMutationsTableRoute,
+  RealtimeCollabTableRoute: RealtimeCollabTableRoute,
   ReorderTableRoute: ReorderTableRoute,
   ResizableTableRoute: ResizableTableRoute,
+  SavedViewsTableRoute: SavedViewsTableRoute,
   ScheduleMatrixTableRoute: ScheduleMatrixTableRoute,
   ServerCombinedTableRoute: ServerCombinedTableRoute,
   ServerFilterRoute: ServerFilterRoute,
@@ -1871,6 +1975,7 @@ const rootRouteChildren: RootRouteChildren = {
   SplitDetailTableRoute: SplitDetailTableRoute,
   SpreadsheetTableRoute: SpreadsheetTableRoute,
   ToolbarFilterTableRoute: ToolbarFilterTableRoute,
+  TransactionsTableRoute: TransactionsTableRoute,
   TreeReorderRoute: TreeReorderRoute,
   TreeSelectRoute: TreeSelectRoute,
   TreeTableRoute: TreeTableRoute,

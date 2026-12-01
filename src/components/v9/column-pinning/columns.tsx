@@ -19,8 +19,8 @@ export type Employee = {
 
 // Soft status pills: one hue per meaning, never the solid default badge
 const statusStyle: Record<Employee['status'], string> = {
-  Active: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-  'On leave': 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
+  Active: 'bg-success/10 text-success',
+  'On leave': 'bg-warning/10 text-warning',
   Inactive: 'bg-muted text-muted-foreground',
 }
 

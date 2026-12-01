@@ -123,6 +123,7 @@ describe('page metadata', () => {
 
 type RegistryFile = { path: string; target: string }
 type RegistryItem = {
+  type?: string
   name: string
   files: RegistryFile[]
   dependencies?: string[]
@@ -141,6 +142,8 @@ const KNOWN_UNINSTALLABLE_IMPORTS = new Set([
 ])
 
 const registry = JSON.parse(read('registry.json')) as { items: RegistryItem[] }
+// The optional theme is CSS variables only: no files, no v9 twin
+const tables = registry.items.filter((item) => item.type !== 'registry:theme')
 const builtIndex = JSON.parse(read('public/r/registry.json')) as {
   items: Array<{ name: string }>
 }
@@ -160,14 +163,17 @@ describe('registry', () => {
   it('has a built v8 and v9 file for every item (run `npm run registry:build`)', () => {
     const built = new Set(builtIndex.items.map((item) => item.name))
     const missing = registry.items.flatMap((item) =>
-      [item.name, `${item.name}-v9`].filter(
+      (item.type === 'registry:theme'
+        ? [item.name]
+        : [item.name, `${item.name}-v9`]
+      ).filter(
         (name) => !built.has(name) || !existsSync(`public/r/${name}.json`),
       ),
     )
     expect(missing).toEqual([])
   })
 
-  describe.each(registry.items)('$name', (item) => {
+  describe.each(tables)('$name', (item) => {
     it('points at source files that exist', () => {
       expect(
         item.files.map((file) => file.path).filter((path) => !existsSync(path)),

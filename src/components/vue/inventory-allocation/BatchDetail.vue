@@ -62,7 +62,7 @@ function validateAllocation(batch: SkuRow['batches'][number], n: number) {
         allocated
         <template v-if="metrics.unallocated > 0">
           ·
-          <span class="font-medium text-amber-700 dark:text-amber-400">
+          <span class="font-medium text-warning">
             {{ metrics.unallocated.toLocaleString() }} still open
           </span>
         </template>
@@ -104,7 +104,7 @@ function validateAllocation(batch: SkuRow['batches'][number], n: number) {
                 <Badge
                   v-if="isExpired(batch)"
                   variant="outline"
-                  class="border-transparent bg-red-500/10 text-red-700 dark:text-red-400"
+                  class="border-transparent bg-destructive/10 text-destructive"
                 >
                   Expired
                 </Badge>

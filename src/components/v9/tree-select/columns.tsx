@@ -16,8 +16,8 @@ export type OrgNode = {
 
 // One hue per meaning, and the label always carries the status too
 const statusStyle: Record<string, string> = {
-  Active: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-  Pending: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
+  Active: 'bg-success/10 text-success',
+  Pending: 'bg-warning/10 text-warning',
   Inactive: 'bg-muted text-muted-foreground',
 }
 

@@ -45,7 +45,7 @@ export const columns: ColumnDef<Deployment>[] = [
           d.id === currentProductionId
             ? h(
                 'span',
-                { class: 'rounded-sm bg-sky-500/15 px-1 text-[11px] text-sky-700 dark:text-sky-300' },
+                { class: 'rounded-sm bg-info/15 px-1 text-[11px] text-info' },
                 'Current',
               )
             : null,

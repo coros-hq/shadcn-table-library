@@ -24,8 +24,8 @@ export function ProductActions({ name }: ProductActionsProps) {
         aria-label={`${added ? 'Remove' : 'Add'} ${name} ${added ? 'from' : 'to'} the purchase order`}
         onClick={() => setAdded((value) => !value)}
         className={cn(
-          'size-7 rounded-full text-amber-600 hover:text-amber-600 dark:text-amber-400',
-          added && 'border-amber-500 bg-amber-500/10',
+          'size-7 rounded-full text-warning hover:text-warning',
+          added && 'border-warning bg-warning/10',
         )}
       >
         <Plus
@@ -39,7 +39,7 @@ export function ProductActions({ name }: ProductActionsProps) {
         aria-pressed={watching}
         aria-label={`${watching ? 'Stop watching' : 'Watch'} stock of ${name}`}
         onClick={() => setWatching((value) => !value)}
-        className="size-7 text-amber-600 hover:text-amber-600 dark:text-amber-400"
+        className="size-7 text-warning hover:text-warning"
       >
         <Bell className={cn('size-4', watching && 'fill-current')} />
       </Button>

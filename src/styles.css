@@ -1,3 +1,6 @@
+/* Hallmark · theme: custom · idea: "selecting a row is the brand: the highlighter run over a printout" · vibe: "layered green-grey sheets, one lime highlight" · redesign: restyle (+ docs shell) · shape: app screen · posture: light/grotesk-sans/chromatic-lime · axes: light/grotesk-sans/chromatic-lime · faces: Rethink Sans (display), Onest (body), Geist Mono (code, figures) · accent: oklch(0.92 0.19 122) as a fill only, because a lime ring or lime text disappears on white */
+/* critique: the old system was one white (or one black) plane with lines; this one separates frame, sheet, stage and table by tone, and keeps hue for state */
+
 @import 'tailwindcss';
 
 /* Generated/non-app files full of class-like strings */
@@ -10,34 +13,19 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Variable fonts, Latin subset: one file covers every weight */
 @font-face {
-  font-family: 'Outfit';
-  src: url('/fonts/Outfit-Regular.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Onest';
+  src: url('/fonts/Onest-Latin.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Outfit';
-  src: url('/fonts/Outfit-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Outfit';
-  src: url('/fonts/Outfit-SemiBold.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Outfit';
-  src: url('/fonts/Outfit-Bold.woff2') format('woff2');
-  font-weight: 700;
+  font-family: 'Rethink Sans';
+  src: url('/fonts/RethinkSans-Latin.woff2') format('woff2');
+  font-weight: 400 800;
   font-style: normal;
   font-display: swap;
 }
@@ -52,94 +40,232 @@
 }
 
 :root {
-  /* Code highlighting — Vesper palette, darkened for light backgrounds */
-  --code-fg: #171717;
-  --code-muted: #737373;
-  --code-comment: #a3a3a3;
-  --code-accent: #b45309;
-  --code-string: #0f766e;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  /* Orange and black: a grey frame, a near-white sheet, the table brightest,
+     and one orange that marks where you are, what is selected and the main
+     action. Neutrals carry a faint warm cast (hue 60) so they sit with it. */
+
+  /* Surfaces, back to front */
+  --chrome: oklch(0.945 0.004 60); /* the frame: sidebar and the gutter round the panel */
+  --background: oklch(0.985 0.001 60); /* the panel you read on */
+  --stage: oklch(0.955 0.003 60); /* what a live demo stands on */
+  --card: oklch(1 0 0); /* the table: brightest thing on the page */
+  --card-foreground: oklch(0.2 0.005 60);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  --popover-foreground: oklch(0.2 0.005 60);
+  --inset: oklch(0.22 0.005 60); /* install commands and code: an ink plane */
+  --inset-foreground: oklch(0.93 0.003 60);
+  --inset-muted: oklch(0.68 0.006 60);
+  --table-head: oklch(0.965 0.002 60);
+
+  /* Ink */
+  --foreground: oklch(0.2 0.005 60);
+  --muted-foreground: oklch(0.47 0.005 60);
+
+  /* Fills and lines */
+  --muted: oklch(0.95 0.003 60);
+  --secondary: oklch(0.94 0.003 60);
+  --secondary-foreground: oklch(0.2 0.005 60);
+  --accent: oklch(0.94 0.003 60);
+  --accent-foreground: oklch(0.2 0.005 60);
+  --border: oklch(0.9 0.003 60);
+  --input: oklch(0.86 0.004 60);
+  --ring: oklch(0.62 0.19 45);
+
+  /* The accent: a fill with black on it; too light for text on white */
+  --primary: oklch(0.7 0.19 45);
+  --primary-foreground: oklch(0.2 0.005 60);
+
+  /* Status: pulled back, and kept off orange's hue, so the accent stays the loudest thing on screen */
+  --success: oklch(0.52 0.09 160);
+  --warning: oklch(0.56 0.11 90);
+  --info: oklch(0.52 0.09 240);
+  --tag: oklch(0.52 0.1 310); /* a category that isn't a status: shift type, file kind */
+  --destructive: oklch(0.53 0.2 18);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  /* Charts: one grey ramp, light to dark */
+  --chart-1: oklch(0.85 0.006 60);
+  --chart-2: oklch(0.68 0.006 60);
+  --chart-3: oklch(0.55 0.006 60);
+  --chart-4: oklch(0.42 0.006 60);
+  --chart-5: oklch(0.3 0.006 60);
+
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+
+  --sidebar: var(--chrome);
+  --sidebar-foreground: oklch(0.2 0.005 60);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.91 0.005 60);
+  --sidebar-accent-foreground: oklch(0.2 0.005 60);
+  --sidebar-border: oklch(0.86 0.004 60);
+  --sidebar-ring: var(--ring);
+
+  /* Code highlighting, on the ink plane in both themes */
+  --code-fg: oklch(0.93 0.003 60);
+  --code-muted: oklch(0.7 0.006 60);
+  --code-comment: oklch(0.56 0.006 60);
+  --code-accent: oklch(0.76 0.16 50);
+  --code-string: oklch(0.8 0.08 200);
 }
 
 .dark {
-  /* Code highlighting — Vesper palette */
-  --code-fg: #ffffff;
-  --code-muted: #a0a0a0;
-  --code-comment: #6b6b6b;
-  --code-accent: #ffc799;
-  --code-string: #99ffe4;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(1 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --chrome: oklch(0.13 0.003 60);
+  --background: oklch(0.2 0.004 60);
+  --stage: oklch(0.165 0.003 60);
+  --card: oklch(0.245 0.004 60);
+  --card-foreground: oklch(0.95 0.002 60);
+  --popover: oklch(0.245 0.004 60);
+  --popover-foreground: oklch(0.95 0.002 60);
+  --inset: oklch(0.11 0.003 60);
+  --inset-foreground: oklch(0.93 0.003 60);
+  --inset-muted: oklch(0.62 0.006 60);
+  --table-head: oklch(0.275 0.005 60);
+
+  --foreground: oklch(0.95 0.002 60);
+  --muted-foreground: oklch(0.7 0.005 60);
+
+  --muted: oklch(0.27 0.004 60);
+  --secondary: oklch(0.29 0.004 60);
+  --secondary-foreground: oklch(0.95 0.002 60);
+  --accent: oklch(0.29 0.004 60);
+  --accent-foreground: oklch(0.95 0.002 60);
+  --border: oklch(0.3 0.004 60);
+  --input: oklch(0.36 0.005 60);
+  --ring: oklch(0.74 0.17 50);
+
+  --primary: oklch(0.72 0.18 48);
+  --primary-foreground: oklch(0.18 0.005 60);
+
+  --success: oklch(0.76 0.1 160);
+  --warning: oklch(0.85 0.12 95);
+  --info: oklch(0.76 0.09 240);
+  --tag: oklch(0.76 0.08 310);
+  --destructive: oklch(0.68 0.18 18);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --chart-1: oklch(0.32 0.006 60);
+  --chart-2: oklch(0.45 0.006 60);
+  --chart-3: oklch(0.58 0.006 60);
+  --chart-4: oklch(0.72 0.006 60);
+  --chart-5: oklch(0.86 0.006 60);
+
+  --sidebar: var(--chrome);
+  --sidebar-foreground: oklch(0.95 0.002 60);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: oklch(0.22 0.004 60);
+  --sidebar-accent-foreground: oklch(0.95 0.002 60);
+  --sidebar-border: oklch(0.27 0.004 60);
+  --sidebar-ring: var(--ring);
+
+  --code-fg: oklch(0.93 0.003 60);
+  --code-muted: oklch(0.66 0.006 60);
+  --code-comment: oklch(0.5 0.006 60);
+  --code-accent: oklch(0.76 0.16 50);
+  --code-string: oklch(0.8 0.08 200);
+}
+
+/* Palettes from Inkwell's theme list (inkwell-website/src/lib/themes.ts).
+   Each sets Inkwell's five colours per mode (bg, sidebar, accent, text,
+   border) plus an accent-fg that clears 4.8:1, and the rules below derive
+   ShadTable's surfaces from them. No data-theme means the ShadTable default. */
+:root[data-theme='graphite'] {
+  --t-bg: #ffffff; --t-sidebar: #f7f7f7; --t-accent: #171717; --t-accent-fg: #ffffff; --t-text: #171717; --t-border: #e6e6e6;
+}
+:root.dark[data-theme='graphite'] {
+  /* Onyx */
+  --t-bg: #1a1a1a; --t-sidebar: #202020; --t-accent: #d9d9d9; --t-accent-fg: #1a1a1a; --t-text: #e6e6e6; --t-border: #2e2e2e;
+}
+:root[data-theme='parchment'] {
+  --t-bg: #f8f5f0; --t-sidebar: #ede9e0; --t-accent: #b86e2a; --t-accent-fg: #000000; --t-text: #1e1b17; --t-border: #e0d8cc;
+}
+:root.dark[data-theme='parchment'] {
+  /* Midnight */
+  --t-bg: #1a1714; --t-sidebar: #161412; --t-accent: #c07840; --t-accent-fg: #1a1714; --t-text: #f5f4f2; --t-border: #2e2a26;
+}
+:root[data-theme='sepia'] {
+  --t-bg: #f4ebda; --t-sidebar: #ede2cf; --t-accent: #c04a1a; --t-accent-fg: #ffffff; --t-text: #2a1e14; --t-border: #ddd1bb;
+}
+:root.dark[data-theme='sepia'] {
+  /* Gruvbox */
+  --t-bg: #282828; --t-sidebar: #1d2021; --t-accent: #d79921; --t-accent-fg: #282828; --t-text: #ebdbb2; --t-border: #504945;
+}
+
+/* Shared by every palette, both modes */
+:root[data-theme]:not([data-theme='shadtable']) {
+  --background: var(--t-bg);
+  --foreground: var(--t-text);
+  --card-foreground: var(--t-text);
+  --popover-foreground: var(--t-text);
+  --secondary-foreground: var(--t-text);
+  --accent-foreground: var(--t-text);
+  --border: var(--t-border);
+  --input: color-mix(in oklch, var(--t-border), var(--t-text) 15%);
+  --primary: var(--t-accent);
+  --primary-foreground: var(--t-accent-fg);
+  --ring: var(--t-accent);
+  --sidebar: var(--chrome);
+  --sidebar-foreground: var(--t-text);
+  --sidebar-primary: var(--t-accent);
+  --sidebar-primary-foreground: var(--t-accent-fg);
+  --sidebar-border: color-mix(in oklch, var(--t-border), var(--t-text) 10%);
+  --sidebar-ring: var(--t-accent);
+  --code-accent: color-mix(in oklch, var(--t-accent), white 30%);
+}
+/* Light: the sidebar colour is the frame; the table is lifted toward white */
+:root[data-theme]:not([data-theme='shadtable']):not(.dark) {
+  --chrome: var(--t-sidebar);
+  --stage: color-mix(in oklch, var(--t-bg), var(--t-text) 4%);
+  --card: color-mix(in oklch, var(--t-bg), white 70%);
+  --popover: var(--card);
+  --table-head: color-mix(in oklch, var(--t-bg), var(--t-text) 3%);
+  --inset: color-mix(in oklch, var(--t-text), black 15%);
+  --inset-foreground: var(--t-bg);
+  --inset-muted: color-mix(in oklch, var(--t-bg) 55%, var(--t-text));
+  --muted: color-mix(in oklch, var(--t-bg), var(--t-text) 5%);
+  --muted-foreground: color-mix(in oklch, var(--t-text) 62%, var(--t-bg));
+  --secondary: color-mix(in oklch, var(--t-bg), var(--t-text) 7%);
+  --accent: var(--secondary);
+  --sidebar-accent: color-mix(in oklch, var(--t-sidebar), var(--t-text) 7%);
+}
+/* Dark: the frame sinks below the panel, whatever the source sidebar was */
+:root.dark[data-theme]:not([data-theme='shadtable']) {
+  --chrome: color-mix(in oklch, var(--t-bg), black 30%);
+  --stage: color-mix(in oklch, var(--t-bg), black 18%);
+  --card: color-mix(in oklch, var(--t-bg), var(--t-text) 6%);
+  --popover: var(--card);
+  --table-head: color-mix(in oklch, var(--t-bg), var(--t-text) 10%);
+  --inset: color-mix(in oklch, var(--t-bg), black 45%);
+  --inset-foreground: var(--t-text);
+  --inset-muted: color-mix(in oklch, var(--t-text) 55%, var(--t-bg));
+  --muted: color-mix(in oklch, var(--t-bg), var(--t-text) 8%);
+  --muted-foreground: color-mix(in oklch, var(--t-text) 65%, var(--t-bg));
+  --secondary: color-mix(in oklch, var(--t-bg), var(--t-text) 10%);
+  --accent: var(--secondary);
+  --sidebar-accent: color-mix(in oklch, var(--chrome), var(--t-text) 8%);
+}
+/* Graphite's accent is ink, which vanishes on the ink code plane
+   (the :not() matches the shared rule's specificity, so this one wins) */
+:root[data-theme='graphite']:not([data-theme='shadtable']) {
+  --code-accent: color-mix(in oklch, var(--inset-foreground) 80%, var(--inset));
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html,
   body {
-    @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-chrome text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
 }
 
@@ -167,7 +293,18 @@
 }
 
 @theme inline {
-  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Onest', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Rethink Sans', 'Onest', ui-sans-serif, system-ui, sans-serif;
+  --color-chrome: var(--chrome);
+  --color-stage: var(--stage);
+  --color-inset: var(--inset);
+  --color-inset-foreground: var(--inset-foreground);
+  --color-inset-muted: var(--inset-muted);
+  --color-table-head: var(--table-head);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-tag: var(--tag);
   --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);

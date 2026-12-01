@@ -83,7 +83,7 @@ export function SplitDetailDemo() {
           ref={filters}
           role="group"
           aria-label="Show tickets"
-          className="inline-flex rounded-md border p-0.5"
+          className="inline-flex rounded-md border bg-background p-0.5"
         >
           {views.map((v) => (
             <button

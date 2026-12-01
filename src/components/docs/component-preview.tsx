@@ -145,7 +145,7 @@ export function ComponentPreview({
     // Preview and code share one card; the toggle lives in its top bar
     <Tabs
       defaultValue="preview"
-      className={`gap-0 overflow-hidden rounded-xl border bg-card ${
+      className={`gap-0 overflow-hidden rounded-xl border bg-background ${
         flat ? '[&_*]:shadow-none' : ''
       }`}
     >
@@ -188,11 +188,11 @@ export function ComponentPreview({
           {active === 'vue' ? 'Vue' : 'Svelte'}.
         </p>
       ) : null}
-      {/* Demos that paint bg-background (e.g. pinned columns) should match
-          this surface, not the page, so redefine it here as an opaque tint */}
+      {/* The demo stands on white. Inside it, bg-background means that same
+          white, so pinned columns, inputs and button groups match the table */}
       <TabsContent
         value="preview"
-        className="bg-background p-4 [--background:color-mix(in_oklch,var(--muted)_20%,var(--card))] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset sm:p-6"
+        className="bg-card p-4 [--background:var(--card)] focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset sm:p-6"
       >
         {preview}
       </TabsContent>

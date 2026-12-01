@@ -354,7 +354,7 @@ const fmt = (n: number) => String(Math.round(n * 1e4) / 1e4)
                     row.original.cells[COL_IDS.indexOf(cell.column.id)].kind === 'number' &&
                       'text-right tabular-nums',
                     row.original.cells[COL_IDS.indexOf(cell.column.id)].kind === 'error' &&
-                      'text-red-600 dark:text-red-400',
+                      'text-destructive',
                     inRange(row.index, COL_IDS.indexOf(cell.column.id)) && 'bg-primary/10',
                     active.r === row.index &&
                       active.c === COL_IDS.indexOf(cell.column.id) &&

@@ -111,7 +111,7 @@ const steps = [
     file: 'src/components/comparison/data-table.tsx',
     code: `function renderValue(value: FeatureValue) {
   if (typeof value === 'boolean') {
-    return value ? <Check className="text-emerald-600" /> : <X className="text-muted-foreground/40" />
+    return value ? <Check className="text-success" /> : <X className="text-muted-foreground/40" />
   }
   return value
 }`,

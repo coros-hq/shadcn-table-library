@@ -37,7 +37,7 @@
         {#if a.error}
           <CircleAlert class="size-4 text-destructive" />
         {:else if running(a)}
-          <LoaderCircle class="size-4 text-sky-600 motion-safe:animate-spin dark:text-sky-400" />
+          <LoaderCircle class="size-4 text-info motion-safe:animate-spin" />
         {:else}
           <CircleCheck class="size-4 text-muted-foreground" />
         {/if}

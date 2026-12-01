@@ -26,7 +26,7 @@ export function CohortRetentionDemo() {
         <div
           role="group"
           aria-label="Show retention as"
-          className="inline-flex rounded-md border p-0.5"
+          className="inline-flex rounded-md border bg-background p-0.5"
         >
           {modes.map((m) => (
             <button
@@ -80,7 +80,7 @@ function Legend() {
   return (
     <ul
       aria-label="Legend"
-      className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground [--cohort:var(--color-blue-600)] dark:[--cohort:var(--color-blue-500)]"
+      className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted-foreground [--cohort:var(--info)] dark:[--cohort:var(--info)]"
     >
       <li className="flex items-center gap-1.5">
         <span>0%</span>

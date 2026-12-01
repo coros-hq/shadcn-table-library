@@ -80,7 +80,7 @@ function rowClass(row: CatalogRow) {
     row.change && 'cursor-pointer',
     // Rows waiting for review stand out; everything else stays quiet
     (state === 'pending' || state === 'partial') &&
-      'bg-amber-500/[0.07] shadow-[inset_3px_0_0_var(--color-amber-500)] hover:bg-amber-500/[0.12]',
+      'bg-warning/[0.07] shadow-[inset_3px_0_0_var(--warning)] hover:bg-warning/[0.12]',
     state === 'rejected' && 'text-muted-foreground',
   )
 }

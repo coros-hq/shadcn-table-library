@@ -81,7 +81,7 @@
             size="sm"
             aria-label="{label}: {value ? formatDate(value) : 'not set'}"
             class={cn(
-              'h-8 w-28 justify-start px-2 font-normal tabular-nums',
+              'h-8 w-full justify-start bg-background px-2 font-normal tabular-nums',
               'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
               !value && 'text-muted-foreground',
             )}
@@ -112,7 +112,7 @@
       onValueChange={set}
       onOpenChange={(open) => !open && touch()}
     >
-      <Select.Trigger {...common} aria-label={label} class="h-8 w-32">
+      <Select.Trigger {...common} aria-label={label} class="h-8 w-full bg-background px-2">
         {#if value}{value}{:else}<span class="text-muted-foreground"
             >Choose…</span
           >{/if}
@@ -134,9 +134,8 @@
       {onblur}
       {onkeydown}
       class={cn(
-        'h-8 px-2',
-        field === 'description' && 'min-w-44',
-        field === 'amount' && 'ml-auto w-28 text-right tabular-nums',
+        'h-8 bg-background px-2',
+                field === 'amount' && 'text-right tabular-nums',
       )}
     />
   {/if}

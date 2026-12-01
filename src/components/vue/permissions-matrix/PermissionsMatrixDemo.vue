@@ -68,7 +68,7 @@ const roleNote = computed(() => {
         <Lock v-if="r.locked" class="size-3.5" />
         {{ r.name }}
         <template v-if="isDirty(r.id)">
-          <span aria-hidden="true" class="size-1.5 rounded-full bg-amber-500" />
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-warning" />
           <span class="sr-only">(unsaved changes)</span>
         </template>
       </button>

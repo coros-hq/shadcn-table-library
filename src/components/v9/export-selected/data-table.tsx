@@ -129,7 +129,7 @@ export function ExportSelectedTable({
 
         <div className="flex items-center gap-2">
           <div
-            className="inline-flex rounded-md border p-0.5"
+            className="inline-flex rounded-md border bg-background p-0.5"
             role="group"
             aria-label="Export format"
           >

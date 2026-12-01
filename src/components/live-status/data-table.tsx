@@ -84,12 +84,12 @@ export function LiveStatusTable({ data, onDataChange }: LiveStatusTableProps) {
         >
           <span className="relative flex size-2">
             {isLive && (
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
             )}
             <span
               className={cn(
                 'relative inline-flex size-2 rounded-full',
-                isLive ? 'bg-emerald-500' : 'bg-muted-foreground',
+                isLive ? 'bg-success' : 'bg-muted-foreground',
               )}
             />
           </span>

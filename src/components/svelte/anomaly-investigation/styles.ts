@@ -4,15 +4,15 @@ import type { Metric } from './data'
 export const kindStyle = {
   spike: {
     label: 'Spike',
-    badge: 'border-orange-500/50 text-orange-700 dark:text-orange-400',
-    dot: 'bg-orange-500',
-    fill: 'fill-orange-500',
+    badge: 'border-warning/50 text-warning',
+    dot: 'bg-warning',
+    fill: 'fill-warning',
   },
   drop: {
     label: 'Drop',
-    badge: 'border-violet-500/50 text-violet-700 dark:text-violet-400',
-    dot: 'bg-violet-500',
-    fill: 'fill-violet-500',
+    badge: 'border-tag/50 text-tag',
+    dot: 'bg-tag',
+    fill: 'fill-tag',
   },
 }
 

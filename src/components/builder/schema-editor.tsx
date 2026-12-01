@@ -333,7 +333,7 @@ function ColumnRow({
                 <div className="flex items-center justify-between gap-2 px-1">
                   <span className="text-xs text-muted-foreground">Pin</span>
                   <div
-                    className="inline-flex rounded-md border p-0.5"
+                    className="inline-flex rounded-md border bg-background p-0.5"
                     role="group"
                     aria-label={`Pin ${column.name}`}
                   >

@@ -168,7 +168,7 @@ export function ExportDialog({
 
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium">Format</legend>
-            <div className="inline-flex rounded-md border p-0.5">
+            <div className="inline-flex rounded-md border bg-background p-0.5">
               {(['csv', 'excel'] as ExportFormat[]).map((format) => (
                 <button
                   key={format}

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import type * as React from 'react'
 import { Link } from '@tanstack/react-router'
 import { ChevronRight } from 'lucide-react'
@@ -24,22 +25,33 @@ export interface NavLink {
   title: string
   to: string
   /**
-   * Shows a "New" badge until this date (ISO yyyy-mm-dd, exclusive), so the
-   * badge keeps its meaning without anyone remembering to remove it. Convention:
-   * the day the page shipped + 45 days.
+   * The day the page shipped (ISO yyyy-mm-dd, or a full timestamp). It shows a
+   * "New" badge for 24 hours after that, then drops it on its own.
    */
-  newUntil?: string
+  shipped?: string
 }
 
 declare const __BUILD_DATE__: string | undefined
 
-// Pages are prerendered, so compare against the build date rather than the
-// visitor's clock; badges drop off on the first deploy after newUntil.
+const NEW_FOR_MS = 24 * 60 * 60 * 1000
+
+// Pages are prerendered, so the first render compares against the build date
+// (server and client agree, no hydration mismatch). After mount, useIsNew
+// rechecks against the visitor's clock, so a stale deploy can't keep a badge.
 const BUILD_DATE =
   typeof __BUILD_DATE__ === 'string' ? new Date(__BUILD_DATE__) : new Date()
 
 export function isNew(link: NavLink, now: Date = BUILD_DATE): boolean {
-  return link.newUntil ? now < new Date(link.newUntil) : false
+  if (!link.shipped) return false
+  const age = now.getTime() - new Date(link.shipped).getTime()
+  return age >= 0 && age < NEW_FOR_MS
+}
+
+/** isNew, against the visitor's clock once the page has hydrated */
+export function useIsNew() {
+  const [now, setNow] = useState(BUILD_DATE)
+  useEffect(() => setNow(new Date()), [])
+  return (link: NavLink) => isNew(link, now)
 }
 
 export interface NavGroup {
@@ -60,6 +72,11 @@ export const navGroups: NavGroup[] = [
       { title: 'Pagination', to: '/server-table' },
       { title: 'Filter', to: '/server-filter' },
       { title: 'Sort + Filter + Pagination', to: '/server-combined-table' },
+      {
+        title: 'TanStack Query Mutations',
+        to: '/query-mutations-table',
+        shipped: '2026-11-30',
+      },
     ],
   },
   {
@@ -67,6 +84,11 @@ export const navGroups: NavGroup[] = [
     items: [
       { title: 'Toolbar Filter Table', to: '/toolbar-filter-table' },
       { title: 'Filter State Shape', to: '/filter-state-shape-table' },
+      {
+        title: 'Saved Views',
+        to: '/saved-views-table',
+        shipped: '2026-11-30',
+      },
       { title: 'Filter Toolbar', to: '/filter-toolbar-table' },
       { title: 'Params Filter Table', to: '/params-filter-table' },
       { title: 'Deployments', to: '/deployments-table' },
@@ -97,25 +119,38 @@ export const navGroups: NavGroup[] = [
       {
         title: 'Permissions Matrix',
         to: '/permissions-matrix-table',
-        newUntil: '2027-01-01',
+        shipped: '2026-11-17',
       },
-      { title: 'CSV Import Review', to: '/csv-import-table', newUntil: '2027-01-01' },
+      {
+        title: 'CSV Import Review',
+        to: '/csv-import-table',
+        shipped: '2026-11-17',
+      },
       {
         title: 'Diff / Change Review',
         to: '/change-review-table',
-        newUntil: '2027-01-01',
+        shipped: '2026-11-17',
       },
       {
         title: 'Schedule Matrix',
         to: '/schedule-matrix-table',
-        newUntil: '2027-01-02',
+        shipped: '2026-11-18',
       },
-      { title: 'Draft Rows', to: '/draft-rows-table', newUntil: '2027-01-02' },
-      { title: 'File Browser', to: '/file-browser-table', newUntil: '2027-01-02' },
+      { title: 'Draft Rows', to: '/draft-rows-table', shipped: '2026-11-18' },
+      {
+        title: 'File Browser',
+        to: '/file-browser-table',
+        shipped: '2026-11-18',
+      },
       {
         title: 'Split Detail Panel',
         to: '/split-detail-table',
-        newUntil: '2027-01-02',
+        shipped: '2026-11-18',
+      },
+      {
+        title: 'Bulk Actions Bar',
+        to: '/bulk-actions-table',
+        shipped: '2026-11-30',
       },
     ],
   },
@@ -125,11 +160,16 @@ export const navGroups: NavGroup[] = [
       { title: 'Animated Icons Table', to: '/animated-icons-table' },
       { title: 'Live Status Indicators', to: '/live-status-table' },
       { title: 'Async Row Actions', to: '/async-actions-table' },
-      { title: 'Job Queue', to: '/job-queue-table', newUntil: '2027-01-02' },
+      { title: 'Job Queue', to: '/job-queue-table', shipped: '2026-11-18' },
+      {
+        title: 'Realtime Collaboration',
+        to: '/realtime-collab-table',
+        shipped: '2026-11-30',
+      },
     ],
   },
   {
-    title: 'Dashboard / analytics-specific',
+    title: 'Dashboard / analytics',
     items: [
       { title: 'Summary / KPI Table', to: '/kpi-table' },
       { title: 'Comparison Table', to: '/comparison-table' },
@@ -140,12 +180,17 @@ export const navGroups: NavGroup[] = [
       {
         title: 'Cohort Retention',
         to: '/cohort-retention-table',
-        newUntil: '2027-01-02',
+        shipped: '2026-11-18',
       },
       {
         title: 'Anomaly Investigation',
         to: '/anomaly-investigation-table',
-        newUntil: '2027-01-02',
+        shipped: '2026-11-18',
+      },
+      {
+        title: 'Bank Transactions',
+        to: '/transactions-table',
+        shipped: '2026-11-30',
       },
     ],
   },
@@ -160,9 +205,13 @@ export const navGroups: NavGroup[] = [
   {
     title: 'States',
     items: [
-      { title: 'Loading State', to: '/loading-state-table', newUntil: '2026-12-01' },
-      { title: 'Empty State', to: '/empty-state-table', newUntil: '2026-12-01' },
-      { title: 'Error State', to: '/error-state-table', newUntil: '2026-12-01' },
+      {
+        title: 'Loading State',
+        to: '/loading-state-table',
+        shipped: '2026-10-17',
+      },
+      { title: 'Empty State', to: '/empty-state-table', shipped: '2026-10-17' },
+      { title: 'Error State', to: '/error-state-table', shipped: '2026-10-17' },
     ],
   },
   {
@@ -230,6 +279,7 @@ export function NavContent({
   onNavigate?: () => void
   version?: 'v8' | 'v9'
 }) {
+  const fresh = useIsNew()
   const prefix = (to: string) =>
     version === 'v9' && V9_PORTED_ROUTES.has(to) ? `/v9${to}` : to
   return (
@@ -247,11 +297,11 @@ export function NavContent({
                     <SidebarMenuButton
                       asChild
                       isActive={pathname === prefix(link.to)}
-                      className="w-full rounded-md font-normal text-muted-foreground hover:bg-transparent hover:text-foreground data-[active=true]:bg-transparent data-[active=true]:font-medium data-[active=true]:text-foreground"
+                      className="w-full rounded-md font-normal text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground data-[active=true]:bg-sidebar-primary data-[active=true]:font-medium data-[active=true]:text-sidebar-primary-foreground"
                     >
                       <Link to={prefix(link.to)} onClick={onNavigate}>
-                        {link.title}
-                        {isNew(link) ? <NewBadge className="ml-auto" /> : null}
+                        <span className="min-w-0 truncate">{link.title}</span>
+                        {fresh(link) ? <NewBadge className="ml-auto" /> : null}
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
@@ -269,12 +319,12 @@ export function NavContent({
               <SidebarGroup className="py-0.5">
                 <SidebarGroupLabel
                   asChild
-                  className="h-auto min-h-8 w-full items-center gap-2 rounded-md py-1.5 text-left text-sm font-medium text-muted-foreground hover:text-foreground"
+                  className="h-auto min-h-8 w-full items-center gap-2 rounded-md py-1.5 text-left text-sm font-normal text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground"
                 >
-                  <CollapsibleTrigger>
-                    {group.title}
-                    <span className="ml-auto flex items-center gap-2">
-                      {group.items.some((l) => isNew(l)) ? <NewBadge /> : null}
+                  <CollapsibleTrigger title={group.title}>
+                    <span className="min-w-0 truncate">{group.title}</span>
+                    <span className="ml-auto flex shrink-0 items-center gap-2">
+                      {group.items.some((l) => fresh(l)) ? <NewBadge /> : null}
                       <ChevronRight className="size-3.5 text-muted-foreground/60 transition-transform duration-200 ease-out group-data-[state=open]/collapsible:rotate-90" />
                     </span>
                   </CollapsibleTrigger>
@@ -300,13 +350,18 @@ export function NavContent({
                               asChild
                               isActive={isActive}
                               className={cn(
-                                'relative w-full rounded-md font-normal text-muted-foreground hover:bg-transparent hover:text-foreground data-[active=true]:bg-transparent data-[active=true]:font-medium data-[active=true]:text-foreground before:absolute before:top-1/2 before:-left-[13px] before:h-4 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-transparent before:transition-colors before:content-[""]',
-                                isActive && 'before:bg-primary',
+                                'w-full rounded-md font-normal text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground data-[active=true]:bg-sidebar-primary data-[active=true]:font-medium data-[active=true]:text-sidebar-primary-foreground',
                               )}
                             >
-                              <Link to={to} onClick={onNavigate}>
-                                {link.title}
-                                {isNew(link) ? (
+                              <Link
+                                to={to}
+                                onClick={onNavigate}
+                                title={link.title}
+                              >
+                                <span className="min-w-0 truncate">
+                                  {link.title}
+                                </span>
+                                {fresh(link) ? (
                                   <NewBadge className="ml-auto" />
                                 ) : null}
                                 {unported ? (

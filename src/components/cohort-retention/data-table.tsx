@@ -35,7 +35,7 @@ export function CohortTable(meta: CohortMeta) {
   return (
     <div
       // The one hue every retention cell is a shade of
-      className="overflow-hidden rounded-md border [--cohort:var(--color-blue-600)] dark:[--cohort:var(--color-blue-500)]"
+      className="overflow-hidden rounded-md border [--cohort:var(--info)] dark:[--cohort:var(--info)]"
     >
       <Table className="min-w-[860px]">
         <TableHeader>

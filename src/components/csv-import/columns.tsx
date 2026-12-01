@@ -30,7 +30,7 @@ const statusBadge = {
   duplicate: {
     label: 'Duplicate',
     icon: Copy,
-    className: 'border-amber-500/50 text-amber-700 dark:text-amber-400',
+    className: 'border-warning/50 text-warning',
   },
   skipped: { label: 'Skipped', icon: null, className: 'text-muted-foreground' },
 }

@@ -108,9 +108,9 @@ import { matchRule } from './rules'`,
       "The Conditional Formatting Table lets rule?.className be undefined for a healthy row — cn() just drops it and the cell renders unstyled. A progress bar can't do that; an unstyled bar still has to be some color. So every rule list here ends with a catch-all test: () => true, guaranteeing matchRule always returns something to color the bar with.",
     file: 'src/components/v9/production-dashboard/columns.tsx',
     code: `const outputRules: FormatRule<ProductionLine>[] = [
-  { test: (row) => row.outputToday / row.targetOutput < 0.8, className: 'bg-rose-500' },
-  { test: (row) => row.outputToday / row.targetOutput < 1, className: 'bg-amber-500' },
-  { test: () => true, className: 'bg-emerald-500' }, // catch-all — always matches
+  { test: (row) => row.outputToday / row.targetOutput < 0.8, className: 'bg-destructive' },
+  { test: (row) => row.outputToday / row.targetOutput < 1, className: 'bg-warning' },
+  { test: () => true, className: 'bg-success' }, // catch-all — always matches
 ]`,
   },
   {
@@ -125,11 +125,11 @@ import { matchRule } from './rules'`,
   {
     title: 'A sparkline can be colored the same way a bar can',
     description:
-      'Sparkline renders its polyline with stroke="currentColor", so wrapping it in a <span className={rule?.className}> recolors the whole trend line through CSS inheritance — no prop threading into the SVG itself. The rule here compares the trend\'s last value to its first, so a declining line renders in the same rose-500 used for a low output bar.',
+      'Sparkline renders its polyline with stroke="currentColor", so wrapping it in a <span className={rule?.className}> recolors the whole trend line through CSS inheritance — no prop threading into the SVG itself. The rule here compares the trend\'s last value to its first, so a declining line renders in the same destructive colour used for a low output bar.',
     file: 'src/components/v9/production-dashboard/columns.tsx',
     code: `const trendRules: FormatRule<ProductionLine>[] = [
-  { test: (row) => row.trend[row.trend.length - 1] < row.trend[0], className: 'text-rose-500' },
-  { test: () => true, className: 'text-emerald-500' },
+  { test: (row) => row.trend[row.trend.length - 1] < row.trend[0], className: 'text-destructive' },
+  { test: () => true, className: 'text-success' },
 ]
 
 <span className={rule?.className}>

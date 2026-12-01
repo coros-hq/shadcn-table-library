@@ -8,9 +8,9 @@ import type { Deployment, DeploymentStatus } from './data'
 import type { V9Features } from '#/lib/table-v9-features.ts'
 
 const statusDot: Record<Exclude<DeploymentStatus, 'Queued'>, string> = {
-  Ready: 'bg-emerald-500',
-  Building: 'bg-amber-500 motion-safe:animate-pulse',
-  Error: 'bg-red-500',
+  Ready: 'bg-success',
+  Building: 'bg-warning motion-safe:animate-pulse',
+  Error: 'bg-destructive',
   Canceled: 'bg-muted-foreground/30',
 }
 
@@ -78,7 +78,7 @@ export const columns: ColumnDef<V9Features, Deployment>[] = [
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             {d.environment}
             {d.id === currentProductionId && (
-              <span className="rounded-sm bg-sky-500/15 px-1 text-[11px] text-sky-700 dark:text-sky-300">
+              <span className="rounded-sm bg-info/15 px-1 text-[11px] text-info">
                 Current
               </span>
             )}

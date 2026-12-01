@@ -13,7 +13,9 @@
 
 # ShadTable
 
-A collection of 34 copy-paste table components built on [shadcn/ui](https://ui.shadcn.com) and [TanStack Table](https://tanstack.com/table). Each one demonstrates a real-world table pattern — server-side data, trees, drag-and-drop, inline editing, spreadsheets, infinite scroll, dashboards, and more. Every example has a live demo, the full source, and a "How it works" walkthrough, and is installable on its own with the `shadcn` CLI.
+A collection of 55 copy-paste table components built on [shadcn/ui](https://ui.shadcn.com) and [TanStack Table](https://tanstack.com/table). Each one demonstrates a real-world table pattern: server-side data, trees, drag-and-drop, inline editing, spreadsheets, review queues, schedules, bulk actions, saved views, realtime collaboration, dashboards, and loading, empty and error states. Every example has a live demo, the full source, and a "How it works" walkthrough, and is installable on its own with the `shadcn` CLI.
+
+There's also a [Table Builder](https://www.shad-table.dev/builder): add and name your own columns (or import them from a CSV or JSON sample), set filters, sorting and pagination, then copy the generated code.
 
 Live docs: https://www.shad-table.dev/
 
@@ -29,7 +31,7 @@ Every example is a [shadcn registry](https://ui.shadcn.com/docs/registry) item. 
 npx shadcn add https://www.shad-table.dev/r/tree-table.json
 ```
 
-This drops the component's files into `components/tables/<name>/` in your project (respecting your own `components.json` aliases), installs its npm dependencies, and pulls in any shadcn/ui primitives (`table`, `button`, `select`, ...) it needs.
+This drops the component's files into `components/tables/<name>/` in your project (respecting your own `components.json` aliases), installs its npm dependencies, pulls in any shadcn/ui primitives (`table`, `button`, `select`, ...) it needs, and adds any status colours it uses to your CSS (see [Theming](#theming)).
 
 The full list of installable names is in [`registry.json`](./registry.json), and the published index is at https://www.shad-table.dev/r/registry.json.
 
@@ -42,30 +44,44 @@ Every example ships for both major versions of `@tanstack/react-table`:
 | v8      | `npx shadcn add https://www.shad-table.dev/r/<name>.json`    | `/<page>`    |
 | v9      | `npx shadcn add https://www.shad-table.dev/r/<name>-v9.json` | `/v9/<page>` |
 
-The v8 items pin `@tanstack/react-table@^8.21.3` and the v9 items pin `^9`, so installing one never changes your major version by accident. Use the **v8 / v9** switch in the docs header to compare the same example in both. Moving an existing table over? Read the [v8 → v9 migration guide](https://www.shad-table.dev/migrate-v9).
+The v8 items pin `@tanstack/react-table@^8.21.3` and the v9 items pin `^9.2.4`, so installing one never changes your major version by accident. Every component has a v9 registry item; 35 of the 54 docs pages also have a v9 version, and the **v8 / v9** switch in the docs top bar moves between the two. Pages without a v9 page are marked "v8 only" in the sidebar. Moving an existing table over? Read the [v8 → v9 migration guide](https://www.shad-table.dev/migrate-v9).
 
 ## Vue
 
-The docs pages have a **React | Vue** toggle on the Code tab with a Vue port of each example, written for `@tanstack/vue-table@^8` and [shadcn-vue](https://www.shadcn-vue.com). The Vue code is source only: there is no live Vue preview and no Vue registry items yet.
+Every docs page has a **React | Vue | Svelte** toggle on its preview. Picking Vue shows a port of the example written for `@tanstack/vue-table@^8` and [shadcn-vue](https://www.shadcn-vue.com); every example page except Realtime Collaboration has one, for v8 only. The Vue code is source only: there is no live Vue preview and no Vue registry items yet.
 
 ## Svelte
 
-The same toggle also offers **Svelte**: Svelte 5 ports of the examples, written for [shadcn-svelte](https://www.shadcn-svelte.com). The v8 ports use `@tanstack/table-core@^8`; `@tanstack/svelte-table` v8 only supports Svelte 3 and 4, so those ports drive table-core through a small runes adapter (`createSvelteTable`, `FlexRender`, `renderComponent`) that each Code tab shows next to the install commands. The v9 ports use the Svelte 5 native adapter (`@tanstack/svelte-table@^9`), so they install no helper files. The Svelte code is source only: there is no live Svelte preview and no Svelte registry items yet.
+The same toggle also offers **Svelte**: Svelte 5 ports of the same examples (every page except Realtime Collaboration), written for [shadcn-svelte](https://www.shadcn-svelte.com), plus v9 ports on the pages that have a v9 version. The v8 ports use `@tanstack/table-core@^8`; `@tanstack/svelte-table` v8 only supports Svelte 3 and 4, so those ports drive table-core through a small runes adapter (`createSvelteTable`, `FlexRender`, `renderComponent`) that each Code tab shows next to the install commands. The v9 ports use the Svelte 5 native adapter (`@tanstack/svelte-table@^9`), so they install no helper files. The Svelte code is source only: there is no live Svelte preview and no Svelte registry items yet.
 
 ## What's included
 
-- **Data Table** — sortable, filterable, paginated, entirely client-side
-- **SSR** — Pagination, Filter, and Sort + Filter + Pagination, resolved on the server through a route loader (needs TanStack Start)
-- **Advanced Filters** — Toolbar Filter, Filter State Shape, Filter Toolbar, Params Filter (URL state with nuqs), Deployments, Logs
-- **Structure / Hierarchy** — Tree Table (org chart, product variants, and a one-child-per-parent table with a details card), Grouped, Pivot, Master-Detail
-- **Interaction-heavy** — Tree Selection and Reorder, Reorderable rows, Editable, Resizable / Reorderable columns, Column Pinning, Inventory Allocation, Infinite Scroll, Excel-like spreadsheet
-- **Animated** — Animated Icons ([Iconimate](https://iconimate.app)), Live Status Indicators, Async Row Actions
-- **Dashboard / Analytics** — Summary / KPI, Comparison, Heatmap, Conditional Formatting, Production Dashboard, CRM Employees
-- **Export / Density** — Density & Export, Export Configuration, Export Selected Rows
-- **States** — Loading (skeleton rows, refetch dimming), Empty (first-use, no results), Error (panel, stale-data banner, retry)
-- **Responsive** — Mobile Cards
+- **Data Table**: sortable, filterable, paginated, entirely client-side
+- **SSR**: Pagination, Filter, and Sort + Filter + Pagination, resolved on the server through a route loader (needs TanStack Start), and TanStack Query Mutations (optimistic edits with rollback)
+- **Advanced filters**: Toolbar Filter, Filter State Shape, Saved Views, Filter Toolbar, Params Filter (URL state with nuqs), Deployments, Logs (with a side-panel variant)
+- **Structure / hierarchy**: Tree Table (org chart, product variants, and a one-child-per-parent table with a details card), Grouped, Pivot, Master-Detail
+- **Interaction-heavy**: Tree Selection and Reorder, Reorderable rows, Editable, Resizable / Reorderable columns, Column Pinning, Inventory Allocation, Infinite Scroll, Excel-like spreadsheet, Permissions Matrix, CSV Import Review, Diff / Change Review, Schedule Matrix, Draft Rows, File Browser, Split Detail Panel, Bulk Actions Bar
+- **Animated**: Animated Icons ([Iconimate](https://iconimate.app)), Live Status Indicators, Async Row Actions, Job Queue, Realtime Collaboration
+- **Dashboard / analytics**: Summary / KPI, Comparison, Heatmap, Conditional Formatting, Production Dashboard, CRM Employees (with a multi-select variant), Cohort Retention, Anomaly Investigation (with a finance variant), Bank Transactions
+- **Export / density variants**: Density & Export, Export Configuration, Export Selected Rows
+- **States**: Loading (skeleton rows, refetch dimming), Empty (first use, no results), Error (panel, stale-data banner, retry)
+- **Responsive**: Mobile Cards
 
-New and recently changed pages carry a **New** badge in the docs sidebar, and so does the group that contains them.
+A page gets a **New** badge in the docs sidebar for 24 hours after it ships, and so does the group that contains it. Each nav entry records its `shipped` date in [`src/components/docs/nav-content.tsx`](./src/components/docs/nav-content.tsx), and the badge drops off on its own.
+
+## Theming
+
+The components use only semantic tokens (`bg-background`, `text-muted-foreground`, `border`), so they take on your app's shadcn theme when installed.
+
+Status colours are tokens too, not hard-coded Tailwind hues: `success`, `warning`, `info`, `destructive`, and `tag` for categories that aren't a status (a shift type, a file kind). Use them as `text-success`, `bg-warning/10`, `border-info/30` and so on. Each registry item declares the ones it uses as `cssVars`, so `shadcn add` writes them into your CSS with light and dark values. Override `--success`, `--warning`, `--info` or `--tag` to recolour every table at once.
+
+To match the docs site's look, install the optional theme item, which sets the surfaces, accent and status colours:
+
+```bash
+npx shadcn add https://www.shad-table.dev/r/shadtable-theme.json
+```
+
+The docs site itself has a palette menu next to the ShadTable name: Graphite (the default, with Onyx in dark mode), ShadTable (orange and black), Parchment (with Midnight in dark mode) and Sepia (with Gruvbox in dark mode). Each palette works with the light/dark toggle. These palettes only change the docs site, not installed components.
 
 ## Local development
 
@@ -82,10 +98,12 @@ Other scripts:
 npm run build           # production build (prerenders the docs pages)
 npm run typecheck       # tsc --noEmit
 npm run test:unit       # smoke and integrity tests (Vitest + jsdom)
+npm run test            # every Vitest project, including the Storybook stories
 npm run lint            # eslint (advisory in CI)
 npm run format          # prettier --write + eslint --fix
 npm run check           # prettier --check
 npm run storybook       # Storybook dev server
+npm run seo:build       # regenerate public/sitemap.xml and the v9 part of public/llms.txt
 ```
 
 ## Tests and CI
@@ -96,12 +114,14 @@ npm run storybook       # Storybook dev server
 - every navigation link has a route, a v9 route where it should, a sitemap entry, and an `llms.txt` entry
 - every registry item points at real files, pins the right TanStack Table major, declares every package and shadcn/ui primitive it imports, and only imports files that are installed with it
 - the spreadsheet formula engine evaluates correctly, including its error cases
+- the Table Builder generates valid TypeScript, including from imported CSV and JSON
+- the logic behind the interaction-heavy and analytics examples (bulk actions, saved views, change review, schedules, realtime collaboration and others) behaves as documented
 
-GitHub Actions (`.github/workflows`) runs the type check, unit tests, and build on every push and pull request, and reports lint results without blocking.
+GitHub Actions runs the type check, unit tests, and build on every push and pull request, and reports lint results without blocking ([`ci.yml`](./.github/workflows/ci.yml)). Registry installs are checked separately ([`registry.yml`](./.github/workflows/registry.yml), below).
 
 ## Regenerating the registry
 
-Registry item JSON files are generated from [`registry.json`](./registry.json) into `public/r/`, including the `-v9` twin of every item. Run this after adding or editing a component so the served `/r/*.json` files stay in sync with source, and commit the result:
+Registry item JSON files are generated from [`registry.json`](./registry.json) into `public/r/`, including the `-v9` twin of every table item (the `shadtable-theme` item is CSS variables only and has no twin). Run this after adding or editing a component so the served `/r/*.json` files stay in sync with source, and commit the result:
 
 ```bash
 npm run registry:build
@@ -123,6 +143,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for how to add a new table example.
 - [TanStack Start](https://tanstack.com/start) + [TanStack Router](https://tanstack.com/router) (file-based routing, SSR)
 - [TanStack Table](https://tanstack.com/table) v8, with v9 variants of every example
 - [shadcn/ui](https://ui.shadcn.com) (`new-york` style) on [Tailwind CSS v4](https://tailwindcss.com)
+- [Rethink Sans](https://fonts.google.com/specimen/Rethink+Sans) for headings, [Onest](https://fonts.google.com/specimen/Onest) for text and [Geist Mono](https://vercel.com/font) for code, all self-hosted from `public/fonts`
 - [@dnd-kit](https://dndkit.com) for drag-and-drop examples (row/column reordering, resizing)
 - [Iconimate](https://iconimate.app) ([source](https://github.com/smammar100/Iconimate)) for the animated icon set, installed via its own `shadcn` registry
 - [Vitest](https://vitest.dev) and [Testing Library](https://testing-library.com) for tests

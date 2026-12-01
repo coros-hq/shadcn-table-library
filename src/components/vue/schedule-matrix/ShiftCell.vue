@@ -105,7 +105,7 @@ function pick(value: Assignment) {
         <span
           v-if="changed"
           aria-hidden="true"
-          class="absolute top-1 right-1 size-1.5 rounded-full bg-blue-500"
+          class="absolute top-1 right-1 size-1.5 rounded-full bg-info"
         />
       </button>
     </PopoverTrigger>

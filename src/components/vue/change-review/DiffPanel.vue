@@ -156,14 +156,14 @@ const acceptedCount = computed(
             <Badge
               v-if="shown.kind === 'create'"
               variant="outline"
-              class="border-emerald-500/40 text-emerald-700 dark:text-emerald-400"
+              class="border-success/40 text-success"
             >
               New
             </Badge>
             <Badge
               v-else-if="shown.kind === 'delete'"
               variant="outline"
-              class="border-red-500/40 text-red-700 dark:text-red-400"
+              class="border-destructive/40 text-destructive"
             >
               Removed
             </Badge>
@@ -207,12 +207,12 @@ const acceptedCount = computed(
               <span>
                 <span
                   v-if="added"
-                  class="text-emerald-700 dark:text-emerald-400"
+                  class="text-success"
                 >
                   +{{ added }}
                 </span>
                 {{ ' ' }}
-                <span v-if="removed" class="text-red-700 dark:text-red-400">
+                <span v-if="removed" class="text-destructive">
                   −{{ removed }}
                 </span>
               </span>
@@ -225,9 +225,9 @@ const acceptedCount = computed(
                   :class="
                     cn(
                       line.kind === 'added' &&
-                        'bg-emerald-500/10 text-emerald-900 dark:text-emerald-200',
+                        'bg-success/10 text-success',
                       line.kind === 'removed' &&
-                        'bg-red-500/10 text-red-900 dark:text-red-200',
+                        'bg-destructive/10 text-destructive',
                       line.kind === 'context' && 'text-muted-foreground',
                       dropped(line) && 'opacity-40',
                     )
@@ -322,7 +322,7 @@ const acceptedCount = computed(
                 cn(
                   'mr-auto text-sm',
                   state === 'accepted'
-                    ? 'text-emerald-700 dark:text-emerald-400'
+                    ? 'text-success'
                     : 'text-muted-foreground',
                 )
               "

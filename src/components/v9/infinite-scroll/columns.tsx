@@ -5,10 +5,10 @@ import type { V9Features } from '#/lib/table-v9-features.ts'
 import type { Transaction, TransactionStatus } from './data'
 
 const statusStyle: Record<TransactionStatus, string> = {
-  paid: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-  pending: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
-  refunded: 'bg-sky-500/10 text-sky-700 dark:text-sky-400',
-  failed: 'bg-red-500/10 text-red-700 dark:text-red-400',
+  paid: 'bg-success/10 text-success',
+  pending: 'bg-warning/10 text-warning',
+  refunded: 'bg-info/10 text-info',
+  failed: 'bg-destructive/10 text-destructive',
 }
 
 const money = new Intl.NumberFormat('en-US', {

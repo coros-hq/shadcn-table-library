@@ -36,19 +36,40 @@
       return meta
     },
   })
+
+  // Fixed widths, so each draft control fills its column and the saved
+  // values above it line up with the text inside the control
+  const widths: Record<string, string> = {
+    date: 'w-36',
+    category: 'w-40',
+    amount: 'w-32',
+    actions: 'w-36',
+  }
+
+  // A control's padding plus its border: saved text and headers sit this far
+  // in, so they start where the text in a draft control does
+  const inset = 'px-[17px]'
+
+  // The left edge says what state a draft row is in
+  function edge(row: Row) {
+    if (row.kind !== 'draft') return null
+    if (Object.keys(meta.shownErrors(row.id)).length)
+      return 'shadow-[inset_3px_0_0_var(--destructive)]'
+    if (meta.duplicates.has(row.id))
+      return 'shadow-[inset_3px_0_0_var(--warning)]'
+    return 'shadow-[inset_3px_0_0_var(--info)]'
+  }
 </script>
 
-<div class="overflow-hidden rounded-md border">
-  <Table.Root class="min-w-[640px]">
+<Table.Root class="min-w-[680px] table-fixed">
     <Table.Header>
       {#each table.getHeaderGroups() as group (group.id)}
         <Table.Row class="hover:bg-transparent">
           {#each group.headers as header (header.id)}
             <Table.Head
               class={cn(
-                (header.column.id === 'amount' ||
-                  header.column.id === 'actions') &&
-                  'w-32',
+                widths[header.column.id],
+                header.column.id !== 'actions' && inset,
               )}
             >
               <FlexRender
@@ -68,16 +89,16 @@
           class={cn(
             'transition-colors duration-1000',
             draft &&
-              'bg-sky-500/10 hover:bg-sky-500/10',
-            fresh.has(row.id) && 'bg-emerald-500/10',
+              'bg-info/[0.06] hover:bg-info/10',
+            fresh.has(row.id) && 'bg-success/10',
           )}
         >
           {#each row.getVisibleCells() as cell, i (cell.id)}
             <Table.Cell
               class={cn(
-                draft ? 'py-1.5 align-top' : 'h-11',
-                // A blue edge marks the rows that aren't saved yet
-                draft && i === 0 && 'shadow-[inset_3px_0_0_var(--color-blue-500)]',
+                draft ? 'py-1.5 align-top' : 'h-11 truncate',
+                !draft && cell.column.id !== 'actions' && inset,
+                i === 0 && edge(row.original),
               )}
             >
               <FlexRender
@@ -89,12 +110,11 @@
         </Table.Row>
       {/each}
     </Table.Body>
-    <Table.Footer class="bg-transparent">
+    <Table.Footer class="bg-transparent font-normal">
       <Table.Row class="hover:bg-transparent">
-        <Table.Cell colspan={columns.length} class="p-1.5">
+        <Table.Cell colspan={columns.length} class="px-2 py-1.5">
           {@render footer()}
         </Table.Cell>
       </Table.Row>
     </Table.Footer>
-  </Table.Root>
-</div>
+</Table.Root>

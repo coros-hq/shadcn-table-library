@@ -34,8 +34,8 @@ export const columns: ColumnDef<V9Features, Kpi>[] = [
         class: cn(
           'h-7 w-24',
           row.original.change >= 0
-            ? 'text-emerald-600 dark:text-emerald-500'
-            : 'text-rose-600 dark:text-rose-500',
+            ? 'text-success'
+            : 'text-destructive',
         ),
       }),
   },

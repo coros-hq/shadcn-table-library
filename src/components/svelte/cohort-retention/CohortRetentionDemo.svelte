@@ -37,7 +37,7 @@
     <div
       role="group"
       aria-label="Show retention as"
-      class="inline-flex rounded-md border p-0.5"
+      class="inline-flex rounded-md border bg-background p-0.5"
     >
       {#each modes as m (m.id)}
         <button

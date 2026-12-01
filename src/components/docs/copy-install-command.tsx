@@ -39,12 +39,12 @@ export function InstallCommand({
   }
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg border px-3 py-1.5">
+    <div className="flex items-center justify-between gap-3 rounded-lg bg-inset px-4 py-2 text-inset-foreground">
       <code
         tabIndex={0}
-        className="min-w-0 overflow-x-auto rounded-sm font-mono text-xs whitespace-nowrap text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="min-w-0 overflow-x-auto rounded-sm font-mono text-xs whitespace-nowrap text-inset-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
-        <span className="text-muted-foreground select-none">$ </span>
+        <span className="text-inset-muted select-none">$ </span>
         <span className="select-all">{command}</span>
       </code>
       <Button
@@ -53,7 +53,7 @@ export function InstallCommand({
         size="icon"
         aria-label={copied ? 'Copied' : 'Copy install command'}
         onClick={handleCopy}
-        className="size-7 shrink-0 text-muted-foreground"
+        className="size-7 shrink-0 text-inset-muted hover:bg-inset-foreground/10 hover:text-inset-foreground"
       >
         {copied ? (
           <Check className="size-3.5" />
