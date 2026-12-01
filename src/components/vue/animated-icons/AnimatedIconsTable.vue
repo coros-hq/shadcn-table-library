@@ -80,7 +80,7 @@ const columns = computed<ColumnDef<TeamMember>[]>(() => [
             onClick: () => toggle(member.id, 'favorite'),
             class: cn(
               iconButton,
-              member.favorite && 'text-amber-500 hover:text-amber-500',
+              member.favorite && 'text-warning hover:text-warning',
             ),
           },
           h(StarIcon, { size: 18, filled: member.favorite }),
@@ -95,7 +95,7 @@ const columns = computed<ColumnDef<TeamMember>[]>(() => [
             onClick: () => toggle(member.id, 'notify'),
             class: cn(
               iconButton,
-              member.notify && 'text-blue-500 hover:text-blue-500',
+              member.notify && 'text-info hover:text-info dark:hover:text-info',
             ),
           },
           h(BellRingingIcon, { size: 18 }),

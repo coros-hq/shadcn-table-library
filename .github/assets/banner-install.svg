@@ -6,10 +6,10 @@
   <text x="84" y="155" font-size="16" fill="#E4E4E7" font-family="ui-monospace, Menlo, Consolas, monospace"><tspan fill="#71717A">$ </tspan>npx shadcn add https://www.shad-table.dev/r/tree-table.json</text>
   <g font-size="15" fill="#E4E4E7">
     <rect x="900" y="40" width="236" height="36" rx="18" fill="#27272A" stroke="#3F3F46"/>
-    <text x="1018" y="63" text-anchor="middle">34 copy-paste components</text>
+    <text x="1018" y="63" text-anchor="middle">49 copy-paste components</text>
     <rect x="900" y="88" width="236" height="36" rx="18" fill="#27272A" stroke="#3F3F46"/>
     <text x="1018" y="111" text-anchor="middle">shadcn/ui + Tailwind v4</text>
     <rect x="900" y="136" width="236" height="36" rx="18" fill="#27272A" stroke="#3F3F46"/>
-    <text x="1018" y="159" text-anchor="middle">React + Vue source</text>
+    <text x="1018" y="159" text-anchor="middle">React, Vue + Svelte source</text>
   </g>
 </svg>

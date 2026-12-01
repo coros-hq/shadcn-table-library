@@ -82,7 +82,10 @@ function rewriteImports(source, { isRoute, siblings }) {
 
 rmSync(STAGING, { recursive: true, force: true })
 
-const v9Items = registry.items.map((item) => {
+// The theme item is CSS variables only, so it has no v9 twin
+const v9Items = registry.items
+  .filter((item) => item.type !== 'registry:theme')
+  .map((item) => {
   const name = `${item.name}-v9`
   const dir = join(STAGING, item.name)
 

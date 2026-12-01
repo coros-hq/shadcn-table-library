@@ -88,7 +88,7 @@ export function ScheduleMatrixDemo() {
             </details>
           ) : (
             <p className="flex items-center gap-1.5 text-muted-foreground">
-              <CircleCheck className="size-4 text-emerald-600" />
+              <CircleCheck className="size-4 text-success" />
               Every shift covered, everyone rested
             </p>
           )}

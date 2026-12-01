@@ -17,8 +17,8 @@
     isFlat
       ? 'text-muted-foreground'
       : isUp
-        ? 'text-emerald-600 dark:text-emerald-500'
-        : 'text-rose-600 dark:text-rose-500',
+        ? 'text-success'
+        : 'text-destructive',
   )}
 >
   <Icon class="h-3.5 w-3.5" />

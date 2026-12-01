@@ -90,7 +90,7 @@ export function JobQueueDemo() {
       <div
         role="group"
         aria-label="Show jobs"
-        className="inline-flex rounded-md border p-0.5"
+        className="inline-flex rounded-md border bg-background p-0.5"
       >
         {views.map((v) => (
           <button

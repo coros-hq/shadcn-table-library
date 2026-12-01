@@ -356,7 +356,7 @@ const businessSteps: Step[] = [
   {
     title: 'The range and the value side by side',
     description:
-      'The Expected range column draws the range as a bar with a dot where today landed, stretched to fit both, so a value far outside is still on screen. Spikes are orange and drops violet, here and in the chart, and every flag also says Spike or Drop in words. Whether the move is good depends on the metric: a revenue spike is better than usual, a latency spike worse.',
+      'The Expected range column draws the range as a bar with a dot where today landed, stretched to fit both, so a value far outside is still on screen. Spikes and drops each keep one colour, here and in the chart, and every flag also says Spike or Drop in words. Whether the move is good depends on the metric: a revenue spike is better than usual, a latency spike worse.',
     file: 'src/components/anomaly-investigation/anomalies.ts',
     code: `export const isGood = (m: Metric) =>
   (kindOf(m.today) === 'spike') === (m.better === 'up')`,
@@ -438,8 +438,8 @@ export type AnomalyExample = (typeof examples)[number]['value']
 
 function HowItWorks({ steps }: { steps: readonly Step[] }) {
   return (
-    <div className="space-y-2">
-      <h2 className="text-sm font-medium">How it works</h2>
+    <div className="space-y-4">
+      <h2 className="text-xl font-medium tracking-tight">How it works</h2>
       <div className="divide-y rounded-lg border">
         {steps.map((step, i) => (
           <div key={step.title} className="p-4">
@@ -468,7 +468,7 @@ export function AnomalyInvestigationTablePage() {
     <DocsLayout>
       <section className="space-y-4">
         <div>
-          <h1 className="text-3xl font-normal tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-normal tracking-tight text-balance sm:text-4xl">
             Shadcn Anomaly Investigation Table
           </h1>
           <p className="mt-3 max-w-2xl text-base text-muted-foreground text-balance">

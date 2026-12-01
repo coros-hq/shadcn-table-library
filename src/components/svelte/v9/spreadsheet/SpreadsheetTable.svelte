@@ -327,7 +327,7 @@
                   class={cn(
                     'relative h-8 scroll-ml-12 scroll-mt-8 truncate border-r border-b px-2 py-0',
                     kind === 'number' && 'text-right tabular-nums',
-                    kind === 'error' && 'text-red-600 dark:text-red-400',
+                    kind === 'error' && 'text-destructive',
                     inRange(row.index, colIndex) && 'bg-primary/10',
                     isActive && 'outline-2 -outline-offset-2 outline-primary',
                   )}

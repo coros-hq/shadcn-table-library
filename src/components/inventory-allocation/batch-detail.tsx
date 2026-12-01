@@ -50,7 +50,7 @@ export function BatchDetail({ row, meta }: BatchDetailProps) {
             <>
               {' '}
               ·{' '}
-              <span className="font-medium text-amber-700 dark:text-amber-400">
+              <span className="font-medium text-warning">
                 {unallocated.toLocaleString()} still open
               </span>
             </>
@@ -93,7 +93,7 @@ export function BatchDetail({ row, meta }: BatchDetailProps) {
                     <span className="flex items-center gap-2 whitespace-nowrap">
                       {formatDate(batch.expiresOn)}
                       {expired ? (
-                        <Badge variant="outline" className="border-transparent bg-destructive/15 text-destructive dark:text-red-300">
+                        <Badge variant="outline" className="border-transparent bg-destructive/10 text-destructive">
                           Expired
                         </Badge>
                       ) : batch.id === earliestUsable ? (

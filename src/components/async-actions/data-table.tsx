@@ -23,9 +23,9 @@ import { formatLastSynced } from './data'
 import type { Source, SyncStatus } from './data'
 
 const statusStyle: Record<SyncStatus, { dot: string; label: string }> = {
-  synced: { dot: 'bg-emerald-500', label: 'Synced' },
-  syncing: { dot: 'bg-sky-500 animate-pulse', label: 'Syncing…' },
-  failed: { dot: 'bg-red-500', label: 'Failed' },
+  synced: { dot: 'bg-success', label: 'Synced' },
+  syncing: { dot: 'bg-info motion-safe:animate-pulse', label: 'Syncing…' },
+  failed: { dot: 'bg-destructive', label: 'Failed' },
 }
 
 // How long the fake request, the exit fade, and the confirm/undo windows last

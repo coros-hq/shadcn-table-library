@@ -22,13 +22,13 @@ const stockRules: FormatRule<InventoryItem>[] = [
   {
     test: (row) => row.stock === 0,
     className:
-      'bg-destructive/15 text-destructive dark:bg-destructive/25 dark:text-red-300 font-medium',
+      'bg-destructive/10 text-destructive font-medium',
     label: 'Out of stock',
   },
   {
     test: (row) => row.stock < row.reorderPoint,
     className:
-      'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 font-medium',
+      'bg-warning/10 text-warning font-medium',
     label: 'Below reorder point',
   },
 ]
@@ -36,11 +36,11 @@ const stockRules: FormatRule<InventoryItem>[] = [
 const marginRules: FormatRule<InventoryItem>[] = [
   {
     test: (row) => row.marginPct < 10,
-    className: 'text-rose-600 dark:text-rose-400 font-medium',
+    className: 'text-destructive font-medium',
   },
   {
     test: (row) => row.marginPct >= 30,
-    className: 'text-emerald-600 dark:text-emerald-400 font-medium',
+    className: 'text-success font-medium',
   },
 ]
 
@@ -52,12 +52,12 @@ const statusRules: FormatRule<InventoryItem>[] = [
   {
     test: (row) => row.status === 'Backordered' || row.status === 'Low Stock',
     className:
-      'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
+      'bg-warning/10 text-warning',
   },
   {
     test: (row) => row.status === 'In Stock',
     className:
-      'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300',
+      'bg-success/10 text-success',
   },
 ]
 

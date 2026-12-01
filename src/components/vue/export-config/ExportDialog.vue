@@ -111,7 +111,7 @@ function setColumns(next: string[]) {
 
         <fieldset class="space-y-2">
           <legend class="text-sm font-medium">Format</legend>
-          <div class="inline-flex rounded-md border p-0.5">
+          <div class="inline-flex rounded-md border bg-background p-0.5">
             <button
               v-for="format in (['csv', 'excel'] as ExportFormat[])"
               :key="format"

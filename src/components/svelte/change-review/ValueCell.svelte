@@ -23,7 +23,7 @@
   {#if changing}
     <span
       title="Changes in this update"
-      class="size-1.5 shrink-0 rounded-full bg-amber-500"
+      class="size-1.5 shrink-0 rounded-full bg-warning"
     ></span>
   {/if}
 </span>

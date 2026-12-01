@@ -118,7 +118,7 @@ export const columns: ColumnDef<Person>[] = [
             className={cn(
               'text-xs tabular-nums',
               status === 'over'
-                ? 'font-medium text-amber-700 dark:text-amber-400'
+                ? 'font-medium text-warning'
                 : 'text-muted-foreground',
             )}
           >

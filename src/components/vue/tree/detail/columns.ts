@@ -7,12 +7,12 @@ import { cn } from '@/lib/utils'
 import type { OrderStatus, ShipmentStatus, TreeRow } from './data'
 
 export const statusStyle: Record<OrderStatus | ShipmentStatus, string> = {
-  Processing: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
-  Shipped: 'bg-sky-500/10 text-sky-700 dark:text-sky-400',
-  Delivered: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+  Processing: 'bg-warning/10 text-warning',
+  Shipped: 'bg-info/10 text-info',
+  Delivered: 'bg-success/10 text-success',
   'Label created': 'bg-muted text-muted-foreground',
-  'In transit': 'bg-sky-500/10 text-sky-700 dark:text-sky-400',
-  'Out for delivery': 'bg-violet-500/10 text-violet-700 dark:text-violet-400',
+  'In transit': 'bg-info/10 text-info',
+  'Out for delivery': 'bg-info/10 text-info',
 }
 
 export const money = new Intl.NumberFormat('en-US', {

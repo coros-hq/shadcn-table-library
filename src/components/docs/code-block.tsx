@@ -34,9 +34,14 @@ export function CodeBlock({
   }
 
   return (
-    <div className={cn('rounded-lg border bg-muted/40', className)}>
-      <div className="flex items-center justify-between border-b px-4 py-2">
-        <span className="font-mono text-xs text-muted-foreground">
+    <div
+      className={cn(
+        'rounded-lg border border-inset bg-inset text-inset-foreground',
+        className,
+      )}
+    >
+      <div className="flex items-center justify-between border-b border-inset-foreground/10 px-4 py-2">
+        <span className="font-mono text-xs text-inset-muted">
           {filename ?? ' '}
         </span>
         <Button
@@ -45,7 +50,7 @@ export function CodeBlock({
           size="icon"
           aria-label={copied ? 'Copied' : 'Copy code'}
           onClick={handleCopy}
-          className="size-6 text-muted-foreground"
+          className="size-6 text-inset-muted hover:bg-inset-foreground/10 hover:text-inset-foreground"
         >
           {copied ? (
             <Check className="size-3.5" />
@@ -57,7 +62,7 @@ export function CodeBlock({
       <div className="max-h-[420px] overflow-auto">
         <Suspense
           fallback={
-            <pre className="p-4 text-sm leading-relaxed text-muted-foreground">
+            <pre className="p-4 text-sm leading-relaxed text-inset-muted">
               {trimmed}
             </pre>
           }

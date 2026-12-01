@@ -6,9 +6,9 @@
     ServiceStatus,
     { label: string; dot: string; pulse: boolean }
   > = {
-    operational: { label: 'Operational', dot: 'bg-emerald-500', pulse: true },
-    degraded: { label: 'Degraded', dot: 'bg-amber-500', pulse: true },
-    down: { label: 'Down', dot: 'bg-red-500', pulse: false },
+    operational: { label: 'Operational', dot: 'bg-success', pulse: true },
+    degraded: { label: 'Degraded', dot: 'bg-warning', pulse: true },
+    down: { label: 'Down', dot: 'bg-destructive', pulse: false },
   }
 
   let { status }: { status: ServiceStatus } = $props()

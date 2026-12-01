@@ -22,7 +22,7 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'A collection of composable table components built on shadcn/ui and TanStack Table — data tables, tree tables, pivot tables, and more, installable via npx shadcn add.',
+          'Copy-paste table components for shadcn/ui and TanStack Table: data tables, server-side pagination, trees, pivots and editable grids. Own the code.',
       },
       {
         property: 'og:site_name',
@@ -65,7 +65,7 @@ export const Route = createRootRoute({
     links: [
       {
         rel: 'preload',
-        href: '/fonts/Outfit-Regular.woff2',
+        href: '/fonts/Onest-Latin.woff2',
         as: 'font',
         type: 'font/woff2',
         crossOrigin: 'anonymous',
@@ -116,13 +116,22 @@ const themeInitScript = `
     var stored = localStorage.getItem('theme');
     var isDark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.classList.toggle('dark', isDark);
+    // Graphite is in the server HTML; only a stored choice changes it
+    var palette = localStorage.getItem('palette');
+    if (palette === 'shadtable') document.documentElement.removeAttribute('data-theme');
+    else if (palette) document.documentElement.setAttribute('data-theme', palette);
   } catch (e) {}
 })();
 `
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html
+      lang="en"
+      className="scroll-smooth"
+      data-theme="graphite"
+      suppressHydrationWarning
+    >
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

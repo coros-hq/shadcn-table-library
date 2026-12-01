@@ -21,7 +21,7 @@
   </p>
   <div class="h-1.5 overflow-hidden rounded-full bg-muted">
     <div
-      class={cn('h-full rounded-full', unallocated > 0 ? 'bg-amber-500' : 'bg-emerald-500')}
+      class={cn('h-full rounded-full', unallocated > 0 ? 'bg-warning' : 'bg-success')}
       style:width="{pct}%"
     ></div>
   </div>

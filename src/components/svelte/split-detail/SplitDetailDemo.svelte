@@ -108,7 +108,7 @@
       bind:this={filters}
       role="group"
       aria-label="Show tickets"
-      class="inline-flex rounded-md border p-0.5"
+      class="inline-flex rounded-md border bg-background p-0.5"
     >
       {#each views as v (v.id)}
         <button

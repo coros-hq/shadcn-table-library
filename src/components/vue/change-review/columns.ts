@@ -26,7 +26,7 @@ export const rowInView = (row: CatalogRow, decisions: Decisions, view: View) =>
 const dot = () =>
   h('span', {
     title: 'Changes in this update',
-    class: 'size-1.5 shrink-0 rounded-full bg-amber-500',
+    class: 'size-1.5 shrink-0 rounded-full bg-warning',
   })
 
 const changes = (row: CatalogRow, field: FieldId) =>
@@ -54,9 +54,9 @@ function reviewBadge(row: CatalogRow, decisions: Decisions) {
       variant: 'outline',
       class:
         state === 'pending' || state === 'partial'
-          ? 'border-amber-500/50 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+          ? 'border-warning/50 bg-warning/10 text-warning'
           : state === 'accepted'
-            ? 'border-emerald-500/40 text-emerald-700 dark:text-emerald-400'
+            ? 'border-success/40 text-success'
             : 'text-muted-foreground',
     },
     () => label,
@@ -80,7 +80,7 @@ export const columns: ColumnDef<CatalogRow>[] = [
               'span',
               {
                 class:
-                  'text-xs font-normal text-emerald-700 dark:text-emerald-400',
+                  'text-xs font-normal text-success',
               },
               'new',
             )

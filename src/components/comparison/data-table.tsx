@@ -29,7 +29,7 @@ interface ComparisonTableProps {
 function renderValue(value: FeatureValue) {
   if (typeof value === 'boolean') {
     return value ? (
-      <Check className="mx-auto h-4 w-4 text-emerald-600 dark:text-emerald-500" />
+      <Check className="mx-auto h-4 w-4 text-success" />
     ) : (
       <X className="mx-auto h-4 w-4 text-muted-foreground/40" />
     )
@@ -90,7 +90,7 @@ export function ComparisonTable({ plans, features }: ComparisonTableProps) {
                   <p className="text-sm font-semibold text-foreground">
                     {plan.name}
                   </p>
-                  <p className="text-2xl font-bold text-foreground">
+                  <p className="text-2xl font-semibold text-foreground">
                     {plan.price}
                     <span className="text-sm font-normal text-muted-foreground">
                       {plan.period}

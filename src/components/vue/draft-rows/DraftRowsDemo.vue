@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
-import { LoaderCircle, Plus, TriangleAlert } from '@lucide/vue'
+import { CircleAlert, LoaderCircle, Plus, TriangleAlert } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
 import { periodLabel, saved as initialSaved } from './data'
 import type { Expense } from './data'
 import DraftRowsTable from './DraftRowsTable.vue'
@@ -207,92 +206,100 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? one : many)
       </p>
     </div>
 
-    <DraftRowsTable :rows="rows" :meta="meta" :fresh="fresh">
-      <template #footer>
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <Button
-            data-add-row
-            variant="ghost"
-            size="sm"
-            :disabled="saving"
-            @click="addRow()"
+    <div class="overflow-hidden rounded-md border">
+      <DraftRowsTable :rows="rows" :meta="meta" :fresh="fresh">
+        <template #footer>
+          <div
+            class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1"
           >
-            <Plus /> Add row
-          </Button>
-          <span class="text-xs text-muted-foreground">
-            Enter in a description or amount moves down a row, and adds one at
-            the end.
-          </span>
-        </div>
-      </template>
-    </DraftRowsTable>
+            <Button
+              data-add-row
+              variant="ghost"
+              size="sm"
+              :disabled="saving"
+              @click="addRow()"
+            >
+              <Plus /> Add row
+            </Button>
+            <span class="pr-2 text-xs text-muted-foreground">
+              <kbd
+                class="rounded border bg-muted px-1 font-sans text-[11px] text-foreground"
+                >Enter</kbd
+              >
+              in a description or amount goes down a row, or adds one
+            </span>
+          </div>
+        </template>
+      </DraftRowsTable>
 
-    <div
-      :class="
-        cn(
-          'flex flex-wrap items-center justify-between gap-3 rounded-md border px-3 py-2',
-          !drafts.length && 'border-dashed',
-        )
-      "
-    >
-      <div class="min-w-0 text-sm">
-        <p
-          v-if="drafts.length"
-          class="flex flex-wrap items-center gap-x-2 gap-y-1"
-        >
-          <span class="font-medium">
-            {{ summary.filled.length }} new
-            {{ plural(summary.filled.length, 'row', 'rows') }}
-          </span>
-          <span class="text-muted-foreground tabular-nums">
-            {{ money(summary.total) }}
-          </span>
-          <span v-if="summary.invalid.length" class="text-destructive">
-            · {{ summary.invalid.length }}
-            {{ plural(summary.invalid.length, 'needs', 'need') }} fixing
-          </span>
-          <span
-            v-if="dupes.size"
-            class="flex items-center gap-1 text-amber-700 dark:text-amber-400"
+      <div
+        class="flex flex-wrap items-center justify-between gap-3 border-t bg-muted/40 px-3 py-2.5"
+      >
+        <div class="min-w-0 space-y-0.5 text-sm">
+          <p
+            v-if="drafts.length"
+            class="flex flex-wrap items-center gap-x-3 gap-y-1"
           >
-            <TriangleAlert aria-hidden="true" class="size-3.5" />
-            {{ dupes.size }} possible
-            {{ plural(dupes.size, 'duplicate', 'duplicates') }}
-          </span>
-        </p>
-        <p v-else class="text-muted-foreground">
-          No unsaved rows. Add some to start a batch.
-        </p>
-        <p
-          aria-live="polite"
-          class="text-xs text-muted-foreground empty:hidden"
-        >
-          {{ message }}
-        </p>
-      </div>
-      <div class="flex items-center gap-2">
-        <Button
-          :variant="confirmDiscard ? 'destructive' : 'outline'"
-          size="sm"
-          :disabled="!drafts.length || saving"
-          @click="discard"
-        >
-          {{
-            confirmDiscard
-              ? `Discard ${summary.filled.length} ${plural(summary.filled.length, 'row', 'rows')}?`
-              : 'Discard'
-          }}
-        </Button>
-        <Button size="sm" :disabled="!drafts.length || saving" @click="save">
-          <LoaderCircle v-if="saving" class="motion-safe:animate-spin" />
-          {{
-            saving
-              ? 'Saving…'
-              : summary.filled.length
-                ? `Save ${summary.filled.length} ${plural(summary.filled.length, 'row', 'rows')}`
-                : 'Save'
-          }}
-        </Button>
+            <span>
+              <span class="font-medium">
+                {{ summary.filled.length }} new
+                {{ plural(summary.filled.length, 'row', 'rows') }}
+              </span>
+              <span class="text-muted-foreground tabular-nums">
+                {{ money(summary.total) }}
+              </span>
+            </span>
+            <span
+              v-if="summary.invalid.length"
+              class="flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive"
+            >
+              <CircleAlert aria-hidden="true" class="size-3" />
+              {{ summary.invalid.length }}
+              {{ plural(summary.invalid.length, 'needs', 'need') }} fixing
+            </span>
+            <span
+              v-if="dupes.size"
+              class="flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium text-warning"
+            >
+              <TriangleAlert aria-hidden="true" class="size-3" />
+              {{ dupes.size }} possible
+              {{ plural(dupes.size, 'duplicate', 'duplicates') }}
+            </span>
+          </p>
+          <p v-else class="text-muted-foreground">
+            No unsaved rows. Add some to start a batch.
+          </p>
+          <p
+            aria-live="polite"
+            class="text-xs text-muted-foreground empty:hidden"
+          >
+            {{ message }}
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <Button
+            :variant="confirmDiscard ? 'destructive' : 'outline'"
+            size="sm"
+            :disabled="!drafts.length || saving"
+            @click="discard"
+          >
+            {{
+              confirmDiscard
+                ? `Discard ${summary.filled.length} ${plural(summary.filled.length, 'row', 'rows')}?`
+                : 'Discard'
+            }}
+          </Button>
+          <Button size="sm" :disabled="!drafts.length || saving" @click="save">
+            <LoaderCircle v-if="saving" class="motion-safe:animate-spin" />
+            {{
+              saving
+                ? 'Saving…'
+                : summary.filled.length
+                  ? `Save ${summary.filled.length} ${plural(summary.filled.length, 'row', 'rows')}`
+                  : 'Save'
+            }}
+          </Button>
+        </div>
       </div>
     </div>
   </div>

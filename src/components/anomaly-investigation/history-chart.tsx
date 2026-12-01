@@ -83,9 +83,9 @@ export function HistoryChart({ metric }: { metric: Metric }) {
                 className={cn(
                   'stroke-background',
                   kind === 'spike'
-                    ? 'fill-orange-500'
+                    ? 'fill-warning'
                     : kind === 'drop'
-                      ? 'fill-violet-500'
+                      ? 'fill-tag'
                       : 'fill-foreground',
                 )}
                 strokeWidth={2}

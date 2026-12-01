@@ -9,8 +9,8 @@ import Highlight from './Highlight.vue'
 import LevelLabel from './LevelLabel.vue'
 
 export function statusTone(status: number) {
-  if (status >= 500) return 'text-red-600 dark:text-red-400'
-  if (status >= 400) return 'text-amber-600 dark:text-amber-400'
+  if (status >= 500) return 'text-destructive'
+  if (status >= 400) return 'text-warning'
   return 'text-muted-foreground'
 }
 

@@ -43,7 +43,7 @@ export function AnomalyInvestigationDemo({
         <div
           role="group"
           aria-label="Show"
-          className="inline-flex max-w-full overflow-x-auto rounded-md border p-0.5"
+          className="inline-flex max-w-full overflow-x-auto rounded-md border bg-background p-0.5"
         >
           {views.map((v) => (
             <button

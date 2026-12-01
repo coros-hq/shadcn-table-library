@@ -67,7 +67,7 @@ export function PermissionCheckbox({
       {changed ? (
         <span
           aria-hidden
-          className="absolute -top-1 -right-1 size-1.5 rounded-full bg-amber-500"
+          className="absolute -top-1 -right-1 size-1.5 rounded-full bg-warning"
         />
       ) : null}
     </span>

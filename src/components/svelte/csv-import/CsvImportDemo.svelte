@@ -109,7 +109,7 @@
 
 {#if imported}
   <div class="flex flex-col items-start gap-3 rounded-md border p-6">
-    <CircleCheck class="size-6 text-emerald-600" />
+    <CircleCheck class="size-6 text-success" />
     <div>
       <p class="font-medium">Imported {plural(imported.length, 'customer')}</p>
       <p class="text-sm text-muted-foreground">
@@ -175,7 +175,7 @@
       <div
         role="group"
         aria-label="Show rows"
-        class="inline-flex rounded-md border p-0.5"
+        class="inline-flex rounded-md border bg-background p-0.5"
       >
         {#each views as v (v.id)}
           <button

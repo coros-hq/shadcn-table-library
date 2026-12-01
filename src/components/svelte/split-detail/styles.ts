@@ -5,19 +5,19 @@ export const statusStyle: Record<Status, { label: string; className: string }> =
   {
     open: {
       label: 'Open',
-      className: 'border-blue-500/40 text-blue-700 dark:text-blue-400',
+      className: 'border-info/40 text-info',
     },
     pending: {
       label: 'Pending',
-      className: 'border-amber-500/50 text-amber-800 dark:text-amber-300',
+      className: 'border-warning/50 text-warning',
     },
     solved: { label: 'Solved', className: 'text-muted-foreground' },
   }
 
 export const priorityStyle: Record<Priority, { label: string; dot: string }> = {
-  urgent: { label: 'Urgent', dot: 'bg-red-500' },
-  high: { label: 'High', dot: 'bg-orange-400' },
-  normal: { label: 'Normal', dot: 'bg-sky-500' },
+  urgent: { label: 'Urgent', dot: 'bg-destructive' },
+  high: { label: 'High', dot: 'bg-warning' },
+  normal: { label: 'Normal', dot: 'bg-info' },
   low: { label: 'Low', dot: 'bg-muted-foreground/40' },
 }
 

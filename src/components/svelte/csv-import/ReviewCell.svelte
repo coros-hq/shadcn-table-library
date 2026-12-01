@@ -46,7 +46,7 @@
       issue?.kind === 'invalid' &&
         'bg-destructive/10 text-destructive ring-1 ring-destructive/30 ring-inset hover:bg-destructive/15',
       issue?.kind === 'duplicate' &&
-        'bg-amber-500/10 text-amber-700 ring-1 ring-amber-500/40 ring-inset hover:bg-amber-500/15 dark:text-amber-400',
+        'bg-warning/10 text-warning ring-1 ring-warning/40 ring-inset hover:bg-warning/15',
     )}
   >
     <span class={cn('truncate', !value && 'italic opacity-70')}>

@@ -23,11 +23,11 @@
 
   <g font-size="16" fill="#27272A">
     <rect x="64" y="342" width="160" height="38" rx="19" fill="#fff" stroke="#D4D4D8"/>
-    <text x="144" y="366" text-anchor="middle">34 components</text>
+    <text x="144" y="366" text-anchor="middle">49 components</text>
     <rect x="236" y="342" width="214" height="38" rx="19" fill="#fff" stroke="#D4D4D8"/>
     <text x="343" y="366" text-anchor="middle">TanStack Table v8 + v9</text>
-    <rect x="462" y="342" width="128" height="38" rx="19" fill="#fff" stroke="#D4D4D8"/>
-    <text x="526" y="366" text-anchor="middle">React + Vue</text>
+    <rect x="462" y="342" width="196" height="38" rx="19" fill="#fff" stroke="#D4D4D8"/>
+    <text x="560" y="366" text-anchor="middle">React, Vue + Svelte</text>
   </g>
 
   <g filter="url(#sh)">

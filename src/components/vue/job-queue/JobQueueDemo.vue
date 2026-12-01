@@ -99,7 +99,7 @@ function retryFailed() {
     <div
       role="group"
       aria-label="Show jobs"
-      class="inline-flex rounded-md border p-0.5"
+      class="inline-flex rounded-md border bg-background p-0.5"
     >
       <button
         v-for="v in views"

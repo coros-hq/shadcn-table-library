@@ -13,6 +13,23 @@ export type User = {
   status: string
 }
 
+// One hue per meaning, and the label always carries the status too
+const statusStyle: Record<string, string> = {
+  Active: 'bg-success/10 text-success',
+  Pending: 'bg-warning/10 text-warning',
+  Inactive: 'bg-muted text-muted-foreground',
+}
+
+function StatusPill({ status }: { status: string }) {
+  return (
+    <span
+      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${statusStyle[status] ?? 'bg-muted text-muted-foreground'}`}
+    >
+      {status}
+    </span>
+  )
+}
+
 const columnHelper = createColumnHelper<typeof v9Features, User>()
 
 export const columns = columnHelper.columns([
@@ -31,6 +48,7 @@ export const columns = columnHelper.columns([
   }),
   columnHelper.accessor('status', {
     header: 'Status',
+    cell: (info) => <StatusPill status={info.getValue()} />,
     sortFn: 'basic',
     filterFn: 'equalsString',
   }),

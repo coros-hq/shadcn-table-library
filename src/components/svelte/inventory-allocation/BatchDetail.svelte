@@ -49,7 +49,7 @@
       allocated
       {#if metrics.unallocated > 0}
         ·
-        <span class="font-medium text-amber-700 dark:text-amber-400">
+        <span class="font-medium text-warning">
           {metrics.unallocated.toLocaleString()} still open
         </span>
       {/if}
@@ -88,7 +88,7 @@
                 {#if isExpired(batch)}
                   <Badge
                     variant="outline"
-                    class="border-transparent bg-destructive/15 text-destructive dark:text-red-300"
+                    class="border-transparent bg-destructive/10 text-destructive"
                   >
                     Expired
                   </Badge>

@@ -39,7 +39,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "server-pagination-table",
@@ -127,7 +141,21 @@
         "@tanstack/react-router",
         "@tanstack/react-start",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "server-combined-table",
@@ -217,7 +245,24 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "logs-table",
@@ -284,7 +329,21 @@
         "@tanstack/react-table@^8.21.3",
         "react-day-picker",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "logs-table-side-panel",
@@ -351,7 +410,21 @@
         "@tanstack/react-table@^8.21.3",
         "react-day-picker",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "tree-table",
@@ -382,7 +455,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "tree-table-variants",
@@ -424,7 +511,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "tree-table-detail-card",
@@ -466,7 +567,24 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "tree-table-selection",
@@ -497,7 +615,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "tree-table-reorder",
@@ -531,7 +663,21 @@
         "@dnd-kit/utilities",
         "@dnd-kit/modifiers",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "reorderable-table",
@@ -565,7 +711,21 @@
         "@dnd-kit/utilities",
         "@dnd-kit/modifiers",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)"
+        }
+      }
     },
     {
       "name": "resizable-reorderable-columns-table",
@@ -600,7 +760,21 @@
         "@dnd-kit/utilities",
         "@dnd-kit/modifiers",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "column-pinning-table",
@@ -632,7 +806,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "grouped-table",
@@ -662,7 +850,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "pivot-table",
@@ -732,7 +934,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)"
+        }
+      }
     },
     {
       "name": "editable-table",
@@ -825,7 +1041,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "motion"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "async-actions-table",
@@ -881,7 +1111,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "motion"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)"
+        }
+      }
     },
     {
       "name": "infinite-scroll-table",
@@ -923,7 +1167,24 @@
       ],
       "dependencies": [
         "@tanstack/react-table@^8.21.3"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "spreadsheet-table",
@@ -996,7 +1257,21 @@
       ],
       "dependencies": [
         "@tanstack/react-table@^8.21.3"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "kpi-table",
@@ -1036,7 +1311,18 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)"
+        }
+      }
     },
     {
       "name": "comparison-table",
@@ -1072,7 +1358,18 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)"
+        }
+      }
     },
     {
       "name": "heatmap-table",
@@ -1106,7 +1403,18 @@
       ],
       "dependencies": [
         "@tanstack/react-table@^8.21.3"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)"
+        }
+      }
     },
     {
       "name": "conditional-formatting-table",
@@ -1142,7 +1450,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "production-dashboard-table",
@@ -1188,7 +1510,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "crm-employees-table",
@@ -1228,7 +1564,27 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "crm-employees-multi-select-table",
@@ -1275,7 +1631,27 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "loading-state-table",
@@ -1431,7 +1807,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "permissions-matrix-table",
@@ -1479,7 +1869,18 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "csv-import-table",
@@ -1545,7 +1946,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "change-review-table",
@@ -1593,7 +2008,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "job-queue-table",
@@ -1640,7 +2069,94 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
+    },
+    {
+      "name": "realtime-collab-table",
+      "type": "registry:block",
+      "title": "Realtime Collaborative Table",
+      "description": "Multiplayer table: other people's cursors and selected cells in their color, rows highlighted as their edits arrive live, cells locked while someone types, and a pause control.",
+      "files": [
+        {
+          "path": "src/components/realtime-collab/data.ts",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/data.ts"
+        },
+        {
+          "path": "src/components/realtime-collab/presence.ts",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/presence.ts"
+        },
+        {
+          "path": "src/components/realtime-collab/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/columns.tsx"
+        },
+        {
+          "path": "src/components/realtime-collab/cell-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/cell-editor.tsx"
+        },
+        {
+          "path": "src/components/realtime-collab/peer-cursors.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/peer-cursors.tsx"
+        },
+        {
+          "path": "src/components/realtime-collab/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/data-table.tsx"
+        },
+        {
+          "path": "src/components/realtime-collab/index.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/index.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "select"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "schedule-matrix-table",
@@ -1687,7 +2203,27 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "draft-rows-table",
@@ -1737,7 +2273,24 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "file-browser-table",
@@ -1789,7 +2342,27 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "split-detail-table",
@@ -1838,7 +2411,261 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
+    },
+    {
+      "name": "saved-views-table",
+      "type": "registry:block",
+      "title": "Table with Saved Views",
+      "description": "View tabs that each store filters, sort, visible columns and density, with unsaved-change markers, reset, save, and Save as view persisted to localStorage.",
+      "files": [
+        {
+          "path": "src/components/saved-views/data.ts",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/data.ts"
+        },
+        {
+          "path": "src/components/saved-views/views.ts",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/views.ts"
+        },
+        {
+          "path": "src/components/saved-views/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/columns.tsx"
+        },
+        {
+          "path": "src/components/saved-views/view-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/view-tabs.tsx"
+        },
+        {
+          "path": "src/components/saved-views/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/data-table.tsx"
+        },
+        {
+          "path": "src/components/saved-views/index.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/index.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "dropdown-menu",
+        "input",
+        "popover"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
+    },
+    {
+      "name": "query-mutations-table",
+      "type": "registry:block",
+      "title": "Table with TanStack Query Mutations",
+      "description": "Inline edits saved with TanStack Query: optimistic updates, per-row Saving… and error states, rollback with retry on failure, and cache invalidation once saves settle.",
+      "files": [
+        {
+          "path": "src/components/query-mutations/data.ts",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/data.ts"
+        },
+        {
+          "path": "src/components/query-mutations/api.ts",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/api.ts"
+        },
+        {
+          "path": "src/components/query-mutations/use-projects.ts",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/use-projects.ts"
+        },
+        {
+          "path": "src/components/query-mutations/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/columns.tsx"
+        },
+        {
+          "path": "src/components/query-mutations/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/data-table.tsx"
+        },
+        {
+          "path": "src/components/query-mutations/index.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/index.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "label",
+        "select",
+        "skeleton",
+        "switch"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "@tanstack/react-query@^5",
+        "lucide-react"
       ]
+    },
+    {
+      "name": "bulk-actions-table",
+      "type": "registry:block",
+      "title": "Table with Bulk Actions Bar",
+      "description": "Select rows and a floating toolbar appears to assign, change status or delete them with undo, or to select every row matching the filter across pages.",
+      "files": [
+        {
+          "path": "src/components/bulk-actions/data.ts",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/data.ts"
+        },
+        {
+          "path": "src/components/bulk-actions/selection.ts",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/selection.ts"
+        },
+        {
+          "path": "src/components/bulk-actions/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/columns.tsx"
+        },
+        {
+          "path": "src/components/bulk-actions/bulk-actions-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/bulk-actions-bar.tsx"
+        },
+        {
+          "path": "src/components/bulk-actions/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/data-table.tsx"
+        },
+        {
+          "path": "src/components/bulk-actions/index.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/index.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "input"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
+    },
+    {
+      "name": "transactions-table",
+      "type": "registry:block",
+      "title": "Bank Transactions Table",
+      "description": "A bank statement: transactions grouped by day with debit and credit columns, a running balance computed before filtering, and pending transactions kept out of the balance until they clear.",
+      "files": [
+        {
+          "path": "src/components/transactions/data.ts",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/data.ts"
+        },
+        {
+          "path": "src/components/transactions/ledger.ts",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/ledger.ts"
+        },
+        {
+          "path": "src/components/transactions/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/columns.tsx"
+        },
+        {
+          "path": "src/components/transactions/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/data-table.tsx"
+        },
+        {
+          "path": "src/components/transactions/index.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/index.tsx"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "label",
+        "switch"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^8.21.3",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "cohort-retention-table",
@@ -1879,7 +2706,18 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)"
+        }
+      }
     },
     {
       "name": "anomaly-investigation-table",
@@ -1928,7 +2766,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "anomaly-investigation-finance-table",
@@ -1987,7 +2839,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "density-export-table",
@@ -2024,7 +2890,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "export-config-table",
@@ -2080,7 +2960,21 @@
       "dependencies": [
         "@tanstack/react-table@^8.21.3",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "export-selected-table",
@@ -2159,7 +3053,99 @@
       ],
       "dependencies": [
         "@tanstack/react-table@^8.21.3"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
+    },
+    {
+      "name": "shadtable-theme",
+      "type": "registry:theme",
+      "title": "ShadTable theme",
+      "description": "Optional. The look of shad-table.dev: grey surfaces, one orange for selection and the main action, and muted status colours.",
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)",
+          "color-info": "var(--info)",
+          "color-tag": "var(--tag)"
+        },
+        "light": {
+          "background": "oklch(0.985 0.001 60)",
+          "foreground": "oklch(0.2 0.005 60)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.2 0.005 60)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.2 0.005 60)",
+          "primary": "oklch(0.7 0.19 45)",
+          "primary-foreground": "oklch(0.2 0.005 60)",
+          "secondary": "oklch(0.94 0.003 60)",
+          "secondary-foreground": "oklch(0.2 0.005 60)",
+          "muted": "oklch(0.95 0.003 60)",
+          "muted-foreground": "oklch(0.47 0.005 60)",
+          "accent": "oklch(0.94 0.003 60)",
+          "accent-foreground": "oklch(0.2 0.005 60)",
+          "destructive": "oklch(0.53 0.2 18)",
+          "border": "oklch(0.9 0.003 60)",
+          "input": "oklch(0.86 0.004 60)",
+          "ring": "oklch(0.62 0.19 45)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)",
+          "info": "oklch(0.52 0.09 240)",
+          "tag": "oklch(0.52 0.1 310)",
+          "sidebar": "oklch(0.945 0.004 60)",
+          "sidebar-foreground": "oklch(0.2 0.005 60)",
+          "sidebar-primary": "oklch(0.7 0.19 45)",
+          "sidebar-primary-foreground": "oklch(0.2 0.005 60)",
+          "sidebar-accent": "oklch(0.91 0.005 60)",
+          "sidebar-accent-foreground": "oklch(0.2 0.005 60)",
+          "sidebar-border": "oklch(0.86 0.004 60)",
+          "sidebar-ring": "oklch(0.62 0.19 45)"
+        },
+        "dark": {
+          "background": "oklch(0.2 0.004 60)",
+          "foreground": "oklch(0.95 0.002 60)",
+          "card": "oklch(0.245 0.004 60)",
+          "card-foreground": "oklch(0.95 0.002 60)",
+          "popover": "oklch(0.245 0.004 60)",
+          "popover-foreground": "oklch(0.95 0.002 60)",
+          "primary": "oklch(0.72 0.18 48)",
+          "primary-foreground": "oklch(0.18 0.005 60)",
+          "secondary": "oklch(0.29 0.004 60)",
+          "secondary-foreground": "oklch(0.95 0.002 60)",
+          "muted": "oklch(0.27 0.004 60)",
+          "muted-foreground": "oklch(0.7 0.005 60)",
+          "accent": "oklch(0.29 0.004 60)",
+          "accent-foreground": "oklch(0.95 0.002 60)",
+          "destructive": "oklch(0.68 0.18 18)",
+          "border": "oklch(0.3 0.004 60)",
+          "input": "oklch(0.36 0.005 60)",
+          "ring": "oklch(0.74 0.17 50)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)",
+          "info": "oklch(0.76 0.09 240)",
+          "tag": "oklch(0.76 0.08 310)",
+          "sidebar": "oklch(0.13 0.003 60)",
+          "sidebar-foreground": "oklch(0.95 0.002 60)",
+          "sidebar-primary": "oklch(0.72 0.18 48)",
+          "sidebar-primary-foreground": "oklch(0.18 0.005 60)",
+          "sidebar-accent": "oklch(0.22 0.004 60)",
+          "sidebar-accent-foreground": "oklch(0.95 0.002 60)",
+          "sidebar-border": "oklch(0.27 0.004 60)",
+          "sidebar-ring": "oklch(0.74 0.17 50)"
+        }
+      }
     },
     {
       "name": "data-table-v9",
@@ -2202,7 +3188,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "server-pagination-table-v9",
@@ -2300,7 +3300,21 @@
         "@tanstack/react-router",
         "@tanstack/react-start",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "server-combined-table-v9",
@@ -2400,7 +3414,24 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "logs-table-v9",
@@ -2472,7 +3503,21 @@
         "@tanstack/react-table@^9.2.4",
         "react-day-picker",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "logs-table-side-panel-v9",
@@ -2544,7 +3589,21 @@
         "@tanstack/react-table@^9.2.4",
         "react-day-picker",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "tree-table-v9",
@@ -2580,7 +3639,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "tree-table-variants-v9",
@@ -2627,7 +3700,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "tree-table-detail-card-v9",
@@ -2674,7 +3761,24 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "tree-table-selection-v9",
@@ -2710,7 +3814,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "tree-table-reorder-v9",
@@ -2749,7 +3867,21 @@
         "@dnd-kit/utilities",
         "@dnd-kit/modifiers",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "reorderable-table-v9",
@@ -2788,7 +3920,21 @@
         "@dnd-kit/utilities",
         "@dnd-kit/modifiers",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)"
+        }
+      }
     },
     {
       "name": "resizable-reorderable-columns-table-v9",
@@ -2828,7 +3974,21 @@
         "@dnd-kit/utilities",
         "@dnd-kit/modifiers",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "column-pinning-table-v9",
@@ -2865,7 +4025,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "grouped-table-v9",
@@ -2900,7 +4074,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "pivot-table-v9",
@@ -2980,7 +4168,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)"
+        }
+      }
     },
     {
       "name": "editable-table-v9",
@@ -3083,7 +4285,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "motion"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "async-actions-table-v9",
@@ -3144,7 +4360,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "motion"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)"
+        }
+      }
     },
     {
       "name": "infinite-scroll-table-v9",
@@ -3191,7 +4421,24 @@
       ],
       "dependencies": [
         "@tanstack/react-table@^9.2.4"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "spreadsheet-table-v9",
@@ -3274,7 +4521,21 @@
       ],
       "dependencies": [
         "@tanstack/react-table@^9.2.4"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "kpi-table-v9",
@@ -3319,7 +4580,18 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)"
+        }
+      }
     },
     {
       "name": "comparison-table-v9",
@@ -3360,7 +4632,18 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)"
+        }
+      }
     },
     {
       "name": "heatmap-table-v9",
@@ -3399,7 +4682,18 @@
       ],
       "dependencies": [
         "@tanstack/react-table@^9.2.4"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)"
+        }
+      }
     },
     {
       "name": "conditional-formatting-table-v9",
@@ -3440,7 +4734,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "production-dashboard-table-v9",
@@ -3491,7 +4799,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "crm-employees-table-v9",
@@ -3536,7 +4858,27 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "crm-employees-multi-select-table-v9",
@@ -3588,7 +4930,27 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "loading-state-table-v9",
@@ -3764,7 +5126,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "permissions-matrix-table-v9",
@@ -3817,7 +5193,18 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "csv-import-table-v9",
@@ -3888,7 +5275,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "change-review-table-v9",
@@ -3941,7 +5342,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "job-queue-table-v9",
@@ -3993,7 +5408,99 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
+    },
+    {
+      "name": "realtime-collab-table-v9",
+      "type": "registry:block",
+      "title": "Realtime Collaborative Table (v9)",
+      "description": "Multiplayer table: other people's cursors and selected cells in their color, rows highlighted as their edits arrive live, cells locked while someone types, and a pause control.",
+      "files": [
+        {
+          "path": "registry-v9/realtime-collab-table/data.ts",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/data.ts"
+        },
+        {
+          "path": "registry-v9/realtime-collab-table/presence.ts",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/presence.ts"
+        },
+        {
+          "path": "registry-v9/realtime-collab-table/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/columns.tsx"
+        },
+        {
+          "path": "registry-v9/realtime-collab-table/cell-editor.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/cell-editor.tsx"
+        },
+        {
+          "path": "registry-v9/realtime-collab-table/peer-cursors.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/peer-cursors.tsx"
+        },
+        {
+          "path": "registry-v9/realtime-collab-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/data-table.tsx"
+        },
+        {
+          "path": "registry-v9/realtime-collab-table/index.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/index.tsx"
+        },
+        {
+          "path": "registry-v9/realtime-collab-table/features.ts",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/features.ts"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "select"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^9.2.4",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "schedule-matrix-table-v9",
@@ -4045,7 +5552,27 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "draft-rows-table-v9",
@@ -4100,7 +5627,24 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "file-browser-table-v9",
@@ -4157,7 +5701,27 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "split-detail-table-v9",
@@ -4211,7 +5775,281 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
+    },
+    {
+      "name": "saved-views-table-v9",
+      "type": "registry:block",
+      "title": "Table with Saved Views (v9)",
+      "description": "View tabs that each store filters, sort, visible columns and density, with unsaved-change markers, reset, save, and Save as view persisted to localStorage.",
+      "files": [
+        {
+          "path": "registry-v9/saved-views-table/data.ts",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/data.ts"
+        },
+        {
+          "path": "registry-v9/saved-views-table/views.ts",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/views.ts"
+        },
+        {
+          "path": "registry-v9/saved-views-table/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/columns.tsx"
+        },
+        {
+          "path": "registry-v9/saved-views-table/view-tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/view-tabs.tsx"
+        },
+        {
+          "path": "registry-v9/saved-views-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/data-table.tsx"
+        },
+        {
+          "path": "registry-v9/saved-views-table/index.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/index.tsx"
+        },
+        {
+          "path": "registry-v9/saved-views-table/features.ts",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/features.ts"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "dropdown-menu",
+        "input",
+        "popover"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^9.2.4",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
+    },
+    {
+      "name": "query-mutations-table-v9",
+      "type": "registry:block",
+      "title": "Table with TanStack Query Mutations (v9)",
+      "description": "Inline edits saved with TanStack Query: optimistic updates, per-row Saving… and error states, rollback with retry on failure, and cache invalidation once saves settle.",
+      "files": [
+        {
+          "path": "registry-v9/query-mutations-table/data.ts",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/data.ts"
+        },
+        {
+          "path": "registry-v9/query-mutations-table/api.ts",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/api.ts"
+        },
+        {
+          "path": "registry-v9/query-mutations-table/use-projects.ts",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/use-projects.ts"
+        },
+        {
+          "path": "registry-v9/query-mutations-table/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/columns.tsx"
+        },
+        {
+          "path": "registry-v9/query-mutations-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/data-table.tsx"
+        },
+        {
+          "path": "registry-v9/query-mutations-table/index.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/index.tsx"
+        },
+        {
+          "path": "registry-v9/query-mutations-table/features.ts",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/features.ts"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "label",
+        "select",
+        "skeleton",
+        "switch"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^9.2.4",
+        "@tanstack/react-query@^5",
+        "lucide-react"
       ]
+    },
+    {
+      "name": "bulk-actions-table-v9",
+      "type": "registry:block",
+      "title": "Table with Bulk Actions Bar (v9)",
+      "description": "Select rows and a floating toolbar appears to assign, change status or delete them with undo, or to select every row matching the filter across pages.",
+      "files": [
+        {
+          "path": "registry-v9/bulk-actions-table/data.ts",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/data.ts"
+        },
+        {
+          "path": "registry-v9/bulk-actions-table/selection.ts",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/selection.ts"
+        },
+        {
+          "path": "registry-v9/bulk-actions-table/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/columns.tsx"
+        },
+        {
+          "path": "registry-v9/bulk-actions-table/bulk-actions-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/bulk-actions-bar.tsx"
+        },
+        {
+          "path": "registry-v9/bulk-actions-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/data-table.tsx"
+        },
+        {
+          "path": "registry-v9/bulk-actions-table/index.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/index.tsx"
+        },
+        {
+          "path": "registry-v9/bulk-actions-table/features.ts",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/features.ts"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "badge",
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "input"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^9.2.4",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)",
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)",
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
+    },
+    {
+      "name": "transactions-table-v9",
+      "type": "registry:block",
+      "title": "Bank Transactions Table (v9)",
+      "description": "A bank statement: transactions grouped by day with debit and credit columns, a running balance computed before filtering, and pending transactions kept out of the balance until they clear.",
+      "files": [
+        {
+          "path": "registry-v9/transactions-table/data.ts",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/data.ts"
+        },
+        {
+          "path": "registry-v9/transactions-table/ledger.ts",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/ledger.ts"
+        },
+        {
+          "path": "registry-v9/transactions-table/columns.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/columns.tsx"
+        },
+        {
+          "path": "registry-v9/transactions-table/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/data-table.tsx"
+        },
+        {
+          "path": "registry-v9/transactions-table/index.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/index.tsx"
+        },
+        {
+          "path": "registry-v9/transactions-table/features.ts",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/features.ts"
+        }
+      ],
+      "registryDependencies": [
+        "table",
+        "button",
+        "input",
+        "label",
+        "switch"
+      ],
+      "dependencies": [
+        "@tanstack/react-table@^9.2.4",
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "cohort-retention-table-v9",
@@ -4257,7 +6095,18 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-info": "var(--info)"
+        },
+        "light": {
+          "info": "oklch(0.52 0.09 240)"
+        },
+        "dark": {
+          "info": "oklch(0.76 0.09 240)"
+        }
+      }
     },
     {
       "name": "anomaly-investigation-table-v9",
@@ -4311,7 +6160,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "anomaly-investigation-finance-table-v9",
@@ -4375,7 +6238,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-tag": "var(--tag)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "tag": "oklch(0.52 0.1 310)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "tag": "oklch(0.76 0.08 310)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "density-export-table-v9",
@@ -4417,7 +6294,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "export-config-table-v9",
@@ -4478,7 +6369,21 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.4",
         "lucide-react"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     },
     {
       "name": "export-selected-table-v9",
@@ -4567,7 +6472,21 @@
       ],
       "dependencies": [
         "@tanstack/react-table@^9.2.4"
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.52 0.09 160)",
+          "warning": "oklch(0.56 0.11 90)"
+        },
+        "dark": {
+          "success": "oklch(0.76 0.1 160)",
+          "warning": "oklch(0.85 0.12 95)"
+        }
+      }
     }
   ]
 }

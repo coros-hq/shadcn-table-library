@@ -59,12 +59,12 @@
         type="button"
         aria-pressed={r.id === roleId}
         onclick={() => (roleId = r.id)}
-        class="flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm"
+        class="flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-xs"
       >
         {#if r.locked}<Lock class="size-3.5" />{/if}
         {r.name}
         {#if isDirty(r.id)}
-          <span aria-hidden="true" class="size-1.5 rounded-full bg-amber-500"
+          <span aria-hidden="true" class="size-1.5 rounded-full bg-warning"
           ></span>
           <span class="sr-only">(unsaved changes)</span>
         {/if}

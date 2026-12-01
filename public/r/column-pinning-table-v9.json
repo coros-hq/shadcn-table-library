@@ -15,7 +15,7 @@
   "files": [
     {
       "path": "registry-v9/column-pinning-table/columns.tsx",
-      "content": "'use client'\n\nimport type { ColumnDef } from '@tanstack/react-table'\nimport { Badge } from '#/components/ui/badge'\nimport type { V9Features } from './features'\n\nexport type Employee = {\n  id: string\n  name: string\n  email: string\n  department: string\n  role: string\n  location: string\n  manager: string\n  startDate: string\n  status: 'Active' | 'On leave' | 'Inactive'\n  salary: string\n}\n\nconst statusVariant: Record<Employee['status'], 'default' | 'secondary' | 'outline'> = {\n  Active: 'default',\n  'On leave': 'secondary',\n  Inactive: 'outline',\n}\n\nexport const columns: ColumnDef<V9Features, Employee>[] = [\n  { accessorKey: 'name', header: 'Name', size: 180 },\n  { accessorKey: 'email', header: 'Email', size: 220 },\n  { accessorKey: 'department', header: 'Department', size: 160 },\n  { accessorKey: 'role', header: 'Role', size: 160 },\n  { accessorKey: 'location', header: 'Location', size: 160 },\n  { accessorKey: 'manager', header: 'Manager', size: 160 },\n  { accessorKey: 'startDate', header: 'Start Date', size: 140 },\n  { accessorKey: 'salary', header: 'Salary', size: 140 },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n    size: 140,\n    cell: ({ row }) => (\n      <Badge variant={statusVariant[row.original.status]}>\n        {row.original.status}\n      </Badge>\n    ),\n  },\n]\n",
+      "content": "'use client'\n\nimport type { ColumnDef } from '@tanstack/react-table'\nimport { Badge } from '#/components/ui/badge'\nimport type { V9Features } from './features'\n\nexport type Employee = {\n  id: string\n  name: string\n  email: string\n  department: string\n  role: string\n  location: string\n  manager: string\n  startDate: string\n  status: 'Active' | 'On leave' | 'Inactive'\n  salary: string\n}\n\n// Soft status pills: one hue per meaning, never the solid default badge\nconst statusStyle: Record<Employee['status'], string> = {\n  Active: 'bg-success/10 text-success',\n  'On leave': 'bg-warning/10 text-warning',\n  Inactive: 'bg-muted text-muted-foreground',\n}\n\nexport const columns: ColumnDef<V9Features, Employee>[] = [\n  { accessorKey: 'name', header: 'Name', size: 180 },\n  { accessorKey: 'email', header: 'Email', size: 220 },\n  { accessorKey: 'department', header: 'Department', size: 160 },\n  { accessorKey: 'role', header: 'Role', size: 160 },\n  { accessorKey: 'location', header: 'Location', size: 160 },\n  { accessorKey: 'manager', header: 'Manager', size: 160 },\n  { accessorKey: 'startDate', header: 'Start Date', size: 140 },\n  { accessorKey: 'salary', header: 'Salary', size: 140 },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n    size: 140,\n    cell: ({ row }) => (\n      <Badge variant=\"secondary\" className={statusStyle[row.original.status]}>\n        {row.original.status}\n      </Badge>\n    ),\n  },\n]\n",
       "type": "registry:component",
       "target": "@components/tables/column-pinning-table/columns.tsx"
     },
@@ -38,5 +38,19 @@
       "target": "@components/tables/column-pinning-table/features.ts"
     }
   ],
+  "cssVars": {
+    "theme": {
+      "color-success": "var(--success)",
+      "color-warning": "var(--warning)"
+    },
+    "light": {
+      "success": "oklch(0.52 0.09 160)",
+      "warning": "oklch(0.56 0.11 90)"
+    },
+    "dark": {
+      "success": "oklch(0.76 0.1 160)",
+      "warning": "oklch(0.85 0.12 95)"
+    }
+  },
   "type": "registry:block"
 }

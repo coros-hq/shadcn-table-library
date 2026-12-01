@@ -76,7 +76,7 @@ export function DateField({
           size="sm"
           aria-label={`${label}: ${value ? formatDate(value) : 'not set'}`}
           className={cn(
-            'h-8 w-28 justify-start px-2 font-normal tabular-nums',
+            'h-8 w-full justify-start bg-background px-2 font-normal tabular-nums',
             'aria-invalid:border-destructive aria-invalid:ring-destructive/20',
             !value && 'text-muted-foreground',
           )}
@@ -129,7 +129,12 @@ export function CategoryField({
       onOpenChange={(open) => !open && onClose()}
       disabled={control.disabled}
     >
-      <SelectTrigger {...control} size="sm" aria-label={label} className="w-32">
+      <SelectTrigger
+        {...control}
+        size="sm"
+        aria-label={label}
+        className="w-full bg-background px-2"
+      >
         <SelectValue placeholder="Choose…" />
       </SelectTrigger>
       <SelectContent>

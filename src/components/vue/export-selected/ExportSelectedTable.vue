@@ -119,7 +119,7 @@ function handleExport() {
 
       <div class="flex items-center gap-2">
         <div
-          class="inline-flex rounded-md border p-0.5"
+          class="inline-flex rounded-md border bg-background p-0.5"
           role="group"
           aria-label="Export format"
         >

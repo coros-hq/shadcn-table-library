@@ -12,10 +12,11 @@ export type Order = {
   total: string
 }
 
-const statusVariant: Record<Order['status'], 'default' | 'secondary' | 'outline'> = {
-  Paid: 'default',
-  Pending: 'secondary',
-  Refunded: 'outline',
+// Soft status pills: one hue per meaning, never the solid default badge
+const statusStyle: Record<Order['status'], string> = {
+  Paid: 'bg-success/10 text-success',
+  Pending: 'bg-warning/10 text-warning',
+  Refunded: 'bg-muted text-muted-foreground',
 }
 
 export const columns: ColumnDef<V9Features, Order>[] = [
@@ -26,7 +27,7 @@ export const columns: ColumnDef<V9Features, Order>[] = [
     accessorKey: 'status',
     header: 'Status',
     cell: ({ row }) => (
-      <Badge variant={statusVariant[row.original.status]}>
+      <Badge variant="secondary" className={statusStyle[row.original.status]}>
         {row.original.status}
       </Badge>
     ),

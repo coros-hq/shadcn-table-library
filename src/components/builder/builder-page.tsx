@@ -183,10 +183,10 @@ export function BuilderPage() {
   )
 
   return (
-    <DocsLayout hideSidebar>
+    <DocsLayout>
       <section className="space-y-4">
         <div>
-          <h1 className="text-3xl font-normal tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-normal tracking-tight text-balance sm:text-4xl">
             Table Builder
           </h1>
           <p className="mt-3 max-w-2xl text-base text-muted-foreground text-balance">
@@ -284,13 +284,13 @@ export function BuilderPage() {
           </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+        <div className="grid gap-6 min-[1380px]:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
           {/* On desktop the card is pinned to the row height set by the preview, so it scrolls inside */}
-          <div className="relative lg:min-h-[36rem]">
+          <div className="relative min-[1380px]:min-h-[36rem]">
             <Tabs
               value={tab}
               onValueChange={(value) => setTab(value as PanelTab)}
-              className="gap-0 overflow-hidden rounded-xl border bg-card lg:absolute lg:inset-0"
+              className="gap-0 overflow-hidden rounded-xl border bg-card min-[1380px]:absolute min-[1380px]:inset-0"
             >
               <div className="border-b p-2">
                 <TabsList className="w-full">
@@ -305,7 +305,7 @@ export function BuilderPage() {
                   <TabsTrigger value="states">States</TabsTrigger>
                 </TabsList>
               </div>
-              <div className="p-3 sm:p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
+              <div className="p-3 sm:p-4 min-[1380px]:min-h-0 min-[1380px]:flex-1 min-[1380px]:overflow-y-auto">
                 <TabsContent value="columns">
                   <SchemaEditor state={state} onChange={editSchema} />
                 </TabsContent>
@@ -363,7 +363,7 @@ export function BuilderPage() {
                       </Button>
                     </div>
                   ) : null}
-                  <div className="inline-flex rounded-md border p-0.5">
+                  <div className="inline-flex rounded-md border bg-background p-0.5">
                     {previewViews.map((v) => (
                       <button
                         key={v.value}

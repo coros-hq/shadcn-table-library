@@ -48,9 +48,9 @@ export function getMeta(table: Table<SkuRow>) {
 }
 
 const statusStyles: Record<StockStatus, string> = {
-  Short: 'bg-destructive/15 text-destructive dark:bg-destructive/25 dark:text-red-300',
-  Reorder: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
-  Healthy: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300',
+  Short: 'bg-destructive/10 text-destructive',
+  Reorder: 'bg-warning/10 text-warning',
+  Healthy: 'bg-success/10 text-success',
 }
 
 // Footers sum the same derived metrics the cells render, so a total can
@@ -167,7 +167,7 @@ export const columns: ColumnDef<SkuRow>[] = [
           </p>
           <div className="h-1.5 overflow-hidden rounded-full bg-muted">
             <div
-              className={cn('h-full rounded-full', unallocated > 0 ? 'bg-amber-500' : 'bg-emerald-500')}
+              className={cn('h-full rounded-full', unallocated > 0 ? 'bg-warning' : 'bg-success')}
               style={{ width: `${pct}%` }}
             />
           </div>

@@ -73,13 +73,13 @@
       <span class="relative flex size-2">
         {#if isLive}
           <span
-            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75"
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75"
           ></span>
         {/if}
         <span
           class={cn(
             'relative inline-flex size-2 rounded-full',
-            isLive ? 'bg-emerald-500' : 'bg-muted-foreground',
+            isLive ? 'bg-success' : 'bg-muted-foreground',
           )}
         ></span>
       </span>

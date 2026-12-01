@@ -65,7 +65,7 @@ export function StatesEditor({
       <div className="space-y-1.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-sm">Loading</span>
-          <div className="inline-flex rounded-md border p-0.5">
+          <div className="inline-flex rounded-md border bg-background p-0.5">
             {loadingStyles.map((style) => (
               <button
                 key={style.value}

@@ -21,11 +21,11 @@ export type ProductionLine = {
 const statusRules: FormatRule<ProductionLine>[] = [
   {
     test: (row) => row.status === 'Down',
-    className: 'bg-destructive/15 text-destructive dark:bg-destructive/25 dark:text-red-300',
+    className: 'bg-destructive/10 text-destructive',
   },
   {
     test: (row) => row.status === 'Maintenance',
-    className: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
+    className: 'bg-warning/10 text-warning',
   },
   {
     test: (row) => row.status === 'Idle',
@@ -33,7 +33,7 @@ const statusRules: FormatRule<ProductionLine>[] = [
   },
   {
     test: (row) => row.status === 'Running',
-    className: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300',
+    className: 'bg-success/10 text-success',
   },
 ]
 
@@ -41,23 +41,23 @@ const statusRules: FormatRule<ProductionLine>[] = [
 // matched" can just mean "no special styling" — so these always end in a
 // catch-all `test: () => true` rather than leaving the good case unstyled.
 const outputRules: FormatRule<ProductionLine>[] = [
-  { test: (row) => row.outputToday / row.targetOutput < 0.8, className: 'bg-rose-500' },
-  { test: (row) => row.outputToday / row.targetOutput < 1, className: 'bg-amber-500' },
-  { test: () => true, className: 'bg-emerald-500' },
+  { test: (row) => row.outputToday / row.targetOutput < 0.8, className: 'bg-destructive' },
+  { test: (row) => row.outputToday / row.targetOutput < 1, className: 'bg-warning' },
+  { test: () => true, className: 'bg-success' },
 ]
 
 const utilizationRules: FormatRule<ProductionLine>[] = [
-  { test: (row) => row.utilizationPct < 60, className: 'bg-rose-500' },
-  { test: (row) => row.utilizationPct < 85, className: 'bg-amber-500' },
-  { test: () => true, className: 'bg-emerald-500' },
+  { test: (row) => row.utilizationPct < 60, className: 'bg-destructive' },
+  { test: (row) => row.utilizationPct < 85, className: 'bg-warning' },
+  { test: () => true, className: 'bg-success' },
 ]
 
 const trendRules: FormatRule<ProductionLine>[] = [
   {
     test: (row) => row.trend[row.trend.length - 1] < row.trend[0],
-    className: 'text-rose-500',
+    className: 'text-destructive',
   },
-  { test: () => true, className: 'text-emerald-500' },
+  { test: () => true, className: 'text-success' },
 ]
 
 export const columns: ColumnDef<ProductionLine>[] = [

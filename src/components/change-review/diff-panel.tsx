@@ -152,14 +152,14 @@ function DiffBody({
           {change.kind === 'create' ? (
             <Badge
               variant="outline"
-              className="border-emerald-500/40 text-emerald-700 dark:text-emerald-400"
+              className="border-success/40 text-success"
             >
               New
             </Badge>
           ) : change.kind === 'delete' ? (
             <Badge
               variant="outline"
-              className="border-red-500/40 text-red-700 dark:text-red-400"
+              className="border-destructive/40 text-destructive"
             >
               Removed
             </Badge>
@@ -201,12 +201,12 @@ function DiffBody({
             <span>products/{product.sku}</span>
             <span>
               {added ? (
-                <span className="text-emerald-700 dark:text-emerald-400">
+                <span className="text-success">
                   +{added}
                 </span>
               ) : null}{' '}
               {removed ? (
-                <span className="text-red-700 dark:text-red-400">
+                <span className="text-destructive">
                   −{removed}
                 </span>
               ) : null}
@@ -230,9 +230,9 @@ function DiffBody({
                     key={i}
                     className={cn(
                       line.kind === 'added' &&
-                        'bg-emerald-500/10 text-emerald-900 dark:text-emerald-200',
+                        'bg-success/10 text-success',
                       line.kind === 'removed' &&
-                        'bg-red-500/10 text-red-900 dark:text-red-200',
+                        'bg-destructive/10 text-destructive',
                       line.kind === 'context' && 'text-muted-foreground',
                       dropped && 'opacity-40',
                     )}
@@ -322,7 +322,7 @@ function DiffBody({
               className={cn(
                 'mr-auto text-sm',
                 state === 'accepted'
-                  ? 'text-emerald-700 dark:text-emerald-400'
+                  ? 'text-success'
                   : 'text-muted-foreground',
               )}
             >

@@ -17,7 +17,7 @@
     duplicate: {
       label: 'Duplicate',
       icon: Copy,
-      class: 'border-amber-500/50 text-amber-700 dark:text-amber-400',
+      class: 'border-warning/50 text-warning',
     },
     skipped: { label: 'Skipped', icon: null, class: 'text-muted-foreground' },
   }

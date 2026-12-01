@@ -4,9 +4,9 @@
   import type { StockStatus } from './formulas'
 
   const statusStyles: Record<StockStatus, string> = {
-    Short: 'bg-destructive/15 text-destructive dark:bg-destructive/25 dark:text-red-300',
-    Reorder: 'bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300',
-    Healthy: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300',
+    Short: 'bg-destructive/10 text-destructive',
+    Reorder: 'bg-warning/10 text-warning',
+    Healthy: 'bg-success/10 text-success',
   }
 
   let { status }: { status: StockStatus } = $props()

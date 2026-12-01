@@ -17,7 +17,7 @@ const parts = computed(() => {
   <template v-for="(part, i) in parts" :key="i">
     <mark
       v-if="i % 2 === 1"
-      class="rounded-[2px] bg-yellow-300/60 text-foreground dark:bg-yellow-500/40"
+      class="rounded-[2px] bg-warning/60 text-foreground dark:bg-warning/40"
     >
       {{ part }}
     </mark>

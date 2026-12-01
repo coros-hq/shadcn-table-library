@@ -25,7 +25,7 @@
     aria-pressed={member.favorite}
     title={member.favorite ? 'Unfavorite' : 'Favorite'}
     onclick={() => ontoggle('favorite')}
-    class={cn(iconButton, member.favorite && 'text-amber-500 hover:text-amber-500')}
+    class={cn(iconButton, member.favorite && 'text-warning hover:text-warning')}
   >
     <StarIcon size={18} filled={member.favorite} />
   </button>
@@ -35,7 +35,7 @@
     aria-pressed={member.notify}
     title={member.notify ? 'Mute notifications' : 'Notify'}
     onclick={() => ontoggle('notify')}
-    class={cn(iconButton, member.notify && 'text-blue-500 hover:text-blue-500')}
+    class={cn(iconButton, member.notify && 'text-info hover:text-info dark:hover:text-info')}
   >
     <BellRingingIcon size={18} />
   </button>

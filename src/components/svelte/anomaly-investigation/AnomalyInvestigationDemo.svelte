@@ -46,7 +46,7 @@
     <div
       role="group"
       aria-label="Show"
-      class="inline-flex max-w-full overflow-x-auto rounded-md border p-0.5"
+      class="inline-flex max-w-full overflow-x-auto rounded-md border bg-background p-0.5"
     >
       {#each views as v (v.id)}
         <button

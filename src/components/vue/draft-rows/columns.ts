@@ -55,10 +55,10 @@ export const columns: ColumnDef<Row>[] = [
               {
                 title: 'Same date, amount and description as another expense',
                 class:
-                  'flex items-center gap-1 text-xs whitespace-nowrap text-amber-700 dark:text-amber-400',
+                  'flex items-center gap-1 rounded-full bg-warning/10 px-2 py-0.5 text-xs font-medium whitespace-nowrap text-warning',
               },
               [
-                h(TriangleAlert, { 'aria-hidden': 'true', class: 'size-3.5' }),
+                h(TriangleAlert, { 'aria-hidden': 'true', class: 'size-3' }),
                 'Duplicate?',
               ],
             )

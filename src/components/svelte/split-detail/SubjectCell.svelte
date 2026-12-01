@@ -30,7 +30,7 @@
     {ticket.customer.company}
   </span>
   {#if isOpen && !inView(ticket, view)}
-    <span class="text-xs text-amber-700 dark:text-amber-400">
+    <span class="text-xs text-warning">
       No longer {view}: leaves this list when you close it
     </span>
   {/if}

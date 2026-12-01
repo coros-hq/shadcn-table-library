@@ -48,9 +48,9 @@ function ReviewBadge({
       variant="outline"
       className={cn(
         state === 'pending' || state === 'partial'
-          ? 'border-amber-500/50 bg-amber-500/10 text-amber-800 dark:text-amber-300'
+          ? 'border-warning/50 bg-warning/10 text-warning'
           : state === 'accepted'
-            ? 'border-emerald-500/40 text-emerald-700 dark:text-emerald-400'
+            ? 'border-success/40 text-success'
             : 'text-muted-foreground',
       )}
     >
@@ -75,11 +75,11 @@ export const columns: ColumnDef<CatalogRow>[] = [
           changedFields(change).includes('name') ? (
             <span
               title="Changes in this update"
-              className="size-1.5 shrink-0 rounded-full bg-amber-500"
+              className="size-1.5 shrink-0 rounded-full bg-warning"
             />
           ) : null}
           {change?.kind === 'create' ? (
-            <span className="text-xs font-normal text-emerald-700 dark:text-emerald-400">
+            <span className="text-xs font-normal text-success">
               new
             </span>
           ) : null}
@@ -137,7 +137,7 @@ export const columns: ColumnDef<CatalogRow>[] = [
               // Marks the values the update would change
               <span
                 title="Changes in this update"
-                className="size-1.5 shrink-0 rounded-full bg-amber-500"
+                className="size-1.5 shrink-0 rounded-full bg-warning"
               />
             ) : null}
           </span>

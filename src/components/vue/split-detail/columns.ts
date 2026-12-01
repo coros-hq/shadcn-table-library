@@ -62,7 +62,7 @@ export const columns: ColumnDef<TicketRow>[] = [
         isOpen && !inView(ticket, meta.view)
           ? h(
               'span',
-              { class: 'text-xs text-amber-700 dark:text-amber-400' },
+              { class: 'text-xs text-warning' },
               `No longer ${meta.view}: leaves this list when you close it`,
             )
           : null,

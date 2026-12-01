@@ -28,7 +28,7 @@ function renderValue(value: FeatureValue) {
   if (typeof value === 'boolean') {
     return value
       ? h(Check, {
-          class: 'mx-auto h-4 w-4 text-emerald-600 dark:text-emerald-500',
+          class: 'mx-auto h-4 w-4 text-success',
         })
       : h(X, { class: 'mx-auto h-4 w-4 text-muted-foreground/40' })
   }
@@ -90,7 +90,7 @@ const isHighlighted = (columnId: string) =>
               <p class="text-sm font-semibold text-foreground">
                 {{ plan.name }}
               </p>
-              <p class="text-2xl font-bold text-foreground">
+              <p class="text-2xl font-semibold text-foreground">
                 {{ plan.price }}
                 <span class="text-sm font-normal text-muted-foreground">
                   {{ plan.period }}

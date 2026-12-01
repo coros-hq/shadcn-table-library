@@ -14,6 +14,23 @@ export type Order = {
 const currency = (value: number) =>
   value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 
+// One hue per meaning, and the label always carries the status too
+const statusStyle: Record<string, string> = {
+  Paid: 'bg-success/10 text-success',
+  Pending: 'bg-warning/10 text-warning',
+  Refunded: 'bg-muted text-muted-foreground',
+}
+
+function StatusPill({ status }: { status: string }) {
+  return (
+    <span
+      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${statusStyle[status] ?? 'bg-muted text-muted-foreground'}`}
+    >
+      {status}
+    </span>
+  )
+}
+
 export const columns: ColumnDef<Order>[] = [
   {
     accessorKey: 'category',
@@ -52,7 +69,9 @@ export const columns: ColumnDef<Order>[] = [
     accessorKey: 'status',
     header: 'Status',
     cell: ({ cell, getValue }) =>
-      cell.getIsAggregated() ? null : (getValue() as string),
+      cell.getIsAggregated() ? null : (
+        <StatusPill status={getValue() as string} />
+      ),
   },
   {
     accessorKey: 'amount',

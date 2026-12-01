@@ -345,7 +345,7 @@ export function SpreadsheetTable({ initialData }: SpreadsheetTableProps) {
                         'relative h-8 scroll-ml-12 scroll-mt-8 truncate border-r border-b px-2 py-0',
                         view.kind === 'number' && 'text-right tabular-nums',
                         view.kind === 'error' &&
-                          'text-red-600 dark:text-red-400',
+                          'text-destructive',
                         inRange(r, c) && 'bg-primary/10',
                         isActive &&
                           'outline-2 -outline-offset-2 outline-primary',

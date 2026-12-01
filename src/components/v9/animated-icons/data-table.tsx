@@ -66,7 +66,7 @@ export function AnimatedIconsTable({ data, onDataChange, onReset }: AnimatedIcon
                 onClick={() => toggle(member.id, 'favorite')}
                 className={cn(
                   'rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground',
-                  member.favorite && 'text-amber-500 hover:text-amber-500',
+                  member.favorite && 'text-warning hover:text-warning',
                 )}
               >
                 <StarIcon size={18} style={{ fill: member.favorite ? 'currentColor' : 'none' }} />
@@ -79,7 +79,7 @@ export function AnimatedIconsTable({ data, onDataChange, onReset }: AnimatedIcon
                 onClick={() => toggle(member.id, 'notify')}
                 className={cn(
                   'rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground',
-                  member.notify && 'text-blue-500 hover:text-blue-500',
+                  member.notify && 'text-info hover:text-info dark:hover:text-info',
                 )}
               >
                 <BellRingingIcon size={18} />

@@ -17,7 +17,7 @@
   "files": [
     {
       "path": "src/components/reorder/columns.tsx",
-      "content": "'use client'\n\nimport type { ColumnDef } from '@tanstack/react-table'\n\nexport type Task = {\n  id: string\n  title: string\n  priority: string\n  status: string\n}\n\nexport const columns: ColumnDef<Task>[] = [\n  {\n    id: 'title',\n    accessorKey: 'title',\n    header: 'Title',\n  },\n  {\n    id: 'priority',\n    accessorKey: 'priority',\n    header: 'Priority',\n    sortingFn: 'basic',\n  },\n  {\n    id: 'status',\n    accessorKey: 'status',\n    header: 'Status',\n    sortingFn: 'basic',\n  },\n]\n",
+      "content": "'use client'\n\nimport type { ColumnDef } from '@tanstack/react-table'\n\nexport type Task = {\n  id: string\n  title: string\n  priority: string\n  status: string\n}\n\n// One hue per meaning, and the label always carries the status too\nconst statusStyle: Record<string, string> = {\n  Done: 'bg-success/10 text-success',\n  'In progress': 'bg-info/10 text-info',\n  Todo: 'bg-muted text-muted-foreground',\n}\n\nfunction StatusPill({ status }: { status: string }) {\n  return (\n    <span\n      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${statusStyle[status] ?? 'bg-muted text-muted-foreground'}`}\n    >\n      {status}\n    </span>\n  )\n}\n\nexport const columns: ColumnDef<Task>[] = [\n  {\n    id: 'title',\n    accessorKey: 'title',\n    header: 'Title',\n  },\n  {\n    id: 'priority',\n    accessorKey: 'priority',\n    header: 'Priority',\n    sortingFn: 'basic',\n  },\n  {\n    id: 'status',\n    accessorKey: 'status',\n    header: 'Status',\n    cell: ({ row }) => <StatusPill status={row.original.status} />,\n    sortingFn: 'basic',\n  },\n]\n",
       "type": "registry:component",
       "target": "@components/tables/reorderable-table/columns.tsx"
     },
@@ -34,5 +34,19 @@
       "target": "@components/tables/reorderable-table/index.tsx"
     }
   ],
+  "cssVars": {
+    "theme": {
+      "color-info": "var(--info)",
+      "color-success": "var(--success)"
+    },
+    "light": {
+      "info": "oklch(0.52 0.09 240)",
+      "success": "oklch(0.52 0.09 160)"
+    },
+    "dark": {
+      "info": "oklch(0.76 0.09 240)",
+      "success": "oklch(0.76 0.1 160)"
+    }
+  },
   "type": "registry:block"
 }

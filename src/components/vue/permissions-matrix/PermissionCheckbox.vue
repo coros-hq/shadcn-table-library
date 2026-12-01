@@ -68,7 +68,7 @@ const reason = computed(() => describe(props.state))
     <span
       v-if="changed"
       aria-hidden="true"
-      class="absolute -top-1 -right-1 size-1.5 rounded-full bg-amber-500"
+      class="absolute -top-1 -right-1 size-1.5 rounded-full bg-warning"
     />
   </span>
 </template>

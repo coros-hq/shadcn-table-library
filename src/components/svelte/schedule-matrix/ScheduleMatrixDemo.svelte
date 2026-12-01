@@ -84,7 +84,7 @@
         </details>
       {:else}
         <p class="flex items-center gap-1.5 text-muted-foreground">
-          <CircleCheck class="size-4 text-emerald-600" />
+          <CircleCheck class="size-4 text-success" />
           Every shift covered, everyone rested
         </p>
       {/if}

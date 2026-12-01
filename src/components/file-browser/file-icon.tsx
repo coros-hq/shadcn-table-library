@@ -14,16 +14,16 @@ import { cn } from '#/lib/utils'
 import type { Entry, FileType } from './data'
 
 const icons: Record<FileType, { icon: LucideIcon; color: string }> = {
-  pdf: { icon: FileText, color: 'text-red-600 dark:text-red-400' },
-  image: { icon: FileImage, color: 'text-violet-600 dark:text-violet-400' },
-  doc: { icon: FileText, color: 'text-blue-600 dark:text-blue-400' },
+  pdf: { icon: FileText, color: 'text-destructive' },
+  image: { icon: FileImage, color: 'text-tag' },
+  doc: { icon: FileText, color: 'text-info' },
   sheet: {
     icon: FileSpreadsheet,
-    color: 'text-emerald-600 dark:text-emerald-400',
+    color: 'text-success',
   },
-  video: { icon: FileVideo, color: 'text-amber-600 dark:text-amber-400' },
+  video: { icon: FileVideo, color: 'text-warning' },
   archive: { icon: FileArchive, color: 'text-muted-foreground' },
-  design: { icon: PenTool, color: 'text-pink-600 dark:text-pink-400' },
+  design: { icon: PenTool, color: 'text-destructive' },
   text: { icon: File, color: 'text-muted-foreground' },
 }
 
@@ -37,7 +37,7 @@ export function FileIcon({
 }) {
   const { icon: Icon, color } =
     entry.kind === 'folder'
-      ? { icon: Folder, color: 'text-sky-600 dark:text-sky-400' }
+      ? { icon: Folder, color: 'text-info' }
       : icons[entry.type]
   return (
     <Icon

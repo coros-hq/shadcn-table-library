@@ -121,9 +121,9 @@ return prev.map((service, i) => {
       'StatusIndicator only renders the animate-ping ring when config.pulse is true, which is false for "down". A dead service shouldn\'t pull the eye the way a live, changing one should — the animation itself is the signal that something is actively being monitored, so it has to stop when there\'s nothing left to watch.',
     file: 'src/components/live-status/status-indicator.tsx',
     code: `const STATUS_CONFIG: Record<ServiceStatus, { label: string; dot: string; pulse: boolean }> = {
-  operational: { label: 'Operational', dot: 'bg-emerald-500', pulse: true },
-  degraded: { label: 'Degraded', dot: 'bg-amber-500', pulse: true },
-  down: { label: 'Down', dot: 'bg-red-500', pulse: false },
+  operational: { label: 'Operational', dot: 'bg-success', pulse: true },
+  degraded: { label: 'Degraded', dot: 'bg-warning', pulse: true },
+  down: { label: 'Down', dot: 'bg-destructive', pulse: false },
 }`,
   },
   {
@@ -144,7 +144,7 @@ export function LiveStatusTablePage() {
     <DocsLayout>
       <section className="space-y-4">
         <div>
-          <h1 className="text-3xl font-normal tracking-tight sm:text-4xl">
+          <h1 className="text-3xl font-normal tracking-tight text-balance sm:text-4xl">
             Shadcn Live Status Indicators
           </h1>
           <p className="mt-3 max-w-2xl text-base text-muted-foreground text-balance">
@@ -166,8 +166,8 @@ export function LiveStatusTablePage() {
           vueDeps={vueDeps}
         />
 
-        <div className="space-y-2">
-          <h2 className="text-sm font-medium">How it works</h2>
+        <div className="space-y-4">
+          <h2 className="text-xl font-medium tracking-tight">How it works</h2>
           <div className="divide-y rounded-lg border">
             {steps.map((step, i) => (
               <div key={step.title} className="p-4">

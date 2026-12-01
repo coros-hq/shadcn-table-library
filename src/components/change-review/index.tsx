@@ -95,7 +95,7 @@ export function ChangeReviewDemo() {
     const result = summarize(applied)
     return (
       <div className="flex flex-col items-start gap-3 rounded-md border p-6">
-        <CircleCheck className="size-6 text-emerald-600" />
+        <CircleCheck className="size-6 text-success" />
         <div>
           <p className="font-medium">
             Applied {plural(result.changes, 'change')}
@@ -148,7 +148,7 @@ export function ChangeReviewDemo() {
         <div
           role="group"
           aria-label="Show rows"
-          className="inline-flex rounded-md border p-0.5"
+          className="inline-flex rounded-md border bg-background p-0.5"
         >
           {views.map((v) => (
             <button
@@ -211,7 +211,7 @@ export function ChangeReviewDemo() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p aria-live="polite" className="text-sm text-muted-foreground">
-          <span className="text-emerald-700 dark:text-emerald-400">
+          <span className="text-success">
             {counts.accepted} accepted
           </span>
           {' · '}

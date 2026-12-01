@@ -147,14 +147,14 @@
           {#if shown.kind === 'create'}
             <Badge
               variant="outline"
-              class="border-emerald-500/40 text-emerald-700 dark:text-emerald-400"
+              class="border-success/40 text-success"
             >
               New
             </Badge>
           {:else if shown.kind === 'delete'}
             <Badge
               variant="outline"
-              class="border-red-500/40 text-red-700 dark:text-red-400"
+              class="border-destructive/40 text-destructive"
             >
               Removed
             </Badge>
@@ -198,12 +198,12 @@
             <span>products/{product.sku}</span>
             <span>
               {#if added}
-                <span class="text-emerald-700 dark:text-emerald-400"
+                <span class="text-success"
                   >+{added}</span
                 >
               {/if}
               {#if removed}
-                <span class="text-red-700 dark:text-red-400">−{removed}</span>
+                <span class="text-destructive">−{removed}</span>
               {/if}
             </span>
           </div>
@@ -213,9 +213,9 @@
                 <tr
                   class={cn(
                     line.kind === 'added' &&
-                      'bg-emerald-500/10 text-emerald-900 dark:text-emerald-200',
+                      'bg-success/10 text-success',
                     line.kind === 'removed' &&
-                      'bg-red-500/10 text-red-900 dark:text-red-200',
+                      'bg-destructive/10 text-destructive',
                     line.kind === 'context' && 'text-muted-foreground',
                     dropped(line) && 'opacity-40',
                   )}
@@ -288,7 +288,7 @@
             class={cn(
               'mr-auto text-sm',
               state === 'accepted'
-                ? 'text-emerald-700 dark:text-emerald-400'
+                ? 'text-success'
                 : 'text-muted-foreground',
             )}
           >

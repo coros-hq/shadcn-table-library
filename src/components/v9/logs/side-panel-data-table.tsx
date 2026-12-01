@@ -113,7 +113,7 @@ export function LogsSidePanelTable({ columns, data }: LogsSidePanelTableProps) {
                     className={cn(
                       'cursor-pointer outline-none focus-visible:bg-muted/60',
                       row.original.level === 'error' &&
-                        'bg-red-500/[0.04] dark:bg-red-500/[0.07]',
+                        'bg-destructive/[0.04] dark:bg-destructive/[0.07]',
                     )}
                   >
                     {row.getVisibleCells().map((cell) => (

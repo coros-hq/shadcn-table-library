@@ -102,7 +102,7 @@ export function CsvImportDemo() {
   if (imported) {
     return (
       <div className="flex flex-col items-start gap-3 rounded-md border p-6">
-        <CircleCheck className="size-6 text-emerald-600" />
+        <CircleCheck className="size-6 text-success" />
         <div>
           <p className="font-medium">
             Imported {plural(imported.length, 'customer')}
@@ -179,7 +179,7 @@ export function CsvImportDemo() {
         <div
           role="group"
           aria-label="Show rows"
-          className="inline-flex rounded-md border p-0.5"
+          className="inline-flex rounded-md border bg-background p-0.5"
         >
           {views.map((v) => (
             <button

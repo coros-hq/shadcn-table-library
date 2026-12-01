@@ -21,11 +21,11 @@
     {#if renamed}
       <span
         title="Changes in this update"
-        class="size-1.5 shrink-0 rounded-full bg-amber-500"
+        class="size-1.5 shrink-0 rounded-full bg-warning"
       ></span>
     {/if}
     {#if row.change?.kind === 'create'}
-      <span class="text-xs font-normal text-emerald-700 dark:text-emerald-400"
+      <span class="text-xs font-normal text-success"
         >new</span
       >
     {/if}

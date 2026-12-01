@@ -20,8 +20,8 @@ const watching = ref(false)
       :aria-label="`${added ? 'Remove' : 'Add'} ${name} ${added ? 'from' : 'to'} the purchase order`"
       :class="
         cn(
-          'size-7 rounded-full text-amber-600 hover:text-amber-600 dark:text-amber-400',
-          added && 'border-amber-500 bg-amber-500/10',
+          'size-7 rounded-full text-warning hover:text-warning',
+          added && 'border-warning bg-warning/10',
         )
       "
       @click="added = !added"
@@ -34,7 +34,7 @@ const watching = ref(false)
       size="icon"
       :aria-pressed="watching"
       :aria-label="`${watching ? 'Stop watching' : 'Watch'} stock of ${name}`"
-      class="size-7 text-amber-600 hover:text-amber-600 dark:text-amber-400"
+      class="size-7 text-warning hover:text-warning"
       @click="watching = !watching"
     >
       <Bell :class="cn('size-4', watching && 'fill-current')" />
