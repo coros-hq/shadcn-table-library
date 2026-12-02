@@ -27,6 +27,16 @@ import {
   tablesWithStories,
   tableUrl,
 } from './lib/registry.mjs'
+import {
+  addStoriesGlob,
+  addViteFinal,
+  frameworkVitePlugin,
+  hasOwnViteFinal,
+  STORY_EXTENSIONS,
+  storybookMain,
+  viteConfigFile,
+  viteFinalSnippet,
+} from './lib/storybook-main.mjs'
 
 const HELP = `shad-table: tables from https://www.shad-table.dev
 
@@ -131,7 +141,11 @@ async function addStories(names) {
   const toAdd = []
   for (const name of wanted) {
     if (available && !available.has(name)) {
-      log(`No story for ${name}: its demo needs your app's server/router.`)
+      log(
+        name.startsWith('server-')
+          ? `No story for ${name}: its demo needs your app's server and router.`
+          : `No shad-table story for ${name}.`,
+      )
     } else if (!installed.has(name)) {
       // e.g. a shadcn prompt was cancelled: a story without its table would
       // break the Storybook build.
@@ -140,10 +154,72 @@ async function addStories(names) {
       toAdd.push(name)
     }
   }
-  if (toAdd.length === 0) return
+  if (toAdd.length === 0) return fixStorybookMain()
   log(`Adding Storybook stories: ${toAdd.join(', ')}`)
   shadcnAdd(toAdd.map(storyUrl))
   checkPreviewCss()
+  fixStorybookMain()
+}
+
+/**
+ * The stories land next to each table, which Storybook's default globs
+ * (`stories/`, `src/`) often miss; and Storybook reuses vite.config, where an
+ * app-framework plugin (React Router, Remix, TanStack Start) crashes it.
+ * Patch .storybook/main for both, or say what to add when it can't.
+ */
+function fixStorybookMain() {
+  const main = storybookMain(cwd)
+  const { dir: tablesDir, names } = installedTables(cwd)
+  const hasStories = names.some((name) =>
+    existsSync(join(tablesDir, name, `${name}.stories.tsx`)),
+  )
+  if (!main || !hasStories) return
+  const file = relative(cwd, main)
+  let source = readFileSync(main, 'utf8')
+  const changes = []
+
+  const withGlob = addStoriesGlob(source, main, tablesDir)
+  if (withGlob) {
+    source = withGlob
+    changes.push(`added ${relative(cwd, tablesDir)} to \`stories\``)
+  } else if (!/stories/.test(source)) {
+    log(
+      `Add '${relativeImport(dirname(main), tablesDir)}/**/${STORY_EXTENSIONS}' to \`stories\` in ${file}.`,
+    )
+  }
+
+  const framework = frameworkVitePlugin(cwd)
+  if (framework) {
+    const withViteFinal = addViteFinal(source)
+    if (withViteFinal) {
+      source = withViteFinal
+      changes.push(
+        `added a viteFinal that leaves out ${framework}'s Vite plugin`,
+      )
+    } else if (hasOwnViteFinal(source)) {
+      log(
+        `${file} has its own viteFinal. Storybook can't run ${framework}'s Vite plugin; filter it out there:\n${viteFinalSnippet()}`,
+      )
+    }
+  }
+
+  if (changes.length) {
+    writeFileSync(main, source)
+    log(`Updated ${file}: ${changes.join('; ')}.`)
+  }
+
+  // Storybook's Vitest addon reads vite.config directly, without viteFinal.
+  // That file is the app's build config, so suggest the fix instead of editing it.
+  const viteConfig = viteConfigFile(cwd)
+  if (framework && viteConfig) {
+    const config = readFileSync(viteConfig, 'utf8')
+    if (/storybookTest/.test(config) && !/VITEST/.test(config)) {
+      log(
+        `Story tests (vitest) will hit the same plugin error. In ${relative(cwd, viteConfig)}, ` +
+          `load it only outside Vitest, e.g. \`!process.env.VITEST && reactRouter()\`.`,
+      )
+    }
+  }
 }
 
 /** Stories render unstyled unless Storybook loads the app's global CSS. */
@@ -246,8 +322,10 @@ async function stories(names) {
           join(installed.dir, baseName(name), `${baseName(name)}.stories.tsx`)
         return !(file && existsSync(file))
       })
-  if (fresh.length === 0)
-    return log('Every installed table already has a story.')
+  if (fresh.length === 0) {
+    log('Every installed table already has a story.')
+    return fixStorybookMain()
+  }
   await addStories(fresh)
 }
 

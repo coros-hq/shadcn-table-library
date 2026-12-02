@@ -22,4 +22,11 @@ The story is plain CSF3 with no Storybook imports, so it works with any React St
 
 `storybook init` runs `storybook init`, imports your global CSS (`components.json` → `tailwind.css`) in `.storybook/preview`, then adds stories.
 
+When it adds stories, it also checks `.storybook/main` and fixes two things:
+
+- **Stories not found:** if the `stories` globs don't reach your tables folder (e.g. `app/components/tables` in React Router apps), it adds a glob for it.
+- **App framework plugins:** if `vite.config` uses React Router, Remix or TanStack Start, it adds a `viteFinal` that leaves their Vite plugin out, since that plugin crashes Storybook ("The React Router Vite plugin requires the use of a Vite config file"). If your `main` already has a `viteFinal`, it prints the code for you to add instead.
+
+Storybook's Vitest addon reads `vite.config` directly. The CLI doesn't edit that file, but it tells you the fix, e.g. `!process.env.VITEST && reactRouter()`.
+
 Other options: `-o` (overwrite), `-c <dir>`. To test against a local registry build, set `SHAD_TABLE_REGISTRY_URL=http://localhost:3000`.

@@ -1,10 +1,10 @@
 {
   "name": "shad-table",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Add shad-table.dev tables to your app, with a Storybook story for each one when you use Storybook.",
   "type": "module",
   "bin": {
-    "shad-table": "./bin.mjs"
+    "shad-table": "bin.mjs"
   },
   "files": [
     "bin.mjs",
