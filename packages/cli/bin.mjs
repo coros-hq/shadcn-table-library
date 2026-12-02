@@ -1,0 +1,276 @@
+#!/usr/bin/env node
+// shad-table: add tables from shad-table.dev, and offer a Storybook story for
+// each one. Storybook is never set up or written to without the user's say-so:
+// `add` asks first, and without a terminal to ask in it leaves Storybook alone
+// unless --stories is passed.
+//
+//   npx shad-table add <table...>     install tables, then ask about stories
+//   npx shad-table storybook init     set up Storybook, then add stories for
+//                                     tables already installed
+//   npx shad-table stories [table...] add stories for installed tables
+import { spawnSync } from 'node:child_process'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
+import { createInterface } from 'node:readline/promises'
+import { parseArgs } from 'node:util'
+import {
+  globalCss,
+  hasStorybook,
+  installedTables,
+  relativeImport,
+  storybookPreview,
+  tableMajor,
+} from './lib/project.mjs'
+import {
+  baseName,
+  storyUrl,
+  tablesWithStories,
+  tableUrl,
+} from './lib/registry.mjs'
+
+const HELP = `shad-table: tables from https://www.shad-table.dev
+
+Usage
+  npx shad-table add <table...>       Install tables, then ask whether to add
+                                      a Storybook story for each (or to set
+                                      Storybook up, if the project has none)
+  npx shad-table storybook init       Set up Storybook, then add stories for
+                                      the tables you already installed
+  npx shad-table stories [table...]   Add stories for installed tables
+                                      (all of them when none are named)
+
+Options
+  --v8 / --v9        TanStack Table major (default: what package.json has, else v8)
+  --stories          Add <table>.stories.tsx without asking
+  --no-stories       Don't ask about Storybook
+  -y, --yes          Skip prompts. Storybook is left alone unless --stories
+  -o, --overwrite    Overwrite existing files
+  -c, --cwd <dir>    Project folder (default: current folder)
+  -h, --help
+
+Registry: set SHAD_TABLE_REGISTRY_URL to use another host (e.g. a local build).`
+
+const { values: opts, positionals } = parseArgs({
+  allowPositionals: true,
+  options: {
+    v8: { type: 'boolean' },
+    v9: { type: 'boolean' },
+    stories: { type: 'boolean' },
+    'no-stories': { type: 'boolean' },
+    yes: { type: 'boolean', short: 'y' },
+    overwrite: { type: 'boolean', short: 'o' },
+    cwd: { type: 'string', short: 'c' },
+    help: { type: 'boolean', short: 'h' },
+  },
+})
+
+const cwd = resolve(opts.cwd ?? process.cwd())
+const [command, ...args] = positionals
+
+function log(message) {
+  console.log(`\x1b[2m[shad-table]\x1b[0m ${message}`)
+}
+
+function fail(message) {
+  console.error(`\x1b[31m[shad-table]\x1b[0m ${message}`)
+  process.exit(1)
+}
+
+// Only ask when a person can answer: not in CI, pipes, or with --yes.
+const canAsk =
+  Boolean(process.stdin.isTTY && process.stdout.isTTY) &&
+  !process.env.CI &&
+  !opts.yes
+
+async function confirm(question, defaultYes) {
+  const rl = createInterface({ input: process.stdin, output: process.stdout })
+  try {
+    const answer = (
+      await rl.question(
+        `\x1b[36m?\x1b[0m ${question} \x1b[2m(${defaultYes ? 'Y/n' : 'y/N'})\x1b[0m `,
+      )
+    )
+      .trim()
+      .toLowerCase()
+    return answer ? answer.startsWith('y') : defaultYes
+  } catch {
+    // Ctrl+C / Ctrl+D at the prompt: treat as "no", never as consent
+    process.stdout.write('\n')
+    return false
+  } finally {
+    rl.close()
+  }
+}
+
+function npx(pkgArgs) {
+  const result = spawnSync('npx', ['--yes', ...pkgArgs], {
+    cwd,
+    stdio: 'inherit',
+    shell: process.platform === 'win32',
+  })
+  if (result.status !== 0) {
+    fail(`\`npx ${pkgArgs.join(' ')}\` failed (exit ${result.status}).`)
+  }
+}
+
+function shadcnAdd(urls) {
+  npx([
+    'shadcn@latest',
+    'add',
+    ...urls,
+    ...(opts.yes ? ['--yes'] : []),
+    ...(opts.overwrite ? ['--overwrite'] : []),
+  ])
+}
+
+/** Install story items for `names`; skips tables that don't ship a story. */
+async function addStories(names) {
+  const available = await tablesWithStories()
+  const installed = new Set(installedTables(cwd).names)
+  const wanted = [...new Set(names.map(baseName))]
+  const toAdd = []
+  for (const name of wanted) {
+    if (available && !available.has(name)) {
+      log(`No story for ${name}: its demo needs your app's server/router.`)
+    } else if (!installed.has(name)) {
+      // e.g. a shadcn prompt was cancelled: a story without its table would
+      // break the Storybook build.
+      log(`Skipping the story for ${name}: the table isn't installed.`)
+    } else {
+      toAdd.push(name)
+    }
+  }
+  if (toAdd.length === 0) return
+  log(`Adding Storybook stories: ${toAdd.join(', ')}`)
+  shadcnAdd(toAdd.map(storyUrl))
+  checkPreviewCss()
+}
+
+/** Stories render unstyled unless Storybook loads the app's global CSS. */
+function checkPreviewCss() {
+  const preview = storybookPreview(cwd)
+  const css = globalCss(cwd)
+  if (!preview || !css) return
+  const source = readFileSync(preview, 'utf8')
+  const cssFile = relative(dirname(css), css)
+  if (!source.includes(cssFile)) {
+    log(
+      `${relative(cwd, preview)} doesn't import ${relative(cwd, css)}, so tables ` +
+        `will render unstyled. Add: import '${relativeImport(dirname(preview), css)}'`,
+    )
+  }
+}
+
+/** Prepend the global CSS import to .storybook/preview.* if it's missing. */
+function importCssInPreview() {
+  const preview = storybookPreview(cwd)
+  const css = globalCss(cwd)
+  if (!preview)
+    return log('No .storybook/preview file found; skipping CSS setup.')
+  if (!css || !existsSync(css)) {
+    return log(
+      'components.json has no tailwind.css file; import your global CSS in .storybook/preview yourself.',
+    )
+  }
+  const source = readFileSync(preview, 'utf8')
+  const spec = relativeImport(dirname(preview), css)
+  if (source.includes(spec)) return
+  writeFileSync(preview, `import '${spec}'\n${source}`)
+  log(`Imported ${relative(cwd, css)} in ${relative(cwd, preview)}.`)
+}
+
+async function add(names) {
+  if (names.length === 0)
+    fail('Name at least one table, e.g. `npx shad-table add data-table`.')
+  if (!existsSync(join(cwd, 'components.json'))) {
+    fail(
+      'No components.json here. Set up shadcn first: `npx shadcn@latest init`.',
+    )
+  }
+
+  const major = opts.v9 ? 9 : opts.v8 ? 8 : (tableMajor(cwd) ?? 8)
+  shadcnAdd(names.map((name) => tableUrl(name, major)))
+
+  await offerStories(names)
+}
+
+/**
+ * After `add`: stories only with the user's consent. An explicit flag wins;
+ * otherwise ask, and without anyone to ask, change nothing and say how.
+ */
+async function offerStories(names) {
+  if (opts['no-stories']) return
+  if (opts.stories) return addStories(names)
+
+  const list = names.map(baseName).join(', ')
+  if (hasStorybook(cwd)) {
+    if (!canAsk) {
+      return log(
+        `Storybook found. To add a story for ${list}, run \`npx shad-table stories ${names.map(baseName).join(' ')}\`.`,
+      )
+    }
+    if (await confirm(`Add a Storybook story for ${list}?`, true)) {
+      await addStories(names)
+    }
+    return
+  }
+
+  if (!canAsk) {
+    return log(
+      'Using Storybook? `npx shad-table storybook init` sets it up with a story per table.',
+    )
+  }
+  const setUp = await confirm(
+    'This project has no Storybook. Set it up and add a story for each table?',
+    false,
+  )
+  if (setUp) {
+    await storybookInit()
+  } else {
+    log('Skipped. Run `npx shad-table storybook init` any time to set it up.')
+  }
+}
+
+async function stories(names) {
+  const installed = installedTables(cwd)
+  const targets = names.length ? names : installed.names
+  if (targets.length === 0) {
+    return log(`No tables found in ${installed.dir ?? 'components/tables'}.`)
+  }
+  // Don't clobber stories the user already has (and may have edited).
+  const fresh = opts.overwrite
+    ? targets
+    : targets.filter((name) => {
+        const file =
+          installed.dir &&
+          join(installed.dir, baseName(name), `${baseName(name)}.stories.tsx`)
+        return !(file && existsSync(file))
+      })
+  if (fresh.length === 0)
+    return log('Every installed table already has a story.')
+  await addStories(fresh)
+}
+
+async function storybookInit() {
+  if (hasStorybook(cwd)) {
+    log('Storybook is already set up.')
+  } else {
+    log('Setting up Storybook…')
+    npx(['storybook@latest', 'init', '--yes', '--no-dev'])
+  }
+  importCssInPreview()
+  await stories([])
+  log('Done. Start it with `npm run storybook`.')
+}
+
+if (opts.help || !command) {
+  console.log(HELP)
+} else if (command === 'add') {
+  await add(args)
+} else if (command === 'stories') {
+  await stories(args)
+} else if (command === 'storybook' && args[0] === 'init') {
+  await storybookInit()
+} else {
+  fail(`Unknown command: ${[command, ...args].join(' ')}\n\n${HELP}`)
+}

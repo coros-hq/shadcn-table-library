@@ -1,0 +1,29 @@
+// URLs into the shad-table registry, and the list of tables that have stories.
+export const REGISTRY_BASE = (
+  process.env.SHAD_TABLE_REGISTRY_URL ?? 'https://www.shad-table.dev'
+).replace(/\/+$/, '')
+
+/** "logs-table-v9" -> "logs-table" */
+export const baseName = (name) => name.replace(/-v9$/, '')
+
+export const tableUrl = (name, major) =>
+  `${REGISTRY_BASE}/r/${baseName(name)}${major === 9 ? '-v9' : ''}.json`
+
+export const storyUrl = (name) =>
+  `${REGISTRY_BASE}/r/stories/${baseName(name)}-story.json`
+
+/**
+ * Names of tables that ship a story (some demos can't render outside the app,
+ * e.g. ones that need server functions). Null if the index can't be fetched;
+ * callers then just try the story URL.
+ */
+export async function tablesWithStories() {
+  try {
+    const res = await fetch(`${REGISTRY_BASE}/r/stories/registry.json`)
+    if (!res.ok) return null
+    const index = await res.json()
+    return new Set(index.items.map((item) => item.name.replace(/-story$/, '')))
+  } catch {
+    return null
+  }
+}

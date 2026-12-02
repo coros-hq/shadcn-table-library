@@ -1,0 +1,24 @@
+{
+  "name": "shad-table",
+  "version": "0.1.0",
+  "description": "Add shad-table.dev tables to your app, with a Storybook story for each one when you use Storybook.",
+  "type": "module",
+  "bin": {
+    "shad-table": "./bin.mjs"
+  },
+  "files": [
+    "bin.mjs",
+    "lib"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "homepage": "https://www.shad-table.dev/storybook",
+  "keywords": [
+    "shadcn",
+    "tanstack-table",
+    "storybook",
+    "data-table"
+  ],
+  "license": "MIT"
+}

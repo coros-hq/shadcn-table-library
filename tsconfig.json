@@ -1,7 +1,7 @@
 {
   "include": ["**/*.ts", "**/*.tsx", "eslint.config.js", "prettier.config.js", "vite.config.js"],
   
-  "exclude": ["node_modules", "registry-v9", "src/components/vue", "src/components/svelte"],
+  "exclude": ["node_modules", "registry-v9", "registry-stories", "src/components/vue", "src/components/svelte"],
 
   "compilerOptions": {
     "target": "ES2022",

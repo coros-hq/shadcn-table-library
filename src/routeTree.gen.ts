@@ -61,6 +61,7 @@ import { Route as ServerFilterRouteImport } from './routes/server-filter'
 import { Route as ServerTableRouteImport } from './routes/server-table'
 import { Route as SplitDetailTableRouteImport } from './routes/split-detail-table'
 import { Route as SpreadsheetTableRouteImport } from './routes/spreadsheet-table'
+import { Route as StorybookRouteImport } from './routes/storybook'
 import { Route as ToolbarFilterTableRouteImport } from './routes/toolbar-filter-table'
 import { Route as TransactionsTableRouteImport } from './routes/transactions-table'
 import { Route as TreeReorderRouteImport } from './routes/tree-reorder'
@@ -369,6 +370,11 @@ const SpreadsheetTableRoute = SpreadsheetTableRouteImport.update({
   path: '/spreadsheet-table',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StorybookRoute = StorybookRouteImport.update({
+  id: '/storybook',
+  path: '/storybook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToolbarFilterTableRoute = ToolbarFilterTableRouteImport.update({
   id: '/toolbar-filter-table',
   path: '/toolbar-filter-table',
@@ -641,6 +647,7 @@ export interface FileRoutesByFullPath {
   '/server-table': typeof ServerTableRoute
   '/split-detail-table': typeof SplitDetailTableRoute
   '/spreadsheet-table': typeof SpreadsheetTableRoute
+  '/storybook': typeof StorybookRoute
   '/toolbar-filter-table': typeof ToolbarFilterTableRoute
   '/transactions-table': typeof TransactionsTableRoute
   '/tree-reorder': typeof TreeReorderRoute
@@ -738,6 +745,7 @@ export interface FileRoutesByTo {
   '/server-table': typeof ServerTableRoute
   '/split-detail-table': typeof SplitDetailTableRoute
   '/spreadsheet-table': typeof SpreadsheetTableRoute
+  '/storybook': typeof StorybookRoute
   '/toolbar-filter-table': typeof ToolbarFilterTableRoute
   '/transactions-table': typeof TransactionsTableRoute
   '/tree-reorder': typeof TreeReorderRoute
@@ -836,6 +844,7 @@ export interface FileRoutesById {
   '/server-table': typeof ServerTableRoute
   '/split-detail-table': typeof SplitDetailTableRoute
   '/spreadsheet-table': typeof SpreadsheetTableRoute
+  '/storybook': typeof StorybookRoute
   '/toolbar-filter-table': typeof ToolbarFilterTableRoute
   '/transactions-table': typeof TransactionsTableRoute
   '/tree-reorder': typeof TreeReorderRoute
@@ -935,6 +944,7 @@ export interface FileRouteTypes {
     | '/server-table'
     | '/split-detail-table'
     | '/spreadsheet-table'
+    | '/storybook'
     | '/toolbar-filter-table'
     | '/transactions-table'
     | '/tree-reorder'
@@ -1032,6 +1042,7 @@ export interface FileRouteTypes {
     | '/server-table'
     | '/split-detail-table'
     | '/spreadsheet-table'
+    | '/storybook'
     | '/toolbar-filter-table'
     | '/transactions-table'
     | '/tree-reorder'
@@ -1129,6 +1140,7 @@ export interface FileRouteTypes {
     | '/server-table'
     | '/split-detail-table'
     | '/spreadsheet-table'
+    | '/storybook'
     | '/toolbar-filter-table'
     | '/transactions-table'
     | '/tree-reorder'
@@ -1227,6 +1239,7 @@ export interface RootRouteChildren {
   ServerTableRoute: typeof ServerTableRoute
   SplitDetailTableRoute: typeof SplitDetailTableRoute
   SpreadsheetTableRoute: typeof SpreadsheetTableRoute
+  StorybookRoute: typeof StorybookRoute
   ToolbarFilterTableRoute: typeof ToolbarFilterTableRoute
   TransactionsTableRoute: typeof TransactionsTableRoute
   TreeReorderRoute: typeof TreeReorderRoute
@@ -1638,6 +1651,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SpreadsheetTableRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/storybook': {
+      id: '/storybook'
+      path: '/storybook'
+      fullPath: '/storybook'
+      preLoaderRoute: typeof StorybookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/toolbar-filter-table': {
       id: '/toolbar-filter-table'
       path: '/toolbar-filter-table'
@@ -1995,6 +2015,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServerTableRoute: ServerTableRoute,
   SplitDetailTableRoute: SplitDetailTableRoute,
   SpreadsheetTableRoute: SpreadsheetTableRoute,
+  StorybookRoute: StorybookRoute,
   ToolbarFilterTableRoute: ToolbarFilterTableRoute,
   TransactionsTableRoute: TransactionsTableRoute,
   TreeReorderRoute: TreeReorderRoute,

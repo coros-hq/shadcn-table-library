@@ -13,6 +13,7 @@ Every page below has a live demo, the full source, an install command, and a ste
 - [Data Table](https://www.shad-table.dev/data-table): A data table for shadcn/ui and TanStack Table. A sortable, filterable, paginated table with a composable toolbar for column filters — filtering and sorting run entirely client-side via TanStack Table. Includes React and Vue (@tanstack/vue-table) source.
 - [Migrating from TanStack Table v8 to v9](https://www.shad-table.dev/migrate-v9): A practical v8 to v9 migration guide for shadcn/ui tables with before and after code for feature registration, row models, types, sortFn, state, column pinning and selection, plus a checklist.
 - [Agent skill](https://www.shad-table.dev/ai-skill): An agent skill for Claude Code, Cursor and Codex. Describe the table you need; the agent picks the shad-table block that fits from a generated catalog, installs it, and adapts it to your data, data source and UI.
+- [Storybook](https://www.shad-table.dev/storybook): Install a table with the shad-table CLI (`npx shad-table add <name>`) and get a Storybook story with an autodocs page for it, rendered with the table's demo data. The CLI asks before it sets up Storybook or writes a story; `--stories` / `--no-stories` decide without asking.
 - [Table Builder](https://www.shad-table.dev/builder): Add and name your own columns, set filters, sorting, search, pagination and row selection for a shadcn/ui and TanStack Table, preview it live, and copy the generated code. Early prototype.
 
 ## SSR

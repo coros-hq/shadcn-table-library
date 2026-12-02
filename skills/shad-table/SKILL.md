@@ -45,6 +45,7 @@ Add a **component plan**: every control the table needs, the shadcn component fo
 - No `components.json`: run `npx shadcn@latest init` first, with the user's go-ahead.
 - Install every component the plan marks missing in one `npx shadcn@latest add <names>` call, and confirm the files exist. The app is built on shadcn: a missing component is installed, never replaced by a native control or a misused one (`<Input type="date">`). If the install fails, stop and report it.
 - The install pulls in shadcn components the block needs (`button`, `select`…). When the CLI asks to overwrite one the app already has, answer no: the app's copy may be customised (design-match.md step 2).
+- Storybook (`.storybook/` exists or `storybook` is a dependency): ask the user whether they want a story for the table; never add one, or set Storybook up, unasked. On yes, `npx shadcn@latest add https://www.shad-table.dev/r/stories/<name>-story.json` (same URL for v8 and v9, no `-v9`), or install both with `npx shad-table add <name> --stories`. Without a terminal the CLI can't prompt, so always pass `--stories` or `--no-stories`. The story lands as `components/tables/<name>/<name>.stories.tsx` with an autodocs page. The three `server-*` tables have no story.
 - Vue / Svelte: no registry items. Copy the folder from the catalog's `vue` / `svelte` link (`gh api` or raw.githubusercontent.com) into the app's components folder, then add the shadcn-vue / shadcn-svelte primitives it imports.
 - Add-ons: read their source from the catalog link and lift only the borrowed piece (a hook, a toolbar, a cell); install the whole block only when most of it is used.
 - Skip `shadtable-theme` unless the user asks for the shad-table.dev look.
@@ -61,7 +62,8 @@ Follow [`references/adaptation.md`](references/adaptation.md). Done when:
 - every `gap` is built, matching the block's own patterns;
 - every control is the shadcn component the plan chose for its interaction, installed if it was missing; no native controls and no browser pickers (`type="date"`, `"time"`, `"color"`) are left except ones named in the report;
 - every colour, surface and density in the table matches a style-card line, with conflicts resolved as design-match.md says (no hard-coded hues);
-- the demo wrapper (`index.tsx` / page) is replaced by the user's own usage site.
+- the demo wrapper (`index.tsx` / page) is replaced by the user's own usage site;
+- if a `<name>.stories.tsx` was installed, it renders the adapted table with realistic fixture rows of the user's type instead of the removed demo export, and Storybook still builds.
 
 ## 5. Verify
 

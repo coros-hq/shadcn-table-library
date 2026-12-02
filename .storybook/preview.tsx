@@ -1,6 +1,34 @@
 import type { Preview } from '@storybook/tanstack-react'
 
+// Tailwind + the shadcn/shad-table CSS variables, so stories look like the docs.
+import '../src/styles.css'
+
 const preview: Preview = {
+  globalTypes: {
+    theme: {
+      description: 'Color scheme',
+      toolbar: {
+        title: 'Theme',
+        icon: 'mirror',
+        items: [
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  initialGlobals: { theme: 'light' },
+  decorators: [
+    (Story, context) => {
+      // shadcn's dark variant keys off a `.dark` class on an ancestor.
+      document.documentElement.classList.toggle(
+        'dark',
+        context.globals.theme === 'dark',
+      )
+      return <Story />
+    },
+  ],
   parameters: {
     controls: {
       matchers: {

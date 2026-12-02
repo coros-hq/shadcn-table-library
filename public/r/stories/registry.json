@@ -1,0 +1,683 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "shadcn-table-library-stories",
+  "homepage": "https://www.shad-table.dev",
+  "items": [
+    {
+      "name": "data-table-story",
+      "type": "registry:component",
+      "title": "Data Table story",
+      "description": "Storybook story + autodocs page for data-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/data-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/data-table/data-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "deployments-table-story",
+      "type": "registry:component",
+      "title": "Deployments Table story",
+      "description": "Storybook story + autodocs page for deployments-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/deployments-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/deployments-table/deployments-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logs-table-story",
+      "type": "registry:component",
+      "title": "Logs Table story",
+      "description": "Storybook story + autodocs page for logs-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/logs-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/logs-table/logs-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logs-table-side-panel-story",
+      "type": "registry:component",
+      "title": "Logs Table — Side Panel story",
+      "description": "Storybook story + autodocs page for logs-table-side-panel. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/logs-table-side-panel.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/logs-table-side-panel/logs-table-side-panel.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-story",
+      "type": "registry:component",
+      "title": "Tree Table story",
+      "description": "Storybook story + autodocs page for tree-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/tree-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/tree-table/tree-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-variants-story",
+      "type": "registry:component",
+      "title": "Tree Table — Product Variants story",
+      "description": "Storybook story + autodocs page for tree-table-variants. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/tree-table-variants.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/tree-table-variants/tree-table-variants.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-detail-card-story",
+      "type": "registry:component",
+      "title": "Tree Table — Detail Card story",
+      "description": "Storybook story + autodocs page for tree-table-detail-card. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/tree-table-detail-card.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/tree-table-detail-card/tree-table-detail-card.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-selection-story",
+      "type": "registry:component",
+      "title": "Tree Table — Selection story",
+      "description": "Storybook story + autodocs page for tree-table-selection. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/tree-table-selection.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/tree-table-selection/tree-table-selection.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-reorder-story",
+      "type": "registry:component",
+      "title": "Tree Table — Reorder story",
+      "description": "Storybook story + autodocs page for tree-table-reorder. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/tree-table-reorder.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/tree-table-reorder/tree-table-reorder.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reorderable-table-story",
+      "type": "registry:component",
+      "title": "Reorderable Table story",
+      "description": "Storybook story + autodocs page for reorderable-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/reorderable-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/reorderable-table/reorderable-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable-reorderable-columns-table-story",
+      "type": "registry:component",
+      "title": "Resizable / Reorderable Columns story",
+      "description": "Storybook story + autodocs page for resizable-reorderable-columns-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/resizable-reorderable-columns-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/resizable-reorderable-columns-table/resizable-reorderable-columns-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "column-pinning-table-story",
+      "type": "registry:component",
+      "title": "Column Pinning Table story",
+      "description": "Storybook story + autodocs page for column-pinning-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/column-pinning-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/column-pinning-table/column-pinning-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grouped-table-story",
+      "type": "registry:component",
+      "title": "Grouped Table story",
+      "description": "Storybook story + autodocs page for grouped-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/grouped-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/grouped-table/grouped-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pivot-table-story",
+      "type": "registry:component",
+      "title": "Pivot Table story",
+      "description": "Storybook story + autodocs page for pivot-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/pivot-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/pivot-table/pivot-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "master-detail-table-story",
+      "type": "registry:component",
+      "title": "Master-Detail Table story",
+      "description": "Storybook story + autodocs page for master-detail-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/master-detail-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/master-detail-table/master-detail-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "editable-table-story",
+      "type": "registry:component",
+      "title": "Editable Table story",
+      "description": "Storybook story + autodocs page for editable-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/editable-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/editable-table/editable-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "animated-icons-table-story",
+      "type": "registry:component",
+      "title": "Animated Icons Table story",
+      "description": "Storybook story + autodocs page for animated-icons-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/animated-icons-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/animated-icons-table/animated-icons-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "async-actions-table-story",
+      "type": "registry:component",
+      "title": "Async Row Actions story",
+      "description": "Storybook story + autodocs page for async-actions-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/async-actions-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/async-actions-table/async-actions-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "infinite-scroll-table-story",
+      "type": "registry:component",
+      "title": "Infinite Scroll Table story",
+      "description": "Storybook story + autodocs page for infinite-scroll-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/infinite-scroll-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/infinite-scroll-table/infinite-scroll-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet-table-story",
+      "type": "registry:component",
+      "title": "Excel-like Table story",
+      "description": "Storybook story + autodocs page for spreadsheet-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/spreadsheet-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/spreadsheet-table/spreadsheet-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-status-table-story",
+      "type": "registry:component",
+      "title": "Live Status Indicators story",
+      "description": "Storybook story + autodocs page for live-status-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/live-status-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/live-status-table/live-status-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kpi-table-story",
+      "type": "registry:component",
+      "title": "Summary / KPI Table story",
+      "description": "Storybook story + autodocs page for kpi-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/kpi-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/kpi-table/kpi-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table-story",
+      "type": "registry:component",
+      "title": "Comparison Table story",
+      "description": "Storybook story + autodocs page for comparison-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/comparison-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/comparison-table/comparison-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "heatmap-table-story",
+      "type": "registry:component",
+      "title": "Heatmap Table story",
+      "description": "Storybook story + autodocs page for heatmap-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/heatmap-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/heatmap-table/heatmap-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "conditional-formatting-table-story",
+      "type": "registry:component",
+      "title": "Conditional Formatting Table story",
+      "description": "Storybook story + autodocs page for conditional-formatting-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/conditional-formatting-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/conditional-formatting-table/conditional-formatting-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "production-dashboard-table-story",
+      "type": "registry:component",
+      "title": "Production Dashboard Table story",
+      "description": "Storybook story + autodocs page for production-dashboard-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/production-dashboard-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/production-dashboard-table/production-dashboard-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crm-employees-table-story",
+      "type": "registry:component",
+      "title": "CRM Employees Table story",
+      "description": "Storybook story + autodocs page for crm-employees-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/crm-employees-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/crm-employees-table/crm-employees-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crm-employees-multi-select-table-story",
+      "type": "registry:component",
+      "title": "CRM Employees Table (Multi-select Filters) story",
+      "description": "Storybook story + autodocs page for crm-employees-multi-select-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/crm-employees-multi-select-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/crm-employees-multi-select-table/crm-employees-multi-select-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loading-state-table-story",
+      "type": "registry:component",
+      "title": "Loading State Table story",
+      "description": "Storybook story + autodocs page for loading-state-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/loading-state-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/loading-state-table/loading-state-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state-table-story",
+      "type": "registry:component",
+      "title": "Empty State Table story",
+      "description": "Storybook story + autodocs page for empty-state-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/empty-state-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/empty-state-table/empty-state-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "error-state-table-story",
+      "type": "registry:component",
+      "title": "Error State Table story",
+      "description": "Storybook story + autodocs page for error-state-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/error-state-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/error-state-table/error-state-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inventory-allocation-table-story",
+      "type": "registry:component",
+      "title": "Inventory Allocation Table story",
+      "description": "Storybook story + autodocs page for inventory-allocation-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/inventory-allocation-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/inventory-allocation-table/inventory-allocation-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "permissions-matrix-table-story",
+      "type": "registry:component",
+      "title": "Permissions Matrix Table story",
+      "description": "Storybook story + autodocs page for permissions-matrix-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/permissions-matrix-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/permissions-matrix-table/permissions-matrix-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "csv-import-table-story",
+      "type": "registry:component",
+      "title": "CSV Import Review Table story",
+      "description": "Storybook story + autodocs page for csv-import-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/csv-import-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/csv-import-table/csv-import-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "change-review-table-story",
+      "type": "registry:component",
+      "title": "Diff / Change Review Table story",
+      "description": "Storybook story + autodocs page for change-review-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/change-review-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/change-review-table/change-review-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "job-queue-table-story",
+      "type": "registry:component",
+      "title": "Job Queue Table story",
+      "description": "Storybook story + autodocs page for job-queue-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/job-queue-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/job-queue-table/job-queue-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "realtime-collab-table-story",
+      "type": "registry:component",
+      "title": "Realtime Collaborative Table story",
+      "description": "Storybook story + autodocs page for realtime-collab-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/realtime-collab-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/realtime-collab-table/realtime-collab-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "schedule-matrix-table-story",
+      "type": "registry:component",
+      "title": "Schedule Matrix Table story",
+      "description": "Storybook story + autodocs page for schedule-matrix-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/schedule-matrix-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/schedule-matrix-table/schedule-matrix-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "draft-rows-table-story",
+      "type": "registry:component",
+      "title": "Table with Draft Rows story",
+      "description": "Storybook story + autodocs page for draft-rows-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/draft-rows-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/draft-rows-table/draft-rows-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-browser-table-story",
+      "type": "registry:component",
+      "title": "File Browser Table story",
+      "description": "Storybook story + autodocs page for file-browser-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/file-browser-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/file-browser-table/file-browser-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-detail-table-story",
+      "type": "registry:component",
+      "title": "Table with Split Detail Panel story",
+      "description": "Storybook story + autodocs page for split-detail-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/split-detail-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/split-detail-table/split-detail-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "saved-views-table-story",
+      "type": "registry:component",
+      "title": "Table with Saved Views story",
+      "description": "Storybook story + autodocs page for saved-views-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/saved-views-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/saved-views-table/saved-views-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "query-mutations-table-story",
+      "type": "registry:component",
+      "title": "Table with TanStack Query Mutations story",
+      "description": "Storybook story + autodocs page for query-mutations-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/query-mutations-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/query-mutations-table/query-mutations-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bulk-actions-table-story",
+      "type": "registry:component",
+      "title": "Table with Bulk Actions Bar story",
+      "description": "Storybook story + autodocs page for bulk-actions-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/bulk-actions-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/bulk-actions-table/bulk-actions-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "transactions-table-story",
+      "type": "registry:component",
+      "title": "Bank Transactions Table story",
+      "description": "Storybook story + autodocs page for transactions-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/transactions-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/transactions-table/transactions-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cohort-retention-table-story",
+      "type": "registry:component",
+      "title": "Cohort Retention Table story",
+      "description": "Storybook story + autodocs page for cohort-retention-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/cohort-retention-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/cohort-retention-table/cohort-retention-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "anomaly-investigation-table-story",
+      "type": "registry:component",
+      "title": "Anomaly Investigation Table story",
+      "description": "Storybook story + autodocs page for anomaly-investigation-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/anomaly-investigation-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/anomaly-investigation-table/anomaly-investigation-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "anomaly-investigation-finance-table-story",
+      "type": "registry:component",
+      "title": "Anomaly Investigation Table (Finance) story",
+      "description": "Storybook story + autodocs page for anomaly-investigation-finance-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/anomaly-investigation-finance-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/anomaly-investigation-finance-table/anomaly-investigation-finance-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "density-export-table-story",
+      "type": "registry:component",
+      "title": "Density & Export story",
+      "description": "Storybook story + autodocs page for density-export-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/density-export-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/density-export-table/density-export-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "export-config-table-story",
+      "type": "registry:component",
+      "title": "Export Configuration story",
+      "description": "Storybook story + autodocs page for export-config-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/export-config-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/export-config-table/export-config-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "export-selected-table-story",
+      "type": "registry:component",
+      "title": "Export Selected Rows story",
+      "description": "Storybook story + autodocs page for export-selected-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/export-selected-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/export-selected-table/export-selected-table.stories.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mobile-cards-table-story",
+      "type": "registry:component",
+      "title": "Mobile Cards Table story",
+      "description": "Storybook story + autodocs page for mobile-cards-table. Works with the v8 and v9 install.",
+      "files": [
+        {
+          "path": "registry-stories/mobile-cards-table.stories.tsx",
+          "type": "registry:component",
+          "target": "@components/tables/mobile-cards-table/mobile-cards-table.stories.tsx"
+        }
+      ]
+    }
+  ]
+}

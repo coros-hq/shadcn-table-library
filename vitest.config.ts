@@ -1,5 +1,6 @@
 import { defineConfig } from 'vitest/config'
 import viteReact from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
@@ -26,14 +27,18 @@ export default defineConfig({
         },
       },
       {
-        // Runs the stories in a real browser (not part of CI: the template
-        // stories under src/stories already fail against the TanStack router
-        // decorator), see
+        // Renders every generated table story (src/stories/tables, from
+        // `npm run stories:local`) in a real browser: `npm run test:stories`, see
         // https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
         extends: true,
         plugins: [
+          tailwindcss(),
           storybookTest({ configDir: path.join(dirname, '.storybook') }),
         ],
+        // storybook/test imports @testing-library/dom as a bare external, so
+        // its CJS deps (aria-query, lz-string) reach the browser unbundled
+        // unless Vite pre-bundles the whole thing up front.
+        optimizeDeps: { include: ['storybook/test'] },
         test: {
           name: 'storybook',
           browser: {

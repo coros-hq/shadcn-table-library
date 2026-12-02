@@ -1,16 +1,34 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { Check, Copy } from 'lucide-react'
 
 import { Button } from '#/components/ui/button.tsx'
+import { Tabs, TabsList, TabsTrigger } from '#/components/ui/tabs.tsx'
 
 const REGISTRY_BASE_URL = 'https://www.shad-table.dev/r'
 
+type Method = 'shadcn' | 'cli'
+
+// One choice for every install command on the site, remembered across pages
+const METHOD_KEY = 'shad-table:install-method'
+const METHOD_EVENT = 'shad-table:install-method-change'
+
+function readMethod(): Method {
+  try {
+    return localStorage.getItem(METHOD_KEY) === 'cli' ? 'cli' : 'shadcn'
+  } catch {
+    return 'shadcn'
+  }
+}
+
+const methodTrigger =
+  'h-6 flex-none rounded px-2 font-mono text-[11px] font-normal text-inset-muted hover:text-inset-foreground focus-visible:ring-inset-foreground/40 data-[state=active]:bg-inset-foreground/10 data-[state=active]:text-inset-foreground data-[state=active]:shadow-none'
+
 interface InstallCommandProps {
   name: string
-  /** Full override for the command text — for registry items that don't live at REGISTRY_BASE_URL (e.g. a third-party registry). When set, `name` is ignored. */
+  /** Full override for the command text — for registry items that don't live at REGISTRY_BASE_URL (e.g. a third-party registry). When set, `name` is ignored and there is no CLI tab. */
   command?: string
 }
 
@@ -19,13 +37,39 @@ export function InstallCommand({
   command: commandOverride,
 }: InstallCommandProps) {
   const [copied, setCopied] = useState(false)
+  // Start on shadcn so server and client markup match, then apply the saved choice
+  const [method, setMethod] = useState<Method>('shadcn')
   const isV9 = useRouterState({
     select: (s) =>
       s.location.pathname === '/v9' || s.location.pathname.startsWith('/v9/'),
   })
+
+  useEffect(() => {
+    setMethod(readMethod())
+    const sync = (event: Event) => {
+      const next = (event as CustomEvent<string>).detail
+      if (next === 'shadcn' || next === 'cli') setMethod(next)
+    }
+    window.addEventListener(METHOD_EVENT, sync)
+    return () => window.removeEventListener(METHOD_EVENT, sync)
+  }, [])
+
+  function changeMethod(next: string) {
+    if (next !== 'shadcn' && next !== 'cli') return
+    setMethod(next)
+    try {
+      localStorage.setItem(METHOD_KEY, next)
+    } catch {
+      // storage unavailable; the choice just won't persist
+    }
+    window.dispatchEvent(new CustomEvent(METHOD_EVENT, { detail: next }))
+  }
+
   const command =
     commandOverride ??
-    `npx shadcn add ${REGISTRY_BASE_URL}/${name}${isV9 ? '-v9' : ''}.json`
+    (method === 'cli'
+      ? `npx shad-table add ${name}${isV9 ? ' --v9' : ''}`
+      : `npx shadcn add ${REGISTRY_BASE_URL}/${name}${isV9 ? '-v9' : ''}.json`)
 
   async function handleCopy() {
     try {
@@ -39,10 +83,29 @@ export function InstallCommand({
   }
 
   return (
-    <div className="flex items-center justify-between gap-3 rounded-lg bg-inset px-4 py-2 text-inset-foreground">
+    <div className="flex items-center gap-3 rounded-lg bg-inset px-4 py-2 text-inset-foreground">
+      {commandOverride ? null : (
+        <Tabs value={method} onValueChange={changeMethod} className="-ml-2">
+          <TabsList
+            aria-label="Install with"
+            className="h-auto gap-0.5 bg-transparent p-0"
+          >
+            <TabsTrigger value="shadcn" className={methodTrigger}>
+              shadcn
+            </TabsTrigger>
+            <TabsTrigger
+              value="cli"
+              className={methodTrigger}
+              title="shad-table CLI: also offers a Storybook story"
+            >
+              CLI
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+      )}
       <code
         tabIndex={0}
-        className="min-w-0 overflow-x-auto rounded-sm font-mono text-xs whitespace-nowrap text-inset-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="min-w-0 flex-1 overflow-x-auto rounded-sm font-mono text-xs whitespace-nowrap text-inset-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
         <span className="text-inset-muted select-none">$ </span>
         <span className="select-all">{command}</span>

@@ -1,0 +1,16 @@
+{
+  "$comment": "Overrides for scripts/build-stories.mjs. Every registry item gets a Storybook story rendering the demo exported by the file it installs as index.tsx. Only list items here when that guess is wrong (entry/export) or the demo can't render standalone (skip).",
+  "server-pagination-table": {
+    "skip": "Demo loads rows through a TanStack Start server function and reads router search params."
+  },
+  "server-filter-table": {
+    "skip": "Demo loads rows through a TanStack Start server function and reads router search params."
+  },
+  "server-combined-table": {
+    "skip": "Demo loads rows through a TanStack Start server function and reads router search params."
+  },
+  "anomaly-investigation-finance-table": {
+    "entry": "finance-demo.tsx",
+    "export": "FinanceAnomalyDemo"
+  }
+}
