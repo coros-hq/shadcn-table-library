@@ -29580,7 +29580,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_gen_check_noalign_editable_cell",
-      "community": 542,
+      "community": 3,
       "norm_label": "editable-cell.tsx"
     },
     {
@@ -29590,7 +29590,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_gen_check_noalign_editable_cell_rules",
-      "community": 542,
+      "community": 3,
       "norm_label": "rules"
     },
     {
@@ -29600,7 +29600,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_gen_check_noalign_editable_cell_editfield",
-      "community": 542,
+      "community": 3,
       "norm_label": "editfield"
     },
     {
@@ -29610,7 +29610,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_gen_check_noalign_editable_cell_editmeta",
-      "community": 542,
+      "community": 3,
       "norm_label": "editmeta"
     },
     {
@@ -29620,7 +29620,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_gen_check_noalign_editable_cell_validate",
-      "community": 542,
+      "community": 3,
       "norm_label": "validate()"
     },
     {
@@ -29630,7 +29630,7 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "src_gen_check_noalign_editable_cell_parse",
-      "community": 542,
+      "community": 3,
       "norm_label": "parse()"
     },
     {
@@ -29650,7 +29650,7 @@
       "source_location": "L148",
       "_origin": "ast",
       "id": "src_gen_check_noalign_editable_cell_texteditor",
-      "community": 542,
+      "community": 3,
       "norm_label": "texteditor()"
     },
     {
@@ -30010,7 +30010,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_gen_check_nofilters_editable_cell",
-      "community": 3,
+      "community": 498,
       "norm_label": "editable-cell.tsx"
     },
     {
@@ -30020,7 +30020,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_gen_check_nofilters_editable_cell_rules",
-      "community": 3,
+      "community": 498,
       "norm_label": "rules"
     },
     {
@@ -30030,7 +30030,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_gen_check_nofilters_editable_cell_editfield",
-      "community": 3,
+      "community": 498,
       "norm_label": "editfield"
     },
     {
@@ -30040,7 +30040,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_gen_check_nofilters_editable_cell_editmeta",
-      "community": 3,
+      "community": 498,
       "norm_label": "editmeta"
     },
     {
@@ -30050,7 +30050,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_gen_check_nofilters_editable_cell_validate",
-      "community": 3,
+      "community": 498,
       "norm_label": "validate()"
     },
     {
@@ -30060,7 +30060,7 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "src_gen_check_nofilters_editable_cell_parse",
-      "community": 3,
+      "community": 498,
       "norm_label": "parse()"
     },
     {
@@ -30080,7 +30080,7 @@
       "source_location": "L148",
       "_origin": "ast",
       "id": "src_gen_check_nofilters_editable_cell_texteditor",
-      "community": 3,
+      "community": 498,
       "norm_label": "texteditor()"
     },
     {
@@ -31350,7 +31350,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_gen_check_tpl_editable_editable_cell",
-      "community": 327,
+      "community": 3,
       "norm_label": "editable-cell.tsx"
     },
     {
@@ -31360,7 +31360,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_gen_check_tpl_editable_editable_cell_rules",
-      "community": 327,
+      "community": 3,
       "norm_label": "rules"
     },
     {
@@ -31370,7 +31370,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_gen_check_tpl_editable_editable_cell_editfield",
-      "community": 327,
+      "community": 3,
       "norm_label": "editfield"
     },
     {
@@ -31380,7 +31380,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_gen_check_tpl_editable_editable_cell_editmeta",
-      "community": 327,
+      "community": 3,
       "norm_label": "editmeta"
     },
     {
@@ -31390,7 +31390,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_gen_check_tpl_editable_editable_cell_validate",
-      "community": 327,
+      "community": 3,
       "norm_label": "validate()"
     },
     {
@@ -31400,7 +31400,7 @@
       "source_location": "L80",
       "_origin": "ast",
       "id": "src_gen_check_tpl_editable_editable_cell_parse",
-      "community": 327,
+      "community": 3,
       "norm_label": "parse()"
     },
     {
@@ -31410,7 +31410,7 @@
       "source_location": "L84",
       "_origin": "ast",
       "id": "src_gen_check_tpl_editable_editable_cell_editablecell",
-      "community": 327,
+      "community": 3,
       "norm_label": "editablecell()"
     },
     {
@@ -31420,7 +31420,7 @@
       "source_location": "L148",
       "_origin": "ast",
       "id": "src_gen_check_tpl_editable_editable_cell_texteditor",
-      "community": 327,
+      "community": 3,
       "norm_label": "texteditor()"
     },
     {
@@ -32090,7 +32090,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu",
-      "community": 300,
+      "community": 24,
       "norm_label": "export-menu.tsx"
     },
     {
@@ -32100,7 +32100,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_exportformat",
-      "community": 300,
+      "community": 24,
       "norm_label": "exportformat"
     },
     {
@@ -32110,7 +32110,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_cell",
-      "community": 300,
+      "community": 24,
       "norm_label": "cell"
     },
     {
@@ -32120,7 +32120,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_text",
-      "community": 300,
+      "community": 24,
       "norm_label": "text()"
     },
     {
@@ -32130,7 +32130,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_safetext",
-      "community": 300,
+      "community": 24,
       "norm_label": "safetext()"
     },
     {
@@ -32140,7 +32140,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_tocsv",
-      "community": 300,
+      "community": 24,
       "norm_label": "tocsv()"
     },
     {
@@ -32150,7 +32150,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_html",
-      "community": 300,
+      "community": 24,
       "norm_label": "html()"
     },
     {
@@ -32160,7 +32160,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_toexcelhtml",
-      "community": 300,
+      "community": 24,
       "norm_label": "toexcelhtml()"
     },
     {
@@ -32170,7 +32170,7 @@
       "source_location": "L57",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_downloadfile",
-      "community": 300,
+      "community": 24,
       "norm_label": "downloadfile()"
     },
     {
@@ -32180,7 +32180,7 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_exportdata",
-      "community": 300,
+      "community": 24,
       "norm_label": "exportdata()"
     },
     {
@@ -32190,7 +32190,7 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_exporttable",
-      "community": 300,
+      "community": 24,
       "norm_label": "exporttable()"
     },
     {
@@ -32200,7 +32200,7 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_formatlabel",
-      "community": 300,
+      "community": 24,
       "norm_label": "formatlabel"
     },
     {
@@ -32210,7 +32210,7 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "src_gen_check_tpl_utility_export_menu_exportmenu",
-      "community": 300,
+      "community": 24,
       "norm_label": "exportmenu()"
     },
     {
@@ -32500,7 +32500,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_anomalies_kindof",
-      "community": 248,
+      "community": 649,
       "norm_label": "kindof()"
     },
     {
@@ -32570,7 +32570,7 @@
       "source_location": "L46",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_anomalies_views",
-      "community": 248,
+      "community": 134,
       "norm_label": "views"
     },
     {
@@ -32580,7 +32580,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_anomalies_inview",
-      "community": 248,
+      "community": 649,
       "norm_label": "inview()"
     },
     {
@@ -32590,7 +32590,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_anomalies_context",
-      "community": 248,
+      "community": 649,
       "norm_label": "context()"
     },
     {
@@ -32610,7 +32610,7 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_anomalies_formatchange",
-      "community": 134,
+      "community": 248,
       "norm_label": "formatchange()"
     },
     {
@@ -32800,7 +32800,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_columns",
-      "community": 134,
+      "community": 248,
       "norm_label": "columns.tsx"
     },
     {
@@ -32820,7 +32820,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_columns_getmeta",
-      "community": 134,
+      "community": 248,
       "norm_label": "getmeta()"
     },
     {
@@ -32830,7 +32830,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_columns_kindstyle",
-      "community": 134,
+      "community": 248,
       "norm_label": "kindstyle"
     },
     {
@@ -32880,7 +32880,7 @@
       "source_location": "L36",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_data_table_anomalytable",
-      "community": 248,
+      "community": 649,
       "norm_label": "anomalytable()"
     },
     {
@@ -33020,7 +33020,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_finance_demo",
-      "community": 141,
+      "community": 649,
       "norm_label": "finance-demo.tsx"
     },
     {
@@ -33030,7 +33030,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_finance_demo_financeanomalydemo",
-      "community": 141,
+      "community": 649,
       "norm_label": "financeanomalydemo()"
     },
     {
@@ -33060,7 +33060,7 @@
       "source_location": "L158",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_finance_finance",
-      "community": 141,
+      "community": 649,
       "norm_label": "finance"
     },
     {
@@ -33100,7 +33100,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_index",
-      "community": 248,
+      "community": 649,
       "norm_label": "index.tsx"
     },
     {
@@ -33110,7 +33110,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_anomaly_investigation_index_anomalyinvestigationdemo",
-      "community": 248,
+      "community": 649,
       "norm_label": "anomalyinvestigationdemo()"
     },
     {
@@ -40397,7 +40397,7 @@
       "label": "isNew()",
       "file_type": "code",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L44",
+      "source_location": "L46",
       "_origin": "ast",
       "id": "src_components_docs_nav_content_isnew",
       "community": 228,
@@ -40407,7 +40407,7 @@
       "label": "useIsNew()",
       "file_type": "code",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L51",
+      "source_location": "L53",
       "_origin": "ast",
       "id": "src_components_docs_nav_content_useisnew",
       "community": 228,
@@ -40417,7 +40417,7 @@
       "label": "NavGroup",
       "file_type": "code",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L57",
+      "source_location": "L59",
       "_origin": "ast",
       "id": "src_components_docs_nav_content_navgroup",
       "community": 228,
@@ -40427,7 +40427,7 @@
       "label": "topLevelLinks",
       "file_type": "code",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L62",
+      "source_location": "L64",
       "_origin": "ast",
       "id": "src_components_docs_nav_content_toplevellinks",
       "community": 420,
@@ -40437,7 +40437,7 @@
       "label": "navGroups",
       "file_type": "code",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L70",
+      "source_location": "L72",
       "_origin": "ast",
       "id": "src_components_docs_nav_content_navgroups",
       "community": 420,
@@ -40447,7 +40447,7 @@
       "label": "V9_PORTED_ROUTES",
       "file_type": "code",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L229",
+      "source_location": "L231",
       "_origin": "ast",
       "id": "src_components_docs_nav_content_v9_ported_routes",
       "community": 420,
@@ -40457,7 +40457,7 @@
       "label": "NewBadge()",
       "file_type": "code",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L267",
+      "source_location": "L269",
       "_origin": "ast",
       "id": "src_components_docs_nav_content_newbadge",
       "community": 228,
@@ -40467,7 +40467,7 @@
       "label": "NavContent()",
       "file_type": "code",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L275",
+      "source_location": "L277",
       "_origin": "ast",
       "id": "src_components_docs_nav_content_navcontent",
       "community": 228,
@@ -50350,7 +50350,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_components_saved_views_view_tabs_viewtabs",
-      "community": 248,
+      "community": 261,
       "norm_label": "viewtabs()"
     },
     {
@@ -52320,7 +52320,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_ssr_pagination_example_columns",
-      "community": 3,
+      "community": 650,
       "norm_label": "columns.tsx"
     },
     {
@@ -52330,7 +52330,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_ssr_pagination_example_columns_user",
-      "community": 3,
+      "community": 650,
       "norm_label": "user"
     },
     {
@@ -52340,7 +52340,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_ssr_pagination_example_columns_columns",
-      "community": 3,
+      "community": 650,
       "norm_label": "columns"
     },
     {
@@ -52360,7 +52360,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "src_components_ssr_pagination_example_data_table_datatableprops",
-      "community": 3,
+      "community": 650,
       "norm_label": "datatableprops"
     },
     {
@@ -52380,7 +52380,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "src_components_ssr_pagination_example_data_table_datatable",
-      "community": 3,
+      "community": 650,
       "norm_label": "datatable()"
     },
     {
@@ -52410,7 +52410,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_ssr_pagination_example_index",
-      "community": 3,
+      "community": 650,
       "norm_label": "index.tsx"
     },
     {
@@ -52420,7 +52420,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_ssr_pagination_example_index_serverpaginationdemo",
-      "community": 3,
+      "community": 650,
       "norm_label": "serverpaginationdemo()"
     },
     {
@@ -52967,7 +52967,7 @@
       "source_location": "L49",
       "_origin": "ast",
       "id": "src_components_svelte_anomaly_investigation_historychart_i",
-      "community": 248,
+      "community": 261,
       "norm_label": "i()"
     },
     {
@@ -53737,7 +53737,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "chevron_left",
-      "community": 409,
+      "community": 10,
       "norm_label": "@lucide/svelte/icons/chevron-left"
     },
     {
@@ -53767,7 +53767,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "x",
-      "community": 350,
+      "community": 342,
       "norm_label": "@lucide/svelte/icons/x"
     },
     {
@@ -55615,7 +55615,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_comparison_comparisontable",
-      "community": 240,
+      "community": 342,
       "norm_label": "./comparisontable.svelte"
     },
     {
@@ -55626,7 +55626,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_comparison_featurelabel",
-      "community": 240,
+      "community": 342,
       "norm_label": "featurelabel.svelte"
     },
     {
@@ -55637,7 +55637,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_comparison_featurevaluecell",
-      "community": 240,
+      "community": 342,
       "norm_label": "featurevaluecell.svelte"
     },
     {
@@ -55647,7 +55647,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_comparison_comparison",
-      "community": 240,
+      "community": 342,
       "norm_label": "./comparison"
     },
     {
@@ -55657,7 +55657,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_comparison_comparisontabledemo",
-      "community": 240,
+      "community": 342,
       "norm_label": "comparisontabledemo.svelte"
     },
     {
@@ -55667,7 +55667,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_comparison_data",
-      "community": 240,
+      "community": 342,
       "norm_label": "./data"
     },
     {
@@ -58435,7 +58435,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_export_config_checkboxgroup",
-      "community": 409,
+      "community": 10,
       "norm_label": "./checkboxgroup.svelte"
     },
     {
@@ -58445,7 +58445,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_export_config_exportconfigdemo",
-      "community": 409,
+      "community": 10,
       "norm_label": "exportconfigdemo.svelte"
     },
     {
@@ -58455,7 +58455,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_export_config_columns",
-      "community": 409,
+      "community": 10,
       "norm_label": "./columns"
     },
     {
@@ -58466,7 +58466,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_export_config_exportconfigtable",
-      "community": 409,
+      "community": 10,
       "norm_label": "exportconfigtable.svelte"
     },
     {
@@ -58476,7 +58476,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_export_config_data",
-      "community": 409,
+      "community": 10,
       "norm_label": "./data"
     },
     {
@@ -58486,7 +58486,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "download",
-      "community": 409,
+      "community": 10,
       "norm_label": "@lucide/svelte/icons/download"
     },
     {
@@ -58496,7 +58496,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_export_config_export_config",
-      "community": 409,
+      "community": 10,
       "norm_label": "./export-config"
     },
     {
@@ -58507,7 +58507,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_export_config_exportdialog",
-      "community": 409,
+      "community": 10,
       "norm_label": "exportdialog.svelte"
     },
     {
@@ -58517,7 +58517,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_export_config_export",
-      "community": 409,
+      "community": 10,
       "norm_label": "./export"
     },
     {
@@ -58767,7 +58767,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_export_selected_exportselecteddemo",
-      "community": 409,
+      "community": 10,
       "norm_label": "exportselecteddemo.svelte"
     },
     {
@@ -58777,7 +58777,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_export_selected_columns",
-      "community": 409,
+      "community": 10,
       "norm_label": "./columns"
     },
     {
@@ -58788,7 +58788,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_export_selected_exportselectedtable",
-      "community": 409,
+      "community": 10,
       "norm_label": "exportselectedtable.svelte"
     },
     {
@@ -58798,7 +58798,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_export_selected_data",
-      "community": 409,
+      "community": 10,
       "norm_label": "./data"
     },
     {
@@ -58808,7 +58808,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "src_components_svelte_export_selected_exportselectedtable_rowselection",
-      "community": 409,
+      "community": 10,
       "norm_label": "rowselection()"
     },
     {
@@ -58818,7 +58818,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_export_selected_export",
-      "community": 409,
+      "community": 10,
       "norm_label": "./export"
     },
     {
@@ -59724,7 +59724,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_filter_toolbar_activefilterchips",
-      "community": 350,
+      "community": 342,
       "norm_label": "./activefilterchips.svelte"
     },
     {
@@ -59734,7 +59734,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_filter_toolbar_use_active_filters_svelte",
-      "community": 350,
+      "community": 342,
       "norm_label": "./use-active-filters.svelte"
     },
     {
@@ -60636,7 +60636,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_inventory_allocation_batchdetail",
-      "community": 222,
+      "community": 300,
       "norm_label": "./batchdetail.svelte"
     },
     {
@@ -60646,7 +60646,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "wand_sparkles",
-      "community": 222,
+      "community": 300,
       "norm_label": "@lucide/svelte/icons/wand-sparkles"
     },
     {
@@ -60666,7 +60666,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_inventory_allocation_columns",
-      "community": 222,
+      "community": 300,
       "norm_label": "./columns"
     },
     {
@@ -60677,7 +60677,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_inventory_allocation_editablenumbercell",
-      "community": 222,
+      "community": 300,
       "norm_label": "editablenumbercell.svelte"
     },
     {
@@ -60687,7 +60687,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_inventory_allocation_formulas",
-      "community": 222,
+      "community": 300,
       "norm_label": "./formulas"
     },
     {
@@ -60707,7 +60707,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_inventory_allocation_inventoryallocationdemo",
-      "community": 222,
+      "community": 300,
       "norm_label": "inventoryallocationdemo.svelte"
     },
     {
@@ -60718,7 +60718,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_inventory_allocation_inventorytable",
-      "community": 222,
+      "community": 300,
       "norm_label": "inventorytable.svelte"
     },
     {
@@ -60728,7 +60728,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_components_svelte_inventory_allocation_inventorytable_sorting",
-      "community": 222,
+      "community": 300,
       "norm_label": "sorting()"
     },
     {
@@ -60738,7 +60738,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_components_svelte_inventory_allocation_inventorytable_expanded",
-      "community": 222,
+      "community": 300,
       "norm_label": "expanded()"
     },
     {
@@ -60768,7 +60768,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_inventory_allocation_statusbadge",
-      "community": 222,
+      "community": 300,
       "norm_label": "statusbadge.svelte"
     },
     {
@@ -61571,7 +61571,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_latencycell",
-      "community": 222,
+      "community": 648,
       "norm_label": "latencycell.svelte"
     },
     {
@@ -61582,7 +61582,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_live_status_livestatustable",
-      "community": 222,
+      "community": 648,
       "norm_label": "./livestatustable.svelte"
     },
     {
@@ -61592,7 +61592,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_live_status_columns",
-      "community": 222,
+      "community": 648,
       "norm_label": "./columns"
     },
     {
@@ -61602,7 +61602,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_livestatustabledemo",
-      "community": 222,
+      "community": 648,
       "norm_label": "livestatustabledemo.svelte"
     },
     {
@@ -61612,7 +61612,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_servicecell",
-      "community": 222,
+      "community": 648,
       "norm_label": "servicecell.svelte"
     },
     {
@@ -61622,7 +61622,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_statusindicator",
-      "community": 222,
+      "community": 648,
       "norm_label": "statusindicator.svelte"
     },
     {
@@ -61632,7 +61632,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_uptimecell",
-      "community": 222,
+      "community": 648,
       "norm_label": "uptimecell.svelte"
     },
     {
@@ -61642,7 +61642,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_columns",
-      "community": 222,
+      "community": 648,
       "norm_label": "columns.ts"
     },
     {
@@ -61652,7 +61652,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_columns_servicestatus",
-      "community": 222,
+      "community": 648,
       "norm_label": "servicestatus"
     },
     {
@@ -61662,7 +61662,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_columns_service",
-      "community": 222,
+      "community": 648,
       "norm_label": "service"
     },
     {
@@ -61672,7 +61672,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_columns_columns",
-      "community": 222,
+      "community": 648,
       "norm_label": "columns"
     },
     {
@@ -62802,7 +62802,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_params_filter_paramsdatatable",
-      "community": 350,
+      "community": 342,
       "norm_label": "./paramsdatatable.svelte"
     },
     {
@@ -62812,7 +62812,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "src_components_svelte_params_filter_paramsdatatable_data",
-      "community": 350,
+      "community": 342,
       "norm_label": "data()"
     },
     {
@@ -62822,7 +62822,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_components_svelte_params_filter_paramsdatatable_columns",
-      "community": 350,
+      "community": 342,
       "norm_label": "columns()"
     },
     {
@@ -62832,7 +62832,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_params_filter_paramsfiltertabledemo",
-      "community": 350,
+      "community": 342,
       "norm_label": "paramsfiltertabledemo.svelte"
     },
     {
@@ -62842,7 +62842,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_params_filter_columns",
-      "community": 350,
+      "community": 342,
       "norm_label": "./columns"
     },
     {
@@ -62852,7 +62852,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_params_filter_useurlfilters_svelte",
-      "community": 350,
+      "community": 342,
       "norm_label": "./useurlfilters.svelte"
     },
     {
@@ -65787,7 +65787,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_split_detail_prioritylabel",
-      "community": 341,
+      "community": 409,
       "norm_label": "./prioritylabel.svelte"
     },
     {
@@ -65797,7 +65797,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_split_detail_data",
-      "community": 341,
+      "community": 409,
       "norm_label": "./data"
     },
     {
@@ -65807,7 +65807,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_split_detail_styles",
-      "community": 341,
+      "community": 409,
       "norm_label": "./styles"
     },
     {
@@ -65827,7 +65827,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_splitdetaildemo",
-      "community": 341,
+      "community": 409,
       "norm_label": "splitdetaildemo.svelte"
     },
     {
@@ -65837,7 +65837,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_split_detail_table",
-      "community": 341,
+      "community": 409,
       "norm_label": "./table"
     },
     {
@@ -65848,7 +65848,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_split_detail_ticketpanel",
-      "community": 341,
+      "community": 409,
       "norm_label": "ticketpanel.svelte"
     },
     {
@@ -65859,7 +65859,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_split_detail_tickettable",
-      "community": 341,
+      "community": 409,
       "norm_label": "tickettable.svelte"
     },
     {
@@ -65869,7 +65869,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_split_detail_tickets",
-      "community": 341,
+      "community": 409,
       "norm_label": "./tickets"
     },
     {
@@ -65879,7 +65879,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_statusbadge",
-      "community": 341,
+      "community": 409,
       "norm_label": "statusbadge.svelte"
     },
     {
@@ -65889,7 +65889,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_subjectcell",
-      "community": 341,
+      "community": 409,
       "norm_label": "subjectcell.svelte"
     },
     {
@@ -65909,7 +65909,7 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_ticketpanel_onkeydown",
-      "community": 341,
+      "community": 409,
       "norm_label": "onkeydown()"
     },
     {
@@ -65919,7 +65919,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "send_horizontal",
-      "community": 341,
+      "community": 409,
       "norm_label": "@lucide/svelte/icons/send-horizontal"
     },
     {
@@ -65929,7 +65929,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_tickettable_openid",
-      "community": 341,
+      "community": 409,
       "norm_label": "openid"
     },
     {
@@ -65939,7 +65939,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_tickettable_pageindex",
-      "community": 341,
+      "community": 409,
       "norm_label": "pageindex"
     },
     {
@@ -65949,7 +65949,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_tickettable_total",
-      "community": 341,
+      "community": 409,
       "norm_label": "total"
     },
     {
@@ -65959,7 +65959,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_split_detail_columns",
-      "community": 341,
+      "community": 409,
       "norm_label": "./columns"
     },
     {
@@ -69728,7 +69728,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_v9_export_config_checkboxgroup",
-      "community": 409,
+      "community": 10,
       "norm_label": "./checkboxgroup.svelte"
     },
     {
@@ -69738,7 +69738,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_export_config_exportconfigdemo",
-      "community": 409,
+      "community": 10,
       "norm_label": "exportconfigdemo.svelte"
     },
     {
@@ -69748,7 +69748,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_export_config_columns",
-      "community": 409,
+      "community": 10,
       "norm_label": "./columns"
     },
     {
@@ -69759,7 +69759,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_v9_export_config_exportconfigtable",
-      "community": 409,
+      "community": 10,
       "norm_label": "exportconfigtable.svelte"
     },
     {
@@ -69769,7 +69769,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_export_config_data",
-      "community": 409,
+      "community": 10,
       "norm_label": "./data"
     },
     {
@@ -69779,7 +69779,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_export_config_export_config",
-      "community": 409,
+      "community": 10,
       "norm_label": "./export-config"
     },
     {
@@ -69790,7 +69790,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_v9_export_config_exportdialog",
-      "community": 409,
+      "community": 10,
       "norm_label": "exportdialog.svelte"
     },
     {
@@ -69800,7 +69800,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_export_config_export",
-      "community": 409,
+      "community": 10,
       "norm_label": "./export"
     },
     {
@@ -70050,7 +70050,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_export_selected_exportselecteddemo",
-      "community": 409,
+      "community": 10,
       "norm_label": "exportselecteddemo.svelte"
     },
     {
@@ -70060,7 +70060,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_export_selected_columns",
-      "community": 409,
+      "community": 10,
       "norm_label": "./columns"
     },
     {
@@ -70071,7 +70071,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_v9_export_selected_exportselectedtable",
-      "community": 409,
+      "community": 10,
       "norm_label": "exportselectedtable.svelte"
     },
     {
@@ -70081,7 +70081,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_export_selected_data",
-      "community": 409,
+      "community": 10,
       "norm_label": "./data"
     },
     {
@@ -70091,7 +70091,7 @@
       "source_location": "L41",
       "_origin": "ast",
       "id": "src_components_svelte_v9_export_selected_exportselectedtable_rowselection",
-      "community": 409,
+      "community": 10,
       "norm_label": "rowselection()"
     },
     {
@@ -70101,7 +70101,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_export_selected_export",
-      "community": 409,
+      "community": 10,
       "norm_label": "./export"
     },
     {
@@ -71336,7 +71336,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_v9_inventory_allocation_batchdetail",
-      "community": 222,
+      "community": 300,
       "norm_label": "./batchdetail.svelte"
     },
     {
@@ -71346,7 +71346,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_inventory_allocation_columns",
-      "community": 11,
+      "community": 300,
       "norm_label": "./columns"
     },
     {
@@ -71357,7 +71357,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_v9_inventory_allocation_editablenumbercell",
-      "community": 222,
+      "community": 300,
       "norm_label": "editablenumbercell.svelte"
     },
     {
@@ -71367,7 +71367,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_inventory_allocation_formulas",
-      "community": 222,
+      "community": 300,
       "norm_label": "./formulas"
     },
     {
@@ -71387,7 +71387,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_inventory_allocation_inventoryallocationdemo",
-      "community": 11,
+      "community": 300,
       "norm_label": "inventoryallocationdemo.svelte"
     },
     {
@@ -71398,7 +71398,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_v9_inventory_allocation_inventorytable",
-      "community": 11,
+      "community": 300,
       "norm_label": "inventorytable.svelte"
     },
     {
@@ -71408,7 +71408,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_components_svelte_v9_inventory_allocation_inventorytable_sorting",
-      "community": 11,
+      "community": 300,
       "norm_label": "sorting()"
     },
     {
@@ -71418,7 +71418,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_components_svelte_v9_inventory_allocation_inventorytable_expanded",
-      "community": 11,
+      "community": 300,
       "norm_label": "expanded()"
     },
     {
@@ -71448,7 +71448,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_inventory_allocation_statusbadge",
-      "community": 222,
+      "community": 300,
       "norm_label": "statusbadge.svelte"
     },
     {
@@ -71759,7 +71759,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_latencycell",
-      "community": 39,
+      "community": 222,
       "norm_label": "latencycell.svelte"
     },
     {
@@ -71770,7 +71770,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_v9_live_status_livestatustable",
-      "community": 39,
+      "community": 222,
       "norm_label": "./livestatustable.svelte"
     },
     {
@@ -71780,7 +71780,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_live_status_columns",
-      "community": 39,
+      "community": 222,
       "norm_label": "./columns"
     },
     {
@@ -71790,7 +71790,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_livestatustabledemo",
-      "community": 39,
+      "community": 222,
       "norm_label": "livestatustabledemo.svelte"
     },
     {
@@ -71800,7 +71800,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_servicecell",
-      "community": 39,
+      "community": 222,
       "norm_label": "servicecell.svelte"
     },
     {
@@ -71810,7 +71810,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_statusindicator",
-      "community": 39,
+      "community": 222,
       "norm_label": "statusindicator.svelte"
     },
     {
@@ -71820,7 +71820,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_uptimecell",
-      "community": 39,
+      "community": 222,
       "norm_label": "uptimecell.svelte"
     },
     {
@@ -71830,7 +71830,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_columns",
-      "community": 39,
+      "community": 222,
       "norm_label": "columns.ts"
     },
     {
@@ -71840,7 +71840,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_columns_servicestatus",
-      "community": 39,
+      "community": 222,
       "norm_label": "servicestatus"
     },
     {
@@ -71850,7 +71850,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_columns_service",
-      "community": 39,
+      "community": 222,
       "norm_label": "service"
     },
     {
@@ -71860,7 +71860,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_columns_columns",
-      "community": 39,
+      "community": 222,
       "norm_label": "columns"
     },
     {
@@ -72634,7 +72634,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_v9_master_detail_expandercell",
-      "community": 10,
+      "community": 39,
       "norm_label": "./expandercell.svelte"
     },
     {
@@ -72644,7 +72644,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_master_detail_masterdetaildemo",
-      "community": 10,
+      "community": 39,
       "norm_label": "masterdetaildemo.svelte"
     },
     {
@@ -72654,7 +72654,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_master_detail_columns",
-      "community": 10,
+      "community": 39,
       "norm_label": "./columns"
     },
     {
@@ -72665,7 +72665,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_v9_master_detail_masterdetailtable",
-      "community": 10,
+      "community": 39,
       "norm_label": "masterdetailtable.svelte"
     },
     {
@@ -72676,7 +72676,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_v9_master_detail_orderdetail",
-      "community": 10,
+      "community": 39,
       "norm_label": "orderdetail.svelte"
     },
     {
@@ -190531,7 +190531,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L44",
+      "source_location": "L46",
       "weight": 1.0,
       "source": "src_components_docs_nav_content",
       "target": "src_components_docs_nav_content_isnew",
@@ -190541,7 +190541,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L275",
+      "source_location": "L277",
       "weight": 1.0,
       "source": "src_components_docs_nav_content",
       "target": "src_components_docs_nav_content_navcontent",
@@ -190551,7 +190551,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L57",
+      "source_location": "L59",
       "weight": 1.0,
       "source": "src_components_docs_nav_content",
       "target": "src_components_docs_nav_content_navgroup",
@@ -190561,7 +190561,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L70",
+      "source_location": "L72",
       "weight": 1.0,
       "source": "src_components_docs_nav_content",
       "target": "src_components_docs_nav_content_navgroups",
@@ -190581,7 +190581,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L267",
+      "source_location": "L269",
       "weight": 1.0,
       "source": "src_components_docs_nav_content",
       "target": "src_components_docs_nav_content_newbadge",
@@ -190591,7 +190591,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L62",
+      "source_location": "L64",
       "weight": 1.0,
       "source": "src_components_docs_nav_content",
       "target": "src_components_docs_nav_content_toplevellinks",
@@ -190601,7 +190601,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L51",
+      "source_location": "L53",
       "weight": 1.0,
       "source": "src_components_docs_nav_content",
       "target": "src_components_docs_nav_content_useisnew",
@@ -190611,7 +190611,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L229",
+      "source_location": "L231",
       "weight": 1.0,
       "source": "src_components_docs_nav_content",
       "target": "src_components_docs_nav_content_v9_ported_routes",
@@ -190853,7 +190853,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L54",
+      "source_location": "L56",
       "weight": 1.0,
       "source": "src_components_docs_nav_content_useisnew",
       "target": "src_components_docs_nav_content_isnew",
@@ -190864,7 +190864,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L284",
+      "source_location": "L286",
       "weight": 1.0,
       "source": "src_components_docs_nav_content_navcontent",
       "target": "src_components_docs_nav_content_useisnew",
@@ -190942,7 +190942,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L286",
+      "source_location": "L288",
       "weight": 1.0,
       "source": "src_components_docs_nav_content_navcontent",
       "target": "src_components_docs_nav_content_v9_ported_routes"
@@ -190986,7 +190986,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/docs/nav-content.tsx",
-      "source_location": "L354",
+      "source_location": "L360",
       "weight": 1.0,
       "source": "src_components_docs_nav_content_navcontent",
       "target": "src_lib_utils_cn"
@@ -348199,5 +348199,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a4322047ede9f01b2d19f9eae820bfe8127b1ced"
+  "built_at_commit": "e453f7c42138d9fd7f1b8be004d3c5aa4115a5a3"
 }

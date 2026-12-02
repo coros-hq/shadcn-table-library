@@ -29,6 +29,8 @@ export interface NavLink {
    * "New" badge for 24 hours after that, then drops it on its own.
    */
   shipped?: string
+  /** Routed and searchable, but left out of the sidebar */
+  hidden?: boolean
 }
 
 declare const __BUILD_DATE__: string | undefined
@@ -64,7 +66,7 @@ export const topLevelLinks: NavLink[] = [
   { title: 'v8 → v9 migration', to: '/migrate-v9' },
   { title: 'Table Builder', to: '/builder' },
   { title: 'Agent skill', to: '/ai-skill', shipped: '2026-12-01' },
-  { title: 'Storybook', to: '/storybook', shipped: '2026-12-02' },
+  { title: 'Storybook', to: '/storybook', shipped: '2026-12-02', hidden: true },
 ]
 
 export const navGroups: NavGroup[] = [
@@ -294,20 +296,24 @@ export function NavContent({
           <SidebarGroup>
             <SidebarGroupContent>
               <SidebarMenu>
-                {topLevelLinks.map((link) => (
-                  <SidebarMenuItem key={link.to}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={pathname === prefix(link.to)}
-                      className="w-full rounded-md font-normal text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground data-[active=true]:bg-sidebar-primary data-[active=true]:font-medium data-[active=true]:text-sidebar-primary-foreground"
-                    >
-                      <Link to={prefix(link.to)} onClick={onNavigate}>
-                        <span className="min-w-0 truncate">{link.title}</span>
-                        {fresh(link) ? <NewBadge className="ml-auto" /> : null}
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
+                {topLevelLinks
+                  .filter((link) => !link.hidden)
+                  .map((link) => (
+                    <SidebarMenuItem key={link.to}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={pathname === prefix(link.to)}
+                        className="w-full rounded-md font-normal text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-foreground data-[active=true]:bg-sidebar-primary data-[active=true]:font-medium data-[active=true]:text-sidebar-primary-foreground"
+                      >
+                        <Link to={prefix(link.to)} onClick={onNavigate}>
+                          <span className="min-w-0 truncate">{link.title}</span>
+                          {fresh(link) ? (
+                            <NewBadge className="ml-auto" />
+                          ) : null}
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
