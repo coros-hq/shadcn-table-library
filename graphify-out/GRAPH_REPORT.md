@@ -1,16 +1,16 @@
-# Graph Report - shadcn-table-library  (2026-12-02)
+# Graph Report - shadcn-table-library  (2026-12-03)
 
 ## Corpus Check
-- 2124 files · ~1,016,848 words
+- 2124 files · ~1,016,894 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 11612 nodes · 22317 edges · 651 communities (600 shown, 51 thin omitted)
+- 11612 nodes · 22317 edges · 647 communities (596 shown, 51 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 254 edges (avg confidence: 0.68)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e453f7c4`
+- Built from commit: `205e3cce`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -524,7 +524,6 @@
 - [[_COMMUNITY_columns.ts|columns.ts]]
 - [[_COMMUNITY_columns.ts|columns.ts]]
 - [[_COMMUNITY_LevelLabel.vue|LevelLabel.vue]]
-- [[_COMMUNITY_SourceCell.svelte|SourceCell.svelte]]
 - [[_COMMUNITY_type.ts|type.ts]]
 - [[_COMMUNITY_use-infinite-rows.svelte.ts|use-infinite-rows.svelte.ts]]
 - [[_COMMUNITY_useUrlFilters.svelte.ts|useUrlFilters.svelte.ts]]
@@ -546,7 +545,6 @@
 - [[_COMMUNITY_QueryMutationsDemo.vue|QueryMutationsDemo.vue]]
 - [[_COMMUNITY_filter-toolbar-page.tsx|filter-toolbar-page.tsx]]
 - [[_COMMUNITY_.GroupedDataTable.svelte|./GroupedDataTable.svelte]]
-- [[_COMMUNITY_master-detail-page.tsx|master-detail-page.tsx]]
 - [[_COMMUNITY_data-table.tsx|data-table.tsx]]
 - [[_COMMUNITY_server-combined-table-page.tsx|server-combined-table-page.tsx]]
 - [[_COMMUNITY_columns.ts|columns.ts]]
@@ -559,7 +557,6 @@
 - [[_COMMUNITY_editable-table-page.tsx|editable-table-page.tsx]]
 - [[_COMMUNITY_columns.ts|columns.ts]]
 - [[_COMMUNITY_filter-state-shape-page.tsx|filter-state-shape-page.tsx]]
-- [[_COMMUNITY_transactions-table-page.tsx|transactions-table-page.tsx]]
 - [[_COMMUNITY_LogsTable.vue|LogsTable.vue]]
 - [[_COMMUNITY_TreeReorderDemo.vue|TreeReorderDemo.vue]]
 - [[_COMMUNITY_.ProjectsTable.svelte|./ProjectsTable.svelte]]
@@ -638,7 +635,6 @@
 - [[_COMMUNITY_README|README.md]]
 - [[_COMMUNITY_columns.ts|columns.ts]]
 - [[_COMMUNITY_index.tsx|index.tsx]]
-- [[_COMMUNITY_index.tsx|index.tsx]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `cn()` - 522 edges
@@ -672,7 +668,7 @@
 - 4-file cycle: `src/components/ssr/filter-example/data-table.tsx -> src/routes/server-filter.ts -> src/components/ssr/filter-example/filter-page.tsx -> src/components/ssr/filter-example/index.tsx -> src/components/ssr/filter-example/data-table.tsx`
 - 4-file cycle: `src/components/ssr/combined-example/data-table.tsx -> src/routes/server-combined-table.ts -> src/components/ssr/combined-example/server-combined-table-page.tsx -> src/components/ssr/combined-example/index.tsx -> src/components/ssr/combined-example/data-table.tsx`
 
-## Communities (651 total, 51 thin omitted)
+## Communities (647 total, 51 thin omitted)
 
 ### Community 0 - "routeTree.gen.ts"
 Cohesion: 0.02
@@ -688,7 +684,7 @@ Nodes (160): CatalogTable(), DataTable(), DataTableProps, getPinningStyles(), Da
 
 ### Community 3 - "data-table.tsx"
 Cohesion: 0.03
-Nodes (128): DataTableProps, Props, PAGES_SIZE, PanelTab, previewViews, Rules, TextEditor(), validate() (+120 more)
+Nodes (119): DataTableProps, Props, PAGES_SIZE, PanelTab, previewViews, Rules, TextEditor(), validate() (+111 more)
 
 ### Community 4 - "animated-icon.ts"
 Cohesion: 0.09
@@ -716,11 +712,11 @@ Nodes (38): columns, QueueMeta, statusStyle, Attempt, Job, JobError, JobStatus, 
 
 ### Community 10 - "Button.stories.ts"
 Cohesion: 0.03
-Nodes (39): @lucide/svelte/icons/chevron-left, @lucide/svelte/icons/chevron-right, @lucide/svelte/icons/download, ./CheckboxGroup.svelte, columns, Order, ./ExpandButton.svelte, ./ExpanderCell.svelte (+31 more)
+Nodes (60): @lucide/svelte/icons/chevron-left, @lucide/svelte/icons/chevron-right, @lucide/svelte/icons/chevrons-left, @lucide/svelte/icons/chevrons-right, @lucide/svelte/icons/download, ./CheckboxGroup.svelte, columns, Order (+52 more)
 
 ### Community 11 - "code-block.tsx"
 Cohesion: 0.03
-Nodes (50): @lucide/svelte/icons/arrow-down, @lucide/svelte/icons/arrow-up, @lucide/svelte/icons/arrow-up-down, @lucide/svelte/icons/check-check, @lucide/svelte/icons/chevrons-left, @lucide/svelte/icons/chevrons-right, ./AnomalyInvestigationDemo.svelte, ./HistoryChart.svelte (+42 more)
+Nodes (36): @lucide/svelte/icons/arrow-down, @lucide/svelte/icons/arrow-up, @lucide/svelte/icons/arrow-up-down, @lucide/svelte/icons/check-check, ./AnomalyInvestigationDemo.svelte, ./HistoryChart.svelte, ./BatchDetail.svelte, ./DataTable.svelte (+28 more)
 
 ### Community 12 - "copy-install-command.tsx"
 Cohesion: 0.22
@@ -828,7 +824,7 @@ Nodes (43): ColumnsMenu(), headerText(), pinClass(), PinControls(), pinStyles(),
 
 ### Community 38 - "data-table.tsx"
 Cohesion: 0.04
-Nodes (51): files, ServerCombinedTablePage(), steps, svelteDeps, svelteFiles, vueDeps, vueFiles, getUserPageWithFilter (+43 more)
+Nodes (49): files, ServerCombinedTablePage(), steps, svelteDeps, svelteFiles, vueDeps, vueFiles, getUserPageWithFilter (+41 more)
 
 ### Community 39 - "columns.tsx"
 Cohesion: 0.03
@@ -999,8 +995,8 @@ Cohesion: 0.06
 Nodes (31): light, accent, accent-foreground, background, border, card, card-foreground, destructive (+23 more)
 
 ### Community 81 - "app.json"
-Cohesion: 0.08
-Nodes (37): assign(), changeStatus(), count, deleteSelected(), filters, finish(), from, held (+29 more)
+Cohesion: 0.09
+Nodes (30): count, filters, from, held, hidden, leads, notice, onRowSelectionChange() (+22 more)
 
 ### Community 82 - "data-table.tsx"
 Cohesion: 0.10
@@ -1132,7 +1128,7 @@ Nodes (49): CellEditor(), options, CollabMeta, columns, PriorityLabel(), statusD
 
 ### Community 122 - "date-range-picker.tsx"
 Cohesion: 0.06
-Nodes (74): FacetControl(), optionsFor(), FacetedFilterProps, ActiveFilterChips(), formatFilterLabel(), FilterOption, FilterStateShapeDataTableProps, ActiveFilter (+66 more)
+Nodes (77): FacetControl(), optionsFor(), FacetedFilterProps, ControlProps, first, last, ActiveFilterChips(), formatFilterLabel() (+69 more)
 
 ### Community 123 - "Route"
 Cohesion: 0.18
@@ -1151,8 +1147,8 @@ Cohesion: 0.07
 Nodes (47): columns, ScheduleMeta, Assignment, covered, CoveredShift, Day, days, draft (+39 more)
 
 ### Community 127 - "deployments-page.tsx"
-Cohesion: 0.10
-Nodes (24): emit, focusVisible(), Notice, onFocusIn(), onFocusOut(), props, undoButton, leads (+16 more)
+Cohesion: 0.11
+Nodes (23): emit, focusVisible(), Notice, onFocusIn(), onFocusOut(), props, undoButton, leads (+15 more)
 
 ### Community 128 - "server-combined-table-page.tsx"
 Cohesion: 0.05
@@ -1436,7 +1432,7 @@ Nodes (21): cssVars, dark, light, theme, info, success, warning, dependencies (+
 
 ### Community 198 - "toolbar-filter-table-page.tsx"
 Cohesion: 0.10
-Nodes (23): editableFields, FieldConfig, FieldType, Product, cellKey(), columns, commitEdit(), data (+15 more)
+Nodes (22): editableFields, FieldConfig, FieldType, Product, cellKey(), columns, commitEdit(), data (+14 more)
 
 ### Community 199 - "index.tsx"
 Cohesion: 0.07
@@ -1527,8 +1523,8 @@ Cohesion: 0.22
 Nodes (7): { animating, start, stop, bind }, { animating, start, stop, bind, onAnimationEnd }, { animating, start, stop, bind }, { animating, start, stop, bind }, { animating, start, stop, bind }, IconHandle, useIconAnimation()
 
 ### Community 222 - "DeleteButton.vue"
-Cohesion: 0.04
-Nodes (35): $lib/components/ui/icons/ArchiveIcon.svelte, $lib/components/ui/icons/ArrowsClockwiseIcon.svelte, $lib/components/ui/icons/BellRingingIcon.svelte, @lucide/svelte/icons/lock, ./AnimatedIconsTable.svelte, ./ArchiveButton.svelte, ./DeleteButton.svelte, granted (+27 more)
+Cohesion: 0.05
+Nodes (32): $lib/components/ui/icons/ArchiveIcon.svelte, $lib/components/ui/icons/ArrowsClockwiseIcon.svelte, $lib/components/ui/icons/BellRingingIcon.svelte, @lucide/svelte/icons/lock, ./AnimatedIconsTable.svelte, ./ArchiveButton.svelte, ./DeleteButton.svelte, ./LiveStatusTable.svelte (+24 more)
 
 ### Community 223 - "columns.ts"
 Cohesion: 0.25
@@ -1560,7 +1556,7 @@ Nodes (24): cssVars, dark, light, theme, info, success, tag, warning (+16 more)
 
 ### Community 230 - "filter-state-shape-page.tsx"
 Cohesion: 0.06
-Nodes (26): ComponentPreview(), readFramework(), ErrorStateTablePage(), files, steps, svelteDeps, svelteFiles, vueDeps (+18 more)
+Nodes (26): ComparisonTablePage(), files, steps, svelteDeps, svelteFiles, vueDeps, vueFiles, ComponentPreview() (+18 more)
 
 ### Community 231 - "grouped-table-page.tsx"
 Cohesion: 0.08
@@ -1647,8 +1643,8 @@ Cohesion: 0.47
 Nodes (4): columns, Task, data, initialData
 
 ### Community 252 - "TreeReorderDemo.vue"
-Cohesion: 0.25
-Nodes (7): ResizableTableDemo(), files, ResizableTablePage(), steps, svelteDeps, svelteFiles, Route
+Cohesion: 0.20
+Nodes (5): columns, Service, ServiceStatus, ./LiveStatusTable.svelte, ./columns
 
 ### Community 253 - "ResizableTableDemo.vue"
 Cohesion: 0.22
@@ -1839,8 +1835,8 @@ Cohesion: 0.13
 Nodes (31): Cell(), columns, DraftMeta, errorId(), Row, categories, Category, Expense (+23 more)
 
 ### Community 300 - "LogFields.vue"
-Cohesion: 0.14
-Nodes (7): ./BatchDetail.svelte, ./BatchDetail.svelte, ./columns, ./formulas, ./columns, ./formulas, @lucide/svelte/icons/wand-sparkles
+Cohesion: 0.31
+Nodes (9): assign(), changeStatus(), deleteSelected(), finish(), runAction(), statusLabel(), plural(), restore() (+1 more)
 
 ### Community 301 - "kpi-table-page.tsx"
 Cohesion: 0.22
@@ -1947,8 +1943,8 @@ Cohesion: 0.11
 Nodes (18): cssVars, dark, light, theme, success, warning, dependencies, description (+10 more)
 
 ### Community 327 - "columns.ts"
-Cohesion: 0.48
-Nodes (3): columns, Row, rows
+Cohesion: 0.19
+Nodes (9): columns, Row, rows, EditableCell(), EditField, EditMeta, Rules, TextEditor() (+1 more)
 
 ### Community 328 - "columns.ts"
 Cohesion: 0.28
@@ -1963,8 +1959,8 @@ Cohesion: 0.08
 Nodes (21): @lucide/svelte/icons/file, @lucide/svelte/icons/file-archive, @lucide/svelte/icons/file-image, @lucide/svelte/icons/file-spreadsheet, @lucide/svelte/icons/file-text, @lucide/svelte/icons/file-video, @lucide/svelte/icons/folder, @lucide/svelte/icons/folder-open (+13 more)
 
 ### Community 331 - "comparison-table-page.tsx"
-Cohesion: 0.09
-Nodes (19): ComparisonTablePage(), files, steps, svelteDeps, svelteFiles, vueDeps, vueFiles, CodeBlock() (+11 more)
+Cohesion: 0.04
+Nodes (41): CodeBlock(), CodeBlockHighlight, CodeBlockProps, ErrorStateTablePage(), files, steps, svelteDeps, svelteFiles (+33 more)
 
 ### Community 332 - "columns.ts"
 Cohesion: 0.11
@@ -2003,8 +1999,8 @@ Cohesion: 0.27
 Nodes (8): columns, Ticket, priorityStyle, StatusFilter, statusStyle, TicketMeta, TicketRow, View
 
 ### Community 341 - "./HeatmapTable.svelte"
-Cohesion: 0.12
-Nodes (12): @lucide/svelte/icons/chevron-down, ./BulkActionsBar.svelte, from, columns, date, Lead, @lucide/svelte/icons/trash-2, @lucide/svelte/icons/user-round (+4 more)
+Cohesion: 0.07
+Nodes (22): @lucide/svelte/icons/chevron-down, @lucide/svelte/icons/send-horizontal, ./BulkActionsBar.svelte, from, columns, date, Lead, ./PriorityLabel.svelte (+14 more)
 
 ### Community 342 - "use-logs-table.ts"
 Cohesion: 0.04
@@ -2128,7 +2124,7 @@ Nodes (17): columns, Task, categoryFilter, columnFilters, dueDateFilter, FilterO
 
 ### Community 402 - "index.tsx"
 Cohesion: 0.13
-Nodes (24): ActiveFilterChips(), ActiveFilterChipsProps, DateRangeFilter(), FilterConditionEditorProps, conditionFilterFn(), evaluateOperator(), FilterConditionValue, FilterConditionPill() (+16 more)
+Nodes (24): ActiveFilterChips(), ActiveFilterChipsProps, FilterConditionEditor(), FilterConditionEditorProps, conditionFilterFn(), evaluateOperator(), FilterConditionValue, FilterConditionPill() (+16 more)
 
 ### Community 403 - "ResizableTableDemo.vue"
 Cohesion: 0.33
@@ -2155,8 +2151,8 @@ Cohesion: 0.25
 Nodes (6): columns, statusStyle, User, DataTable(), DataTableProps, ServerFilterDemo()
 
 ### Community 409 - "ExportConfigTable.svelte"
-Cohesion: 0.19
-Nodes (10): @lucide/svelte/icons/send-horizontal, ./PriorityLabel.svelte, openId, pageIndex, total, ./columns, ./data, ./styles (+2 more)
+Cohesion: 0.29
+Nodes (6): ComparisonTablePage(), files, steps, svelteDeps, svelteFiles, Route
 
 ### Community 410 - "index.tsx"
 Cohesion: 0.10
@@ -2199,7 +2195,7 @@ Cohesion: 0.39
 Nodes (4): columns, dateFormat, Row, rows
 
 ### Community 420 - "reorder-table-page.tsx"
-Cohesion: 0.14
+Cohesion: 0.15
 Nodes (19): allLinks, BreadcrumbJsonLd(), DocsLayoutProps, VersionTwinLink(), allLinks, DocsPager(), PagerLink(), navGroups (+11 more)
 
 ### Community 421 - "index.tsx"
@@ -2280,7 +2276,7 @@ Nodes (19): change(), context(), distance(), expected(), formatValue(), inView()
 
 ### Community 442 - "use-logs-table.ts"
 Cohesion: 0.07
-Nodes (24): ConditionalFormattingTableDemo(), CodeBlockHighlight, CodeBlockProps, MasterDetailDemo(), files, MasterDetailPage(), steps, svelteDeps (+16 more)
+Nodes (23): ConditionalFormattingTableDemo(), files, FilterStateShapePage(), steps, svelteDeps, svelteFiles, files, Route (+15 more)
 
 ### Community 443 - "data.ts"
 Cohesion: 0.06
@@ -2343,8 +2339,8 @@ Cohesion: 0.36
 Nodes (6): levels, LogEntry, services, statusClasses, clearFilters(), isFiltered()
 
 ### Community 458 - "file-browser-table-page.tsx"
-Cohesion: 0.08
-Nodes (20): DocsLayout(), DeploymentsPage(), files, steps, svelteDeps, svelteFiles, files, KpiTablePage() (+12 more)
+Cohesion: 0.07
+Nodes (20): DocsLayout(), DeploymentsPage(), files, steps, svelteDeps, svelteFiles, files, ReorderableTablePage() (+12 more)
 
 ### Community 459 - "columns.ts"
 Cohesion: 0.28
@@ -2574,10 +2570,6 @@ Nodes (3): columns, Order, statusVariant
 Cohesion: 0.29
 Nodes (6): ExportConfigPage(), files, steps, svelteDeps, svelteFiles, Route
 
-### Community 517 - "SourceCell.svelte"
-Cohesion: 0.29
-Nodes (6): files, FilterStateShapePage(), steps, svelteDeps, svelteFiles, Route
-
 ### Community 520 - "type.ts"
 Cohesion: 0.50
 Nodes (3): ActiveFilter, DateRangeFilter, MultiSelectFilter
@@ -2607,16 +2599,12 @@ Cohesion: 0.25
 Nodes (7): FilterToolbarDemo(), files, FilterToolbarPage(), steps, svelteDeps, svelteFiles, Route
 
 ### Community 542 - "filter-toolbar-page.tsx"
-Cohesion: 0.33
-Nodes (5): columns, dateFormat, Row, rows, EditableCell()
+Cohesion: 0.17
+Nodes (10): columns, dateFormat, Row, rows, EditableCell(), EditField, EditMeta, Rules (+2 more)
 
 ### Community 543 - "./GroupedDataTable.svelte"
 Cohesion: 0.60
 Nodes (3): columns, User, data
-
-### Community 544 - "master-detail-page.tsx"
-Cohesion: 0.29
-Nodes (6): files, steps, svelteDeps, svelteFiles, ToolbarFilterTablePage(), Route
 
 ### Community 545 - "data-table.tsx"
 Cohesion: 0.20
@@ -2665,10 +2653,6 @@ Nodes (9): `grouped-table`, Hierarchy & structure, `master-detail-table`, `pivot
 ### Community 556 - "filter-state-shape-page.tsx"
 Cohesion: 0.22
 Nodes (8): files, FilterStateShapePage(), steps, svelteDeps, svelteFiles, vueDeps, vueFiles, Route
-
-### Community 557 - "transactions-table-page.tsx"
-Cohesion: 0.29
-Nodes (6): files, ReorderableTablePage(), steps, svelteDeps, svelteFiles, Route
 
 ### Community 558 - "LogsTable.vue"
 Cohesion: 0.53
@@ -2955,16 +2939,12 @@ Cohesion: 0.60
 Nodes (3): columns, Employee, data
 
 ### Community 648 - "columns.ts"
-Cohesion: 0.20
-Nodes (5): columns, Service, ServiceStatus, ./LiveStatusTable.svelte, ./columns
+Cohesion: 0.29
+Nodes (3): columns, Service, ServiceStatus
 
 ### Community 649 - "index.tsx"
 Cohesion: 0.39
 Nodes (7): context(), inView(), kindOf(), AnomalyTable(), FinanceAnomalyDemo(), finance, AnomalyInvestigationDemo()
-
-### Community 650 - "index.tsx"
-Cohesion: 0.33
-Nodes (5): columns, User, DataTable(), DataTableProps, ServerPaginationDemo()
 
 ## Knowledge Gaps
 - **5014 isolated node(s):** `config`, `preview`, `$schema`, `style`, `rsc` (+5009 more)
@@ -2974,9 +2954,9 @@ Nodes (5): columns, User, DataTable(), DataTableProps, ServerPaginationDemo()
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cn()` connect `index.tsx` to `table.tsx`, `data-table.tsx`, `cn`, `index.tsx`, `data-table.tsx`, `GEO / AI Search Analysis — shad-table.dev`, `popover.tsx`, `Technical SEO Deep Audit — shad-table.dev`, `columns.tsx`, `data-table.tsx`, `data-table.tsx`, `reorder-table-page.tsx`, `utils.ts`, `index.tsx`, `data-table.tsx`, `hero-table.tsx`, `index.tsx`, `filter-state-shape-page.tsx`, `index.tsx`, `filter-value-input.tsx`, `app.json`, `data-table.tsx`, `filter-condition-editor.tsx`, `utility-table-page.tsx`, `data-table.tsx`, `index.tsx`, `schema.md`, `router.tsx`, `pivot-table-page.tsx`, `live-status-table-page.tsx`, `column-pinning-table.tsx`, `column-pinning-table.tsx`, `tree-table-page.tsx`, `date-range-picker.tsx`, `Route`, `Route`, `utility-table-page.tsx`, `deployments-page.tsx`, `server-combined-table-page.tsx`, `data.ts`, `data-table.tsx`, `data-table.tsx`, `data-table.tsx`, `columns.tsx`, `editable-table.ts`, `index.tsx`, `index.tsx`, `heatmap-table.ts`, `data-table.tsx`, `columns.tsx`, `index.tsx`, `tree-select.ts`, `index.tsx`, `index.tsx`, `data-table.tsx`, `index.tsx`, `index.tsx`, `export-config-page.tsx`, `export-selected-page.tsx`, `toolbar-filter-table-page.tsx`, `toolbar-filter-table-page.tsx`, `async-actions-page.tsx`, `data-table.tsx`, `columns.tsx`, `grouped-table-page.tsx`, `index.tsx`, `HeatmapTable.vue`, `columns.ts`, `columns.ts`, `deployments-page.tsx`, `data.ts`, `index.tsx`, `tree-table-page.tsx`, `data.ts`, `columns.ts`, `TreeTableDemo.vue`, `UtilityTableDemo.vue`, `filter-state-shape-page.tsx`, `infinite-scroll-page.tsx`, `reorder-table-page.tsx`, `index.tsx`, `LogFields.vue`, `UtilityTableDemo.vue`, `index.tsx`, `AnimatedIconsTableDemo.vue`, `ResizableTableDemo.vue`, `index.tsx`, `index.tsx`, `preview-table.tsx`, `infinite-scroll-page.tsx`, `not-found.tsx`, `editable-table-page.tsx`, `filter-toolbar-page.tsx`, `columns.ts`, `comparison-table-page.tsx`, `InventoryTable.svelte`, `columns.ts`, `columns.ts`, `archive-icon.tsx`, `reorder-table-page.tsx`, `live-status-table-page.tsx`, `spreadsheet-page.tsx`, `columns.tsx`, `./PivotTable.svelte`, `use-logs-table.ts`, `columns.ts`, `UtilityTable.vue`, `columns.ts`, `LogsToolbar.vue`, `Foundations`, `ReviewCell.vue`, `deployments-page.tsx`, `use-logs-table.ts`?**
+- **Why does `cn()` connect `index.tsx` to `table.tsx`, `data-table.tsx`, `cn`, `index.tsx`, `data-table.tsx`, `GEO / AI Search Analysis — shad-table.dev`, `popover.tsx`, `Technical SEO Deep Audit — shad-table.dev`, `columns.tsx`, `data-table.tsx`, `data-table.tsx`, `reorder-table-page.tsx`, `utils.ts`, `index.tsx`, `data-table.tsx`, `hero-table.tsx`, `index.tsx`, `filter-state-shape-page.tsx`, `index.tsx`, `filter-value-input.tsx`, `app.json`, `data-table.tsx`, `filter-condition-editor.tsx`, `utility-table-page.tsx`, `data-table.tsx`, `index.tsx`, `schema.md`, `router.tsx`, `pivot-table-page.tsx`, `live-status-table-page.tsx`, `column-pinning-table.tsx`, `column-pinning-table.tsx`, `tree-table-page.tsx`, `date-range-picker.tsx`, `Route`, `Route`, `utility-table-page.tsx`, `deployments-page.tsx`, `server-combined-table-page.tsx`, `data.ts`, `data-table.tsx`, `data-table.tsx`, `data-table.tsx`, `columns.tsx`, `editable-table.ts`, `index.tsx`, `data-table.tsx`, `heatmap-table.ts`, `columns.tsx`, `index.tsx`, `tree-select.ts`, `index.tsx`, `index.tsx`, `data-table.tsx`, `index.tsx`, `index.tsx`, `export-config-page.tsx`, `export-selected-page.tsx`, `toolbar-filter-table-page.tsx`, `toolbar-filter-table-page.tsx`, `async-actions-page.tsx`, `data-table.tsx`, `columns.tsx`, `grouped-table-page.tsx`, `index.tsx`, `HeatmapTable.vue`, `columns.ts`, `columns.ts`, `deployments-page.tsx`, `data.ts`, `index.tsx`, `tree-table-page.tsx`, `data.ts`, `columns.ts`, `TreeTableDemo.vue`, `UtilityTableDemo.vue`, `filter-state-shape-page.tsx`, `infinite-scroll-page.tsx`, `reorder-table-page.tsx`, `index.tsx`, `LogFields.vue`, `UtilityTableDemo.vue`, `index.tsx`, `AnimatedIconsTableDemo.vue`, `ResizableTableDemo.vue`, `index.tsx`, `index.tsx`, `preview-table.tsx`, `infinite-scroll-page.tsx`, `not-found.tsx`, `editable-table-page.tsx`, `filter-toolbar-page.tsx`, `columns.ts`, `comparison-table-page.tsx`, `InventoryTable.svelte`, `columns.ts`, `columns.ts`, `archive-icon.tsx`, `reorder-table-page.tsx`, `live-status-table-page.tsx`, `spreadsheet-page.tsx`, `columns.tsx`, `./PivotTable.svelte`, `columns.ts`, `UtilityTable.vue`, `columns.ts`, `LogsToolbar.vue`, `Foundations`, `ReviewCell.vue`, `deployments-page.tsx`, `use-logs-table.ts`?**
   _High betweenness centrality (0.186) - this node is a cross-community bridge._
-- **Why does `$lib/utils.js` connect `DeleteButton.vue` to `sidebar.tsx`, `async-actions-page.tsx`, `columns.ts`, `Button.stories.ts`, `code-block.tsx`, `tree-reorder.ts`, `toolbar-filter-table-page.tsx`, `ExportConfigTable.svelte`, `code-block-highlight.tsx`, `columns.tsx`, `LogFields.vue`, `index.tsx`, `export-selected-page.tsx`, `./KpiTable.svelte`, `master-detail-page.tsx`, `reorder-table-page.tsx`, `data.ts`, `columns.ts`, `resizable-table-page.tsx`, `columns.ts`, `index.tsx`, `columns.ts`, `utility-table-page.tsx`, `data-table.tsx`, `action-buttons.tsx`, `./HeatmapTable.svelte`, `use-logs-table.ts`, `index.tsx`, `FilterStateShapeTableDemo.vue`, `./UtilityTable.svelte`, `filter-toolbar-page.tsx`, `index.tsx`, `MasterDetailTable.vue`, `UtilityTable.vue`, `live-status-table-page.tsx`, `SyncButton.vue`, `GroupedTableDemo.vue`?**
+- **Why does `$lib/utils.js` connect `DeleteButton.vue` to `sidebar.tsx`, `async-actions-page.tsx`, `Button.stories.ts`, `code-block.tsx`, `tree-reorder.ts`, `toolbar-filter-table-page.tsx`, `code-block-highlight.tsx`, `columns.tsx`, `index.tsx`, `export-selected-page.tsx`, `./KpiTable.svelte`, `master-detail-page.tsx`, `reorder-table-page.tsx`, `data.ts`, `columns.ts`, `resizable-table-page.tsx`, `columns.ts`, `index.tsx`, `columns.ts`, `utility-table-page.tsx`, `data-table.tsx`, `action-buttons.tsx`, `./HeatmapTable.svelte`, `use-logs-table.ts`, `index.tsx`, `FilterStateShapeTableDemo.vue`, `./UtilityTable.svelte`, `filter-toolbar-page.tsx`, `index.tsx`, `MasterDetailTable.vue`, `UtilityTable.vue`, `live-status-table-page.tsx`, `SyncButton.vue`, `GroupedTableDemo.vue`, `TreeReorderDemo.vue`?**
   _High betweenness centrality (0.161) - this node is a cross-community bridge._
 - **Why does `i()` connect `index.tsx` to `./KpiTable.svelte`, `data-table.tsx`, `preview-table.tsx`, `data-table.tsx`, `data-table.tsx`, `code-block.tsx`, `columns.tsx`, `index.tsx`, `index.tsx`, `columns.ts`, `index.tsx`?**
   _High betweenness centrality (0.152) - this node is a cross-community bridge._

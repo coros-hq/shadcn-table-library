@@ -13,9 +13,9 @@
 
 # ShadTable
 
-A collection of 55 copy-paste table components built on [shadcn/ui](https://ui.shadcn.com) and [TanStack Table](https://tanstack.com/table). Each one demonstrates a real-world table pattern: server-side data, trees, drag-and-drop, inline editing, spreadsheets, review queues, schedules, bulk actions, saved views, realtime collaboration, dashboards, and loading, empty and error states. Every example has a live demo, the full source, and a "How it works" walkthrough, and is installable on its own with the `shadcn` CLI.
+ShadTable is 55 table components for [shadcn/ui](https://ui.shadcn.com) and [TanStack Table](https://tanstack.com/table) v8 and v9: the hard ones, like server-side filtering, trees, pivots, spreadsheets, review queues and realtime editing. Each has a live demo, the full source and a "How it works" walkthrough, and installs on its own with `npx shadcn add`.
 
-There's also a [Table Builder](https://www.shad-table.dev/builder): add and name your own columns (or import them from a CSV or JSON sample), set filters, sorting and pagination, then copy the generated code.
+**Three ways in:** [browse the docs](https://www.shad-table.dev/), build one in the [Table Builder](https://www.shad-table.dev/builder) (add your columns or import them from a CSV or JSON sample, then copy the code), or let your agent pick one with the [agent skill](#use-with-ai-agents).
 
 Live docs: https://www.shad-table.dev/
 
@@ -76,8 +76,6 @@ The same toggle also offers **Svelte**: Svelte 5 ports of the same examples (eve
 - **Export / density variants**: Density & Export, Export Configuration, Export Selected Rows
 - **States**: Loading (skeleton rows, refetch dimming), Empty (first use, no results), Error (panel, stale-data banner, retry)
 - **Responsive**: Mobile Cards
-
-A page gets a **New** badge in the docs sidebar for 24 hours after it ships, and so does the group that contains it. Each nav entry records its `shipped` date in [`src/components/docs/nav-content.tsx`](./src/components/docs/nav-content.tsx), and the badge drops off on its own.
 
 ## Theming
 

@@ -40,7 +40,9 @@ TanStack Router's Vite plugin regenerates `src/routeTree.gen.ts` automatically i
 
 ### 4. Navigation
 
-Add an entry to `navGroups` in `src/components/docs/docs-layout.tsx`, in the group that best matches what the example demonstrates (SSR, Structure / Hierarchy, Interaction-heavy, Dashboard / Analytics-specific, Export / Density Variants — or a new group if it doesn't fit any of those).
+Add an entry to `navGroups` in `src/components/docs/nav-content.tsx`, in the group that best matches what the example demonstrates (SSR, Structure / Hierarchy, Interaction-heavy, Dashboard / Analytics-specific, Export / Density Variants — or a new group if it doesn't fit any of those).
+
+Set the entry's `shipped` date. The page gets a **New** badge in the docs sidebar for 24 hours after that date, and so does the group that contains it; the badge drops off on its own.
 
 ### 5. Registry entry
 
