@@ -76,8 +76,13 @@
     {
       "id": 15,
       "prompt": "Orders table where ops can change the status and the shipping date inline; each change saves to the API.",
-      "expected_output": "Component plan printed with the fit map: shipping date \u2192 Calendar + Popover date picker (DateField recipe from draft-rows-table), status \u2192 Select. calendar and popover installed with one npx shadcn@latest add call when missing; no <Input type=\"date\"> or other browser picker; both checks in adaptation.md Primitives come back clean.",
+      "expected_output": "Component plan printed with the fit map: shipping date → Calendar + Popover date picker (DateField recipe from draft-rows-table), status → Select. calendar and popover installed with one npx shadcn@latest add call when missing; no <Input type=\"date\"> or other browser picker; both checks in adaptation.md Primitives come back clean.",
       "files": []
+    },
+    {
+      "id": 16,
+      "prompt": "Next.js app router. Add a page where managers edit each role's permissions per resource and save them. Make it work on the first try: I want to click checkboxes, switch roles and save.",
+      "expected_output": "Primary permissions-matrix-table. The wrapper's state (selected role, grants, saved snapshot, dirty/reset/save) is kept in a 'use client' component, not lost when index.tsx is replaced; page.tsx only loads data. Interaction map printed; every checkbox, role switch, reset and save has a handler that updates state, and save calls a real API or server action (or updates local state with the missing endpoint named). No () => {}, console.log or TODO handlers; verify clicks each control and confirms the visible change."
     }
   ]
 }

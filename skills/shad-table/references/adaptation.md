@@ -10,7 +10,7 @@ Every block follows the same file roles, so adapting is the same walk each time:
 | `columns.tsx`                                                                       | `ColumnDef[]`: accessors, headers, cell renderers, status → token maps, formatters | rewrite per field of the user's type; keep the block's cell styles as the pattern                                    |
 | `data-table.tsx`                                                                    | `useReactTable` / `useTable` setup, state, row models, markup                      | keep; change props to the user's type, add/remove state and row models for kept/dropped features                     |
 | `*.ts` helpers (`rules.ts`, `selection.ts`, `views.ts`, `formulas.ts`, `queue.ts`…) | pure logic for the block's feature                                                 | keep; retarget field names; swap simulated I/O (timers, `localStorage`, fake latency) for the app's real calls       |
-| `index.tsx`, `*-demo.tsx`, `*-page.tsx`                                             | demo wrapper feeding mock data                                                     | delete; render `DataTable` from the user's page with real data                                                       |
+| `index.tsx`, `*-demo.tsx`, `*-page.tsx`                                             | demo wrapper: mock data **and the state and handlers that make the table interactive** (`useState` for rows, selection, open row, drafts; `onDataChange`, `onSave`, `onReply`…) | turn it into the user's usage site: swap the mock for the real source, keep every piece of state and every handler, point each handler at the app's real mutation. Never delete it before its state has moved |
 | `features.ts` (v9 only)                                                             | TanStack Table v9 feature + row-model registration                                 | trim to the features the table keeps                                                                                 |
 
 ## Walk
@@ -21,13 +21,41 @@ Every block follows the same file roles, so adapting is the same walk each time:
    - server: copy `server-combined-table`'s approach: `manualPagination`, `manualSorting`, `manualFiltering`, `rowCount` from the API, table state lifted to the URL or the app's router, one fetch per state change. Its TanStack Start route loader is one implementation; use the app's router/fetch layer instead.
    - query: follow `query-mutations-table`'s `api.ts` + hooks with the app's real endpoints and query keys.
    - live: replace timers/simulators (`setInterval`, `presence.ts`, `queue.ts` ticks) with the app's socket, SSE or polling.
-3. **Columns.** One column per field the user's task needs, in task order: identifier first, the decision-making fields next, actions last. Reuse the block's cell recipes (stacked text, badge, progress, sparkline, currency/date `Intl` formatters). Set `enableSorting` / `enableHiding` / filter fns per column deliberately.
-4. **Statuses.** Map each of the user's states to `success | warning | info | destructive | tag | muted` tokens (`bg-success/10 text-success`), or to the app's own semantic colours when it names them differently. When the app already defines these variables, keep the app's values.
-5. **Trim.** Delete each `dropped` feature in full: its state, toolbar control, column, helper file and unused imports. Then delete unused shadcn primitives from the install only if nothing else uses them.
-6. **Gaps.** Build each gap in the block's own idiom: state in the table hook, controls in the toolbar, logic in a pure helper file.
-7. **Primitives.** Every control is an app UI component, never raw HTML. Follow [Primitives](#primitives) below, for the block's own markup as much as for code you write.
-8. **Look.** Apply the style card through [`design-match.md`](design-match.md) step 5: map each role the block uses (main action, selection, links, surfaces, row states, status) to the token the app's screens use, then match density, header style, radius and type.
-9. **Copy.** Rewrite labels, placeholders, empty/error text and action names for the user's domain.
+3. **Wire.** Follow [Wiring](#wiring) below. A table that renders but ignores clicks is the most common failure of an adaptation; wire before restyling.
+4. **Columns.** One column per field the user's task needs, in task order: identifier first, the decision-making fields next, actions last. Reuse the block's cell recipes (stacked text, badge, progress, sparkline, currency/date `Intl` formatters). Set `enableSorting` / `enableHiding` / filter fns per column deliberately.
+5. **Statuses.** Map each of the user's states to `success | warning | info | destructive | tag | muted` tokens (`bg-success/10 text-success`), or to the app's own semantic colours when it names them differently. When the app already defines these variables, keep the app's values.
+6. **Trim.** Delete each `dropped` feature in full: its state, toolbar control, column, helper file and unused imports. Then delete unused shadcn primitives from the install only if nothing else uses them.
+7. **Gaps.** Build each gap in the block's own idiom: state in the table hook, controls in the toolbar, logic in a pure helper file.
+8. **Primitives.** Every control is an app UI component, never raw HTML. Follow [Primitives](#primitives) below, for the block's own markup as much as for code you write.
+9. **Look.** Apply the style card through [`design-match.md`](design-match.md) step 5: map each role the block uses (main action, selection, links, surfaces, row states, status) to the token the app's screens use, then match density, header style, radius and type.
+10. **Copy.** Rewrite labels, placeholders, empty/error text and action names for the user's domain.
+
+## Wiring
+
+Every control the user can click, type in or drag must change something they can see. In the blocks, the state behind those changes often lives in the demo wrapper (`index.tsx`), not in `data-table.tsx`: `editable-table` keeps rows in `useState` and hands `setData` to `onDataChange`; `permissions-matrix-table` keeps the selected role, the grants and save/reset in its wrapper. Rendering `DataTable` with only a `data` prop drops all of that, and the table goes dead.
+
+1. **Inventory.** Read the wrapper and `data-table.tsx` and list every interactive element: each `on*` prop the table takes, each `onClick` / `onSelect` / `onCheckedChange` / `onValueChange` / `onSubmit`, and each control in the component plan, the gaps included.
+2. **Own the state.** Rows the user can change live in state the usage site owns: `useState` seeded from the real data (client), or the query cache with mutations (query/server). A constant or a server-fetched prop with no setter makes every edit a no-op.
+3. **Connect each handler** to a state update, and to the app's real mutation when the change must persist (API call, server action, query mutation with invalidation or optimistic update). Pass every callback prop the table declares, optional ones too (`onCreate`, `onRetry`, `onPrevious`/`onNext`).
+4. **No stubs.** No `() => {}`, `console.log`, `// TODO` handlers, no `DropdownMenuItem` / `Button` / `CommandItem` without a handler, no `disabled` added to hide an unwired action. When the app has no endpoint for an action yet, update local state so the UI still responds, and name the missing endpoint in the report.
+5. **Client boundary.** In Next.js App Router (or any RSC setup), the file that holds the state and handlers starts with `'use client'`; a server `page.tsx` only loads data and passes it in. Server actions passed as props are fine.
+
+Print the **interaction map** with the fit map, and keep it up to date as gaps are built:
+
+```
+control                 handler                 effect
+status cell (Select)    onValueChange           setRows + PATCH /orders/:id
+row menu → Delete       onSelect → confirm      AlertDialog → DELETE, remove row
+role tabs               onValueChange           setRoleId, matrix re-renders
+Save                    onClick                 PUT /roles/:id/grants, reset dirty state
+```
+
+Done when every row of the map has a handler and a visible effect, and both find nothing you haven't named in the report:
+
+```bash
+grep -rnE "on[A-Z][A-Za-z]*=\{\s*\(\)\s*=>\s*(\{\s*\}|null|undefined)\s*\}|console\.log|TODO|FIXME" <table folder> <usage site>
+grep -rnE "<(DropdownMenuItem|CommandItem)\b[^>]*/?>" <table folder> <usage site> | grep -vE "onSelect|asChild"
+```
 
 ## Primitives
 

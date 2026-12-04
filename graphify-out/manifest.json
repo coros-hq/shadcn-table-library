@@ -10435,8 +10435,8 @@
     "semantic_hash": ""
   },
   "skills/shad-table/evals/evals.json": {
-    "mtime": 1796137380.4440565,
-    "ast_hash": "5586acf81b131f9145721f300805754d",
+    "mtime": 1796374688.5290668,
+    "ast_hash": "9fd19375f107dcc9805d0e06264dd89e",
     "semantic_hash": ""
   },
   "skills/shad-table/references/catalog.json": {
@@ -10450,13 +10450,13 @@
     "semantic_hash": ""
   },
   "skills/shad-table/SKILL.md": {
-    "mtime": 1796211274.6734061,
-    "ast_hash": "1b91055bc212687fac446f1b6aac7421",
+    "mtime": 1796374679.7963612,
+    "ast_hash": "89ebf186e1c414d3fc860c05c1032c70",
     "semantic_hash": ""
   },
   "skills/shad-table/references/adaptation.md": {
-    "mtime": 1796137372.5376413,
-    "ast_hash": "177fb5299a54baecc9d2c18f32dc155e",
+    "mtime": 1796374679.795867,
+    "ast_hash": "ca3e56b38df367d74a00fde8154041af",
     "semantic_hash": ""
   },
   "skills/shad-table/references/catalog.md": {

@@ -38,11 +38,11 @@ const steps = [
   },
   {
     title: 'Adapt it',
-    body: 'Every block has the same file roles, so the agent edits in a fixed order: your type, your data source (client, server, TanStack Query or live), columns from your fields, every colour mapped to the role your app’s screens actually use (not just what the token is called), unused features deleted, gaps built in the block’s own style, and copy rewritten for your domain. No demo data is left.',
+    body: 'Every block has the same file roles, so the agent edits in a fixed order: your type, your data source (client, server, TanStack Query or live), every control wired to a real handler that updates state or calls your API, columns from your fields, every colour mapped to the role your app’s screens actually use (not just what the token is called), unused features deleted, gaps built in the block’s own style, and copy rewritten for your domain. No demo data is left.',
   },
   {
     title: 'Check it',
-    body: 'It runs your typecheck and lint, tries each interaction from the card, measures every colour the table paints against your app’s own screens, and covers empty, loading and error states for async data. Then it reports the fit map and what changed.',
+    body: 'It runs your typecheck and lint, clicks every control and confirms something visibly changes, measures every colour the table paints against your app’s own screens, and covers empty, loading and error states for async data. Then it reports the fit map and what changed.',
   },
 ]
 

@@ -37,7 +37,7 @@ gaps:     card requirements no block covers → build by hand
 dropped:  block features the user doesn't need → delete in step 4
 ```
 
-Add a **component plan**: every control the table needs, the shadcn component for its interaction, and whether `components/ui/` has it ([`adaptation.md`](references/adaptation.md#primitives)). Done when every card interaction maps to primary, an add-on, or a gap, and every control has a component. When the user is present and two blocks fit about equally, show both with the one-line difference and let them choose; otherwise pick and say why.
+Add a **component plan**: every control the table needs, the shadcn component for its interaction, and whether `components/ui/` has it ([`adaptation.md`](references/adaptation.md#primitives)). Add an **interaction map**: every control, its handler, and the state or API change it causes ([`adaptation.md`](references/adaptation.md#wiring)). Done when every card interaction maps to primary, an add-on, or a gap, and every control has a component. When the user is present and two blocks fit about equally, show both with the one-line difference and let them choose; otherwise pick and say why.
 
 ## 3. Install
 
@@ -62,9 +62,10 @@ Follow [`references/adaptation.md`](references/adaptation.md). Done when:
 - every `gap` is built, matching the block's own patterns;
 - every control is the shadcn component the plan chose for its interaction, installed if it was missing; no native controls and no browser pickers (`type="date"`, `"time"`, `"color"`) are left except ones named in the report;
 - every colour, surface and density in the table matches a style-card line, with conflicts resolved as design-match.md says (no hard-coded hues);
-- the demo wrapper (`index.tsx` / page) is replaced by the user's own usage site;
+- the demo wrapper (`index.tsx` / page) is replaced by the user's own usage site, which keeps the wrapper's state and handlers ([Wiring](references/adaptation.md#wiring));
+- every control does something: each row of the interaction map has a real handler that updates state and, when the change must persist, calls the app's API; no `() => {}`, `console.log` or `TODO` handlers, and no callback prop left unpassed;
 - if a `<name>.stories.tsx` was installed, it renders the adapted table with realistic fixture rows of the user's type instead of the removed demo export, and Storybook still builds.
 
 ## 5. Verify
 
-Run the app's typecheck and lint. Render the table and exercise each card interaction once, plus empty, loading and error states when the data is async. Then run the palette check from design-match.md step 6 until it reports no unexplained colour. A screenshot that looks close is not a pass. Report the fit map, the style card with how each conflict was resolved, the palette check result, what was adapted, and any gap built by hand.
+Run the app's typecheck and lint. Render the table and click through the interaction map: for each control, act on it once and confirm the visible change (the cell value updates, the menu opens, the row disappears, the dialog closes, the request fires). Use a browser tool (Playwright or similar) when one is available; otherwise trace each handler in code to its state setter or mutation. A control that renders but changes nothing is a failure: fix it before reporting. Then check empty, loading and error states when the data is async. Then run the palette check from design-match.md step 6 until it reports no unexplained colour. A screenshot that looks close is not a pass. Report the fit map, the interaction map with how each control was checked, the style card with how each conflict was resolved, the palette check result, what was adapted, and any gap built by hand.
