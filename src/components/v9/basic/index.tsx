@@ -17,7 +17,7 @@ const statusOptions = [
   { label: 'Pending', value: 'pending' },
 ]
 
-const data: User[] = [
+export const data: User[] = [
   {
     id: 1,
     name: 'Ava Thompson',

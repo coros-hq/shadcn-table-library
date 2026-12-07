@@ -37,13 +37,13 @@
       "docs": "https://www.shad-table.dev/data-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/data-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/data-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/data-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/data-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/basic",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/basic",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/basic",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/basic"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/basic",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/basic"
       },
       "files": [
         "columns.tsx",
@@ -82,13 +82,13 @@
       "docs": "https://www.shad-table.dev/server-table",
       "docsV9": "https://www.shad-table.dev/v9/server-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/server-pagination-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/server-pagination-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/server-pagination-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/server-pagination-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/ssr/pagination-example",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/ssr/pagination-example",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/ssr/pagination-example",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/ssr/pagination-example"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/ssr/pagination-example",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/ssr/pagination-example"
       },
       "files": [
         "data.ts",
@@ -128,13 +128,13 @@
       "docs": "https://www.shad-table.dev/server-filter",
       "docsV9": "https://www.shad-table.dev/v9/server-filter",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/server-filter-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/server-filter-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/server-filter-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/server-filter-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/ssr/filter-example",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/ssr/filter-example",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/ssr/filter-example",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/ssr/filter-example"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/ssr/filter-example",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/ssr/filter-example"
       },
       "files": [
         "data.ts",
@@ -178,13 +178,13 @@
       "docs": "https://www.shad-table.dev/server-combined-table",
       "docsV9": "https://www.shad-table.dev/v9/server-combined-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/server-combined-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/server-combined-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/server-combined-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/server-combined-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/ssr/combined-example",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/ssr/combined-example",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/ssr/combined-example",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/ssr/combined-example"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/ssr/combined-example",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/ssr/combined-example"
       },
       "files": [
         "data.ts",
@@ -226,13 +226,13 @@
       "docs": "https://www.shad-table.dev/deployments-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/deployments-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/deployments-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/deployments-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/deployments-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/deployments",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/deployments",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/deployments",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/deployments"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/deployments",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/deployments"
       },
       "files": [
         "data.ts",
@@ -278,13 +278,13 @@
       "docs": "https://www.shad-table.dev/logs-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/logs-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/logs-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/logs-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/logs-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/logs",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/logs",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/logs",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/logs"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/logs",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/logs"
       },
       "files": [
         "data.ts",
@@ -334,13 +334,13 @@
       "docs": "https://www.shad-table.dev/logs-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/logs-table-side-panel.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/logs-table-side-panel-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/logs-table-side-panel.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/logs-table-side-panel-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/logs",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/logs",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/logs",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/logs"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/logs",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/logs"
       },
       "files": [
         "data.ts",
@@ -389,13 +389,13 @@
       "docs": "https://www.shad-table.dev/tree-table",
       "docsV9": "https://www.shad-table.dev/v9/tree-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/tree-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/tree-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/tree",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/tree",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/tree",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/tree"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/tree",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/tree"
       },
       "files": [
         "columns.tsx",
@@ -431,13 +431,13 @@
       "docs": "https://www.shad-table.dev/tree-table",
       "docsV9": "https://www.shad-table.dev/v9/tree-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-variants.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-variants-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/tree-table-variants.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/tree-table-variants-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/tree/variants",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/tree/variants",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/tree/variants",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/tree/variants"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/tree/variants",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/tree/variants"
       },
       "files": [
         "data.ts",
@@ -473,13 +473,13 @@
       "docs": "https://www.shad-table.dev/tree-table",
       "docsV9": "https://www.shad-table.dev/v9/tree-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-detail-card.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-detail-card-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/tree-table-detail-card.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/tree-table-detail-card-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/tree/detail",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/tree/detail",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/tree/detail",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/tree/detail"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/tree/detail",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/tree/detail"
       },
       "files": [
         "data.ts",
@@ -517,13 +517,13 @@
       "docs": "https://www.shad-table.dev/tree-select",
       "docsV9": "https://www.shad-table.dev/v9/tree-select",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-selection.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-selection-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/tree-table-selection.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/tree-table-selection-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/tree-select",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/tree-select",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/tree-select",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/tree-select"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/tree-select",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/tree-select"
       },
       "files": [
         "columns.tsx",
@@ -556,13 +556,13 @@
       "docs": "https://www.shad-table.dev/tree-reorder",
       "docsV9": "https://www.shad-table.dev/v9/tree-reorder",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-reorder.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/tree-table-reorder-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/tree-table-reorder.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/tree-table-reorder-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/tree-reorder",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/tree-reorder",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/tree-reorder",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/tree-reorder"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/tree-reorder",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/tree-reorder"
       },
       "files": [
         "columns.tsx",
@@ -597,13 +597,13 @@
       "docs": "https://www.shad-table.dev/reorder-table",
       "docsV9": "https://www.shad-table.dev/v9/reorder-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/reorderable-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/reorderable-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/reorderable-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/reorderable-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/reorder",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/reorder",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/reorder",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/reorder"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/reorder",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/reorder"
       },
       "files": [
         "columns.tsx",
@@ -643,13 +643,13 @@
       "docs": "https://www.shad-table.dev/resizable-table",
       "docsV9": "https://www.shad-table.dev/v9/resizable-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/resizable-reorderable-columns-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/resizable-reorderable-columns-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/resizable-reorderable-columns-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/resizable-reorderable-columns-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/resizable-reorder",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/resizable-reorder",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/resizable-reorder",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/resizable-reorder"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/resizable-reorder",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/resizable-reorder"
       },
       "files": [
         "columns.tsx",
@@ -688,13 +688,13 @@
       "docs": "https://www.shad-table.dev/column-pinning-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/column-pinning-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/column-pinning-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/column-pinning-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/column-pinning-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/column-pinning",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/column-pinning",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/column-pinning",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/column-pinning"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/column-pinning",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/column-pinning"
       },
       "files": [
         "columns.tsx",
@@ -729,13 +729,13 @@
       "docs": "https://www.shad-table.dev/grouped-table",
       "docsV9": "https://www.shad-table.dev/v9/grouped-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/grouped-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/grouped-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/grouped-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/grouped-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/grouped",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/grouped",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/grouped",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/grouped"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/grouped",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/grouped"
       },
       "files": [
         "columns.tsx",
@@ -769,13 +769,13 @@
       "docs": "https://www.shad-table.dev/pivot-table",
       "docsV9": "https://www.shad-table.dev/v9/pivot-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/pivot-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/pivot-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/pivot-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/pivot-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/pivot",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/pivot",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/pivot",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/pivot"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/pivot",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/pivot"
       },
       "files": [
         "pivot.ts",
@@ -807,13 +807,13 @@
       "docs": "https://www.shad-table.dev/master-detail",
       "docsV9": "https://www.shad-table.dev/v9/master-detail",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/master-detail-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/master-detail-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/master-detail-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/master-detail-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/master-detail",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/master-detail",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/master-detail",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/master-detail"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/master-detail",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/master-detail"
       },
       "files": [
         "columns.tsx",
@@ -847,13 +847,13 @@
       "docs": "https://www.shad-table.dev/editable-table",
       "docsV9": "https://www.shad-table.dev/v9/editable-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/editable-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/editable-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/editable-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/editable-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/editable",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/editable",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/editable",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/editable"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/editable",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/editable"
       },
       "files": [
         "columns.tsx",
@@ -887,13 +887,13 @@
       "docs": "https://www.shad-table.dev/animated-icons-table",
       "docsV9": "https://www.shad-table.dev/v9/animated-icons-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/animated-icons-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/animated-icons-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/animated-icons-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/animated-icons-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/animated-icons",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/animated-icons",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/animated-icons",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/animated-icons"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/animated-icons",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/animated-icons"
       },
       "files": [
         "animated-icon.ts",
@@ -936,13 +936,13 @@
       "docs": "https://www.shad-table.dev/async-actions-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/async-actions-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/async-actions-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/async-actions-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/async-actions-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/async-actions",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/async-actions",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/async-actions",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/async-actions"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/async-actions",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/async-actions"
       },
       "files": [
         "animated-icon.ts",
@@ -983,13 +983,13 @@
       "docs": "https://www.shad-table.dev/infinite-scroll-table",
       "docsV9": "https://www.shad-table.dev/v9/infinite-scroll-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/infinite-scroll-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/infinite-scroll-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/infinite-scroll-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/infinite-scroll-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/infinite-scroll",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/infinite-scroll",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/infinite-scroll",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/infinite-scroll"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/infinite-scroll",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/infinite-scroll"
       },
       "files": [
         "data.ts",
@@ -1030,13 +1030,13 @@
       "docs": "https://www.shad-table.dev/spreadsheet-table",
       "docsV9": "https://www.shad-table.dev/v9/spreadsheet-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/spreadsheet-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/spreadsheet-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/spreadsheet-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/spreadsheet-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/spreadsheet",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/spreadsheet",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/spreadsheet",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/spreadsheet"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/spreadsheet",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/spreadsheet"
       },
       "files": [
         "formula.ts",
@@ -1071,13 +1071,13 @@
       "docs": "https://www.shad-table.dev/live-status-table",
       "docsV9": "https://www.shad-table.dev/v9/live-status-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/live-status-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/live-status-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/live-status-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/live-status-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/live-status",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/live-status",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/live-status",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/live-status"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/live-status",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/live-status"
       },
       "files": [
         "status-indicator.tsx",
@@ -1111,13 +1111,13 @@
       "docs": "https://www.shad-table.dev/kpi-table",
       "docsV9": "https://www.shad-table.dev/v9/kpi-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/kpi-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/kpi-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/kpi-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/kpi-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/kpi",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/kpi",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/kpi",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/kpi"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/kpi",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/kpi"
       },
       "files": [
         "kpi.ts",
@@ -1150,13 +1150,13 @@
       "docs": "https://www.shad-table.dev/comparison-table",
       "docsV9": "https://www.shad-table.dev/v9/comparison-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/comparison-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/comparison-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/comparison-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/comparison-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/comparison",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/comparison",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/comparison",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/comparison"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/comparison",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/comparison"
       },
       "files": [
         "comparison.ts",
@@ -1191,13 +1191,13 @@
       "docs": "https://www.shad-table.dev/heatmap-table",
       "docsV9": "https://www.shad-table.dev/v9/heatmap-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/heatmap-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/heatmap-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/heatmap-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/heatmap-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/heatmap",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/heatmap",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/heatmap",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/heatmap"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/heatmap",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/heatmap"
       },
       "files": [
         "heatmap.ts",
@@ -1231,13 +1231,13 @@
       "docs": "https://www.shad-table.dev/conditional-formatting-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/conditional-formatting-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/conditional-formatting-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/conditional-formatting-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/conditional-formatting-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/conditional-formatting",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/conditional-formatting",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/conditional-formatting",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/conditional-formatting"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/conditional-formatting",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/conditional-formatting"
       },
       "files": [
         "rules.ts",
@@ -1274,13 +1274,13 @@
       "docs": "https://www.shad-table.dev/production-dashboard-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/production-dashboard-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/production-dashboard-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/production-dashboard-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/production-dashboard-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/production-dashboard",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/production-dashboard",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/production-dashboard",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/production-dashboard"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/production-dashboard",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/production-dashboard"
       },
       "files": [
         "rules.ts",
@@ -1322,13 +1322,13 @@
       "docs": "https://www.shad-table.dev/crm-employees-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/crm-employees-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/crm-employees-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/crm-employees-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/crm-employees-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/crm-employees",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/crm-employees",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/crm-employees",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/crm-employees"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/crm-employees",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/crm-employees"
       },
       "files": [
         "data.ts",
@@ -1371,13 +1371,13 @@
       "docs": "https://www.shad-table.dev/crm-employees-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/crm-employees-multi-select-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/crm-employees-multi-select-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/crm-employees-multi-select-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/crm-employees-multi-select-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/crm-employees-multi",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/crm-employees-multi",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/crm-employees-multi",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/crm-employees-multi"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/crm-employees-multi",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/crm-employees-multi"
       },
       "files": [
         "data.ts",
@@ -1420,13 +1420,13 @@
       "docs": "https://www.shad-table.dev/loading-state-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/loading-state-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/loading-state-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/loading-state-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/loading-state-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/loading-state",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/loading-state",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/loading-state",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/loading-state"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/loading-state",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/loading-state"
       },
       "files": [
         "data.ts",
@@ -1463,13 +1463,13 @@
       "docs": "https://www.shad-table.dev/empty-state-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/empty-state-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/empty-state-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/empty-state-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/empty-state-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/empty-state",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/empty-state",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/empty-state",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/empty-state"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/empty-state",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/empty-state"
       },
       "files": [
         "data.ts",
@@ -1508,13 +1508,13 @@
       "docs": "https://www.shad-table.dev/error-state-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/error-state-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/error-state-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/error-state-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/error-state-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/error-state",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/error-state",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/error-state",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/error-state"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/error-state",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/error-state"
       },
       "files": [
         "data.ts",
@@ -1552,13 +1552,13 @@
       "docs": "https://www.shad-table.dev/inventory-allocation-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/inventory-allocation-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/inventory-allocation-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/inventory-allocation-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/inventory-allocation-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/inventory-allocation",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/inventory-allocation",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/inventory-allocation",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/inventory-allocation"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/inventory-allocation",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/inventory-allocation"
       },
       "files": [
         "formulas.ts",
@@ -1597,13 +1597,13 @@
       "docs": "https://www.shad-table.dev/permissions-matrix-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/permissions-matrix-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/permissions-matrix-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/permissions-matrix-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/permissions-matrix-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/permissions-matrix",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/permissions-matrix",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/permissions-matrix",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/permissions-matrix"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/permissions-matrix",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/permissions-matrix"
       },
       "files": [
         "data.ts",
@@ -1643,13 +1643,13 @@
       "docs": "https://www.shad-table.dev/csv-import-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/csv-import-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/csv-import-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/csv-import-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/csv-import-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/csv-import",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/csv-import",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/csv-import",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/csv-import"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/csv-import",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/csv-import"
       },
       "files": [
         "schema.ts",
@@ -1695,13 +1695,13 @@
       "docs": "https://www.shad-table.dev/change-review-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/change-review-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/change-review-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/change-review-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/change-review-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/change-review",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/change-review",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/change-review",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/change-review"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/change-review",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/change-review"
       },
       "files": [
         "data.ts",
@@ -1743,13 +1743,13 @@
       "docs": "https://www.shad-table.dev/job-queue-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/job-queue-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/job-queue-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/job-queue-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/job-queue-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/job-queue",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/job-queue",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/job-queue",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/job-queue"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/job-queue",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/job-queue"
       },
       "files": [
         "data.ts",
@@ -1787,10 +1787,10 @@
       "docs": "https://www.shad-table.dev/realtime-collab-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/realtime-collab-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/realtime-collab-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/realtime-collab-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/realtime-collab-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/realtime-collab",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/realtime-collab",
       "ports": {
         "vue": null,
         "svelte": null
@@ -1836,13 +1836,13 @@
       "docs": "https://www.shad-table.dev/schedule-matrix-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/schedule-matrix-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/schedule-matrix-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/schedule-matrix-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/schedule-matrix-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/schedule-matrix",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/schedule-matrix",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/schedule-matrix",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/schedule-matrix"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/schedule-matrix",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/schedule-matrix"
       },
       "files": [
         "data.ts",
@@ -1882,13 +1882,13 @@
       "docs": "https://www.shad-table.dev/draft-rows-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/draft-rows-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/draft-rows-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/draft-rows-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/draft-rows-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/draft-rows",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/draft-rows",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/draft-rows",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/draft-rows"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/draft-rows",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/draft-rows"
       },
       "files": [
         "data.ts",
@@ -1930,13 +1930,13 @@
       "docs": "https://www.shad-table.dev/file-browser-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/file-browser-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/file-browser-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/file-browser-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/file-browser-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/file-browser",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/file-browser",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/file-browser",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/file-browser"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/file-browser",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/file-browser"
       },
       "files": [
         "data.ts",
@@ -1980,13 +1980,13 @@
       "docs": "https://www.shad-table.dev/split-detail-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/split-detail-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/split-detail-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/split-detail-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/split-detail-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/split-detail",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/split-detail",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/split-detail",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/split-detail"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/split-detail",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/split-detail"
       },
       "files": [
         "data.ts",
@@ -2030,13 +2030,13 @@
       "docs": "https://www.shad-table.dev/saved-views-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/saved-views-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/saved-views-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/saved-views-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/saved-views-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/saved-views",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/saved-views",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/saved-views",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/saved-views"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/saved-views",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/saved-views"
       },
       "files": [
         "data.ts",
@@ -2079,13 +2079,13 @@
       "docs": "https://www.shad-table.dev/query-mutations-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/query-mutations-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/query-mutations-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/query-mutations-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/query-mutations-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/query-mutations",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/query-mutations",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/query-mutations",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/query-mutations"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/query-mutations",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/query-mutations"
       },
       "files": [
         "data.ts",
@@ -2131,13 +2131,13 @@
       "docs": "https://www.shad-table.dev/bulk-actions-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/bulk-actions-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/bulk-actions-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/bulk-actions-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/bulk-actions-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/bulk-actions",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/bulk-actions",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/bulk-actions",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/bulk-actions"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/bulk-actions",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/bulk-actions"
       },
       "files": [
         "data.ts",
@@ -2180,13 +2180,13 @@
       "docs": "https://www.shad-table.dev/transactions-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/transactions-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/transactions-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/transactions-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/transactions-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/transactions",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/transactions",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/transactions",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/transactions"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/transactions",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/transactions"
       },
       "files": [
         "data.ts",
@@ -2225,13 +2225,13 @@
       "docs": "https://www.shad-table.dev/cohort-retention-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/cohort-retention-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/cohort-retention-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/cohort-retention-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/cohort-retention-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/cohort-retention",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/cohort-retention",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/cohort-retention",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/cohort-retention"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/cohort-retention",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/cohort-retention"
       },
       "files": [
         "data.ts",
@@ -2270,13 +2270,13 @@
       "docs": "https://www.shad-table.dev/anomaly-investigation-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/anomaly-investigation-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/anomaly-investigation-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/anomaly-investigation-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/anomaly-investigation-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/anomaly-investigation",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/anomaly-investigation",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/anomaly-investigation",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/anomaly-investigation"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/anomaly-investigation",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/anomaly-investigation"
       },
       "files": [
         "data.ts",
@@ -2319,13 +2319,13 @@
       "docs": "https://www.shad-table.dev/anomaly-investigation-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/anomaly-investigation-finance-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/anomaly-investigation-finance-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/anomaly-investigation-finance-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/anomaly-investigation-finance-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/anomaly-investigation",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/anomaly-investigation",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/anomaly-investigation",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/anomaly-investigation"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/anomaly-investigation",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/anomaly-investigation"
       },
       "files": [
         "data.ts",
@@ -2367,13 +2367,13 @@
       "docs": "https://www.shad-table.dev/utility-table",
       "docsV9": "https://www.shad-table.dev/v9/utility-table",
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/density-export-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/density-export-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/density-export-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/density-export-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/utility",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/utility",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/utility",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/utility"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/utility",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/utility"
       },
       "files": [
         "columns.tsx",
@@ -2410,13 +2410,13 @@
       "docs": "https://www.shad-table.dev/export-config-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/export-config-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/export-config-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/export-config-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/export-config-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/export-config",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/export-config",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/export-config",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/export-config"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/export-config",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/export-config"
       },
       "files": [
         "columns.tsx",
@@ -2461,13 +2461,13 @@
       "docs": "https://www.shad-table.dev/export-selected-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/export-selected-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/export-selected-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/export-selected-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/export-selected-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/export-selected",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/export-selected",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/export-selected",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/export-selected"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/export-selected",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/export-selected"
       },
       "files": [
         "columns.tsx",
@@ -2505,13 +2505,13 @@
       "docs": "https://www.shad-table.dev/mobile-cards-table",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/mobile-cards-table.json",
-        "v9": "npx shadcn@latest add https://www.shad-table.dev/r/mobile-cards-table-v9.json"
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/mobile-cards-table.json",
+        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/mobile-cards-table-v9.json"
       },
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/mobile-cards",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/mobile-cards",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/mobile-cards",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/mobile-cards"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/mobile-cards",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/mobile-cards"
       },
       "files": [
         "columns.tsx",
@@ -2542,7 +2542,7 @@
       "docs": "https://www.shad-table.dev/",
       "docsV9": null,
       "install": {
-        "v8": "npx shadcn@latest add https://www.shad-table.dev/r/shadtable-theme.json",
+        "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r/shadtable-theme.json",
         "v9": null
       },
       "source": null,
@@ -2560,40 +2560,40 @@
       "name": "toolbar-filter-table",
       "useWhen": "Simple filter row: dropdown selects plus search, applied immediately. The 80% filtering case.",
       "docs": "https://www.shad-table.dev/toolbar-filter-table",
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/toolbar-filter",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/toolbar-filter",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/toolbar-filter",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/toolbar-filter"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/toolbar-filter",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/toolbar-filter"
       }
     },
     {
       "name": "filter-state-shape-table",
       "useWhen": "Normalized ActiveFilter[] as single source of truth for multi-select and date-range filters with a chips row.",
       "docs": "https://www.shad-table.dev/filter-state-shape-table",
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/filter-state-shape",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/filter-state-shape",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/filter-state-shape",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/filter-state-shape"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/filter-state-shape",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/filter-state-shape"
       }
     },
     {
       "name": "filter-toolbar-table",
       "useWhen": "Config-driven filters generated from column.meta with operators (is, contains, between) and active-filter chips.",
       "docs": "https://www.shad-table.dev/filter-toolbar-table",
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/filter-toolbar",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/filter-toolbar",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/filter-toolbar",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/filter-toolbar"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/filter-toolbar",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/filter-toolbar"
       }
     },
     {
       "name": "params-filter-table",
       "useWhen": "Filter state synced to URL search params (native or nuqs) so views are shareable and survive reload.",
       "docs": "https://www.shad-table.dev/params-filter-table",
-      "source": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/params-filter",
+      "source": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/params-filter",
       "ports": {
-        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/vue/params-filter",
-        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/main/src/components/svelte/params-filter"
+        "vue": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/params-filter",
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/params-filter"
       }
     }
   ]

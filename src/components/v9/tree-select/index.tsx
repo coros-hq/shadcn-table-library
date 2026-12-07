@@ -2,7 +2,7 @@ import { columns } from './columns'
 import type { OrgNode } from './columns'
 import { TreeSelectDataTable } from './data-table'
 
-const data: OrgNode[] = [
+export const data: OrgNode[] = [
   {
     id: 'engineering',
     name: 'Engineering',

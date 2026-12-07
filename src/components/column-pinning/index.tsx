@@ -1,7 +1,7 @@
 import { columns, type Employee } from './columns'
 import { DataTable } from './data-table'
 
-const data: Employee[] = [
+export const data: Employee[] = [
   { id: '1', name: 'Ava Thompson', email: 'ava.t@acme.dev', department: 'Engineering', role: 'Staff Engineer', location: 'Remote — US', manager: 'Grace Coleman', startDate: '2019-03-11', salary: '$182,000', status: 'Active' },
   { id: '2', name: 'Liam Chen', email: 'liam.chen@acme.dev', department: 'Design', role: 'Product Designer', location: 'New York, NY', manager: 'Sofia Reyes', startDate: '2021-07-02', salary: '$134,000', status: 'Active' },
   { id: '3', name: 'Sofia Patel', email: 'sofia.p@acme.dev', department: 'Product', role: 'PM II', location: 'Remote — EU', manager: 'Noah Park', startDate: '2020-01-20', salary: '$151,000', status: 'On leave' },

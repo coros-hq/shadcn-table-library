@@ -2,7 +2,7 @@ import { columns } from './columns'
 import type { Kpi } from './kpi'
 import { KpiTable } from './data-table'
 
-const data: Kpi[] = [
+export const data: Kpi[] = [
   {
     id: 'revenue',
     label: 'Revenue',

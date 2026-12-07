@@ -1,7 +1,7 @@
 import { columns, type InventoryItem } from './columns'
 import { DataTable } from './data-table'
 
-const data: InventoryItem[] = [
+export const data: InventoryItem[] = [
   { id: '1', product: 'Wireless Mouse', sku: 'WM-2201', stock: 128, reorderPoint: 40, marginPct: 38.5, status: 'In Stock' },
   { id: '2', product: 'USB-C Hub', sku: 'UCH-1140', stock: 12, reorderPoint: 25, marginPct: 22.0, status: 'Low Stock' },
   { id: '3', product: 'Mechanical Keyboard', sku: 'MK-7702', stock: 0, reorderPoint: 15, marginPct: 18.4, status: 'Backordered' },

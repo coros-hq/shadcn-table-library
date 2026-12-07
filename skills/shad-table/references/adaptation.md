@@ -117,7 +117,7 @@ grep -rnE "type=[\"'{]+(date|datetime-local|month|week|time|color|range)" <table
 
 ## Versions and frameworks
 
-- **v8 vs v9.** Install the item matching the app's `@tanstack/react-table` major. Moving a block between versions: read https://www.shad-table.dev/migrate-v9.
+- **v8 vs v9.** Install the item matching the app's `@tanstack/react-table` major. Every block has both, so install the other item rather than porting one by hand.
 - **Vue.** Ports use `@tanstack/vue-table@^8` and shadcn-vue, v8 only. Same roles under Vue names: `columns.ts`, `DataTable.vue`, feature components (`DataTableFilter.vue`), and a demo wrapper (`<Name>Table.vue`) to delete.
 - **Svelte.** Svelte 5 ports use shadcn-svelte, same file roles as Vue. v8 ports drive `@tanstack/table-core@^8` through a runes adapter (`createSvelteTable`, `FlexRender`, `renderComponent`) in `src/components/svelte/shared/data-table/`; copy that folder too. v9 ports live under `src/components/svelte/v9/` and use `@tanstack/svelte-table@^9` directly.
 - **Not on shadcn at all.** Keep the TanStack Table logic and helpers; swap the shadcn `ui/*` imports for the app's own table, button, input, select and badge components.

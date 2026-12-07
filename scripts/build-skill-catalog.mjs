@@ -16,7 +16,7 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 const SITE = 'https://www.shad-table.dev'
-const REPO = 'https://github.com/coros-hq/shadcn-table-library/tree/main'
+const REPO_NAME = 'coros-hq/shadcn-table-library'
 const SKILL = 'skills/shad-table'
 const OUT = join(SKILL, 'references')
 
@@ -25,6 +25,10 @@ const v9Names = new Set(
   JSON.parse(readFileSync('registry-v9.json', 'utf8')).items.map((i) => i.name),
 )
 const tags = JSON.parse(readFileSync(join(SKILL, 'tags.json'), 'utf8'))
+
+// Everything an agent downloads is pinned to one commit (`npm run skill:pin`).
+const REPO = `https://github.com/${REPO_NAME}/tree/${tags.ref}`
+const REGISTRY = `https://raw.githubusercontent.com/${REPO_NAME}/${tags.ref}/public/r`
 
 const errors = []
 const names = new Set(registry.items.map((i) => i.name))
@@ -90,9 +94,9 @@ const items = registry.items.map((item) => {
     docs: t.page ? `${SITE}${t.page}` : null,
     docsV9: hasV9Page ? `${SITE}/v9${t.page}` : null,
     install: {
-      v8: `npx shadcn@latest add ${SITE}/r/${item.name}.json`,
+      v8: `npx shadcn@latest add ${REGISTRY}/${item.name}.json`,
       v9: v9Names.has(`${item.name}-v9`)
-        ? `npx shadcn@latest add ${SITE}/r/${item.name}-v9.json`
+        ? `npx shadcn@latest add ${REGISTRY}/${item.name}-v9.json`
         : null,
     },
     source: dir ? `${REPO}/${dir}` : null,
@@ -137,7 +141,7 @@ const lines = [
   '',
   '# Block catalog',
   '',
-  `${items.filter((i) => i.category !== 'theme').length} installable blocks plus an optional theme. Install: \`npx shadcn@latest add ${SITE}/r/<name>.json\` (TanStack Table v8) or \`<name>-v9.json\` (v9). Every block has a v9 item. Vue and Svelte ports are source only: copy them from the \`vue\` / \`svelte\` links.`,
+  `${items.filter((i) => i.category !== 'theme').length} installable blocks plus an optional theme. Registry base, pinned to one commit: \`${REGISTRY}\`. Install: \`npx shadcn@latest add <base>/<name>.json\` (TanStack Table v8) or \`<base>/<name>-v9.json\` (v9). Every block has a v9 item. Vue and Svelte ports are source only: copy them from the \`vue\` / \`svelte\` links.`,
   '',
   'Fields: **shape** = data shape · **src** = where rows come from (client = all rows in memory, server = fetched per page/filter, query = TanStack Query, live = pushed/polled updates) · **does** = interactions built in.',
   '',
@@ -169,12 +173,11 @@ for (const [key, label] of Object.entries({
           (deps.length ? ` · extra deps: ${deps.join(', ')}` : ''),
       )
     }
-    const links = [`[docs](${i.docs})`]
-    if (i.docsV9) links.push(`[docs v9](${i.docsV9})`)
+    const links = []
     if (i.source) links.push(`[react](${i.source})`)
     if (i.ports.vue) links.push(`[vue](${i.ports.vue})`)
     if (i.ports.svelte) links.push(`[svelte](${i.ports.svelte})`)
-    lines.push(`- ${links.join(' · ')}`)
+    if (links.length) lines.push(`- ${links.join(' · ')}`)
     lines.push('')
   }
 }
@@ -186,7 +189,7 @@ lines.push(
   '',
 )
 for (const p of patterns) {
-  const links = [`[docs](${p.docs})`, `[react](${p.source})`]
+  const links = [`[react](${p.source})`]
   if (p.ports.vue) links.push(`[vue](${p.ports.vue})`)
   if (p.ports.svelte) links.push(`[svelte](${p.ports.svelte})`)
   lines.push(`### \`${p.name}\``, p.useWhen, `- ${links.join(' · ')}`, '')

@@ -2,7 +2,7 @@ import { columns, type Order } from './columns'
 import { DataTable } from './data-table'
 import { ViewportToggle } from './viewport-toggle'
 
-const data: Order[] = [
+export const data: Order[] = [
   { id: '#1042', customer: 'Ava Thompson', date: 'Aug 12, 2026', status: 'Paid', total: '$284.00' },
   { id: '#1041', customer: 'Liam Chen', date: 'Aug 11, 2026', status: 'Pending', total: '$96.50' },
   { id: '#1040', customer: 'Sofia Patel', date: 'Aug 11, 2026', status: 'Paid', total: '$412.20' },

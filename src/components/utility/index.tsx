@@ -2,7 +2,7 @@ import { columns } from './columns'
 import type { Employee } from './columns'
 import { UtilityTable } from './data-table'
 
-const data: Employee[] = [
+export const data: Employee[] = [
   { id: '1', name: 'Ava Thompson', email: 'ava.t@example.com', role: 'Admin', status: 'Active' },
   { id: '2', name: 'Liam Chen', email: 'liam.chen@example.com', role: 'Editor', status: 'Active' },
   { id: '3', name: 'Sofia Patel', email: 'sofia.p@example.com', role: 'Viewer', status: 'Inactive' },

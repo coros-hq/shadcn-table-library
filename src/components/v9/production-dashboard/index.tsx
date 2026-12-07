@@ -1,7 +1,7 @@
 import { columns, type ProductionLine } from './columns'
 import { DataTable } from './data-table'
 
-const data: ProductionLine[] = [
+export const data: ProductionLine[] = [
   {
     id: '1',
     line: 'Line A — Assembly',

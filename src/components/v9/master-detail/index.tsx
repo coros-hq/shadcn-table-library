@@ -2,7 +2,7 @@ import { columns } from './columns'
 import type { Order } from './columns'
 import { MasterDetailTable } from './data-table'
 
-const data: Order[] = [
+export const data: Order[] = [
   {
     id: 'ORD-1001',
     customer: 'Ava Thompson',

@@ -1,0 +1,72 @@
+// Prop descriptions for the generated stories. A JSDoc comment on the prop
+// wins; this covers the rest. Keys are prop names, or `<table>.<prop>` when a
+// name means something different in one table.
+export const PROP_DOCS = {
+  columns:
+    'Column definitions: accessors, headers, cell renderers, sorting and filtering behaviour.',
+  data: 'Rows to display. Keep the reference stable (state, memo or a module constant).',
+  filters:
+    'Renders extra toolbar controls. Receives the table instance, so a filter can bind to a column.',
+  onDataChange:
+    'Called with the next rows after the user changes them. Store them and pass them back as `data`.',
+  initialPinning: 'Columns pinned to the left and right edges on first render.',
+  groupBy: 'Id of the column whose values group the rows.',
+  onReset: 'Called when the user asks to restore the original rows.',
+  initialData:
+    'Rows the table starts with. Later changes to this prop are ignored.',
+  fetchPage: 'Loads the page of rows that starts at `cursor`.',
+  total: 'Total number of rows available on the source.',
+  plans: 'Plans being compared, one per column.',
+  features: 'Features being compared, one per row.',
+  formatValue: 'Formats a numeric value for display.',
+  departments: 'Options of the department filter.',
+  statuses: 'Options of the status filter.',
+  isLoading: 'First load with no rows yet: shows skeleton rows.',
+  isFetching:
+    'Refetching while rows are on screen: keeps them and shows a busy state.',
+  skeletonRows: 'Number of placeholder rows shown while loading.',
+  onCreate: 'Called from the empty state’s create action.',
+  error: 'The failed request’s error, or `null`.',
+  onRetry: 'Called when the user retries the failed request.',
+  isRetrying: 'Shows the retry action as in progress.',
+  meta: 'Callbacks and shared state the cells read through `table.options.meta`.',
+  rows: 'Rows to display.',
+  view: 'Which subset of the rows is shown.',
+  headers: 'Column headers found in the imported file.',
+  jobs: 'Jobs to display.',
+  openId: 'Id of the row open in the side panel, or `null`.',
+  'permissions-matrix-table.roleId': 'Role whose permissions are shown.',
+  grants: 'Permissions currently granted.',
+  'permissions-matrix-table.changed':
+    'Keys of the cells edited since the last save.',
+  'schedule-matrix-table.changed':
+    'Keys of the cells edited since the last save.',
+  setCells: 'Grants or revokes a set of permission cells.',
+  room: 'Shared session: tasks and connected collaborators.',
+  selected: 'Cell the local user has selected, or `null`.',
+  editing: 'Whether the selected cell is in edit mode.',
+  onSelect: 'Called when a cell is selected.',
+  onEdit: 'Called when a cell enters edit mode.',
+  onCommit: 'Called with the new value when an edit is confirmed.',
+  onCancel: 'Called when an edit is abandoned.',
+  schedule: 'Shift assignments per person and day.',
+  assign: 'Sets one person’s shift on one day.',
+  fresh: 'Ids of the rows just added, highlighted in the table.',
+  footer: 'Content rendered below the rows.',
+  folder: 'Folder whose contents are listed.',
+  path: 'Folders from the root down to the current one.',
+  state: 'Controlled sorting, selection and expansion state.',
+  onSortingChange: 'Called when the sort order changes.',
+  onRowSelectionChange: 'Called when the selection changes.',
+  onExpandedChange: 'Called when folders are expanded or collapsed.',
+  table: 'TanStack Table instance to render.',
+  panelOpen:
+    'Whether the detail panel is open, so the table can make room for it.',
+  api: 'Data source: loads the rows and saves changes.',
+  openingBalance: 'Account balance before the first transaction.',
+  today: 'The date treated as “today”.',
+  mode: 'How retention values are expressed.',
+  highlighted: 'Id of the highlighted cohort, or `null`.',
+  toggle: 'Highlights a cohort, or clears the highlight.',
+  metrics: 'Metrics to monitor, with their history.',
+}

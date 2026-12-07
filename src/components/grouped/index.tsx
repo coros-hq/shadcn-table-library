@@ -2,7 +2,7 @@ import { columns } from './columns'
 import type { Order } from './columns'
 import { GroupedDataTable } from './data-table'
 
-const data: Order[] = [
+export const data: Order[] = [
   { id: 'ord-1', customer: 'Ava Thompson', category: 'Electronics', amount: 249.99, status: 'Paid' },
   { id: 'ord-2', customer: 'Liam Chen', category: 'Electronics', amount: 79.5, status: 'Paid' },
   { id: 'ord-3', customer: 'Sofia Patel', category: 'Electronics', amount: 1099.0, status: 'Pending' },

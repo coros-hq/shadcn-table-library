@@ -48,7 +48,7 @@
     },
     {
       "path": "registry-v9/bulk-actions-table/index.tsx",
-      "content": "import { columns } from './columns'\nimport { BulkActionsTable } from './data-table'\nimport { generateLeads } from './data'\n\nconst leads = generateLeads()\n\nexport function BulkActionsDemo() {\n  return <BulkActionsTable columns={columns} data={leads} />\n}\n",
+      "content": "import { columns } from './columns'\nimport { BulkActionsTable } from './data-table'\nimport { generateLeads } from './data'\n\nexport const leads = generateLeads()\n\nexport function BulkActionsDemo() {\n  return <BulkActionsTable columns={columns} data={leads} />\n}\n",
       "type": "registry:component",
       "target": "@components/tables/bulk-actions-table/index.tsx"
     },
