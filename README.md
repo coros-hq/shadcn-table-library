@@ -13,7 +13,7 @@
 
 # ShadTable
 
-ShadTable is 55 table components for [shadcn/ui](https://ui.shadcn.com) and [TanStack Table](https://tanstack.com/table) v8 and v9: the hard ones, like server-side filtering, trees, pivots, spreadsheets, review queues and realtime editing. Each has a live demo, the full source and a "How it works" walkthrough, and installs on its own with `npx shadcn add`.
+ShadTable is 54 table components for [shadcn/ui](https://ui.shadcn.com) and [TanStack Table](https://tanstack.com/table) v8 and v9: the hard ones, like server-side filtering, trees, pivots, spreadsheets, review queues and realtime editing. Each has a live demo, the full source and a "How it works" walkthrough, and installs on its own with `npx shadcn add`.
 
 **Three ways in:** [browse the docs](https://www.shad-table.dev/), build one in the [Table Builder](https://www.shad-table.dev/builder) (add your columns or import them from a CSV or JSON sample, then copy the code), or let your agent pick one with the [agent skill](#use-with-ai-agents).
 
@@ -37,7 +37,7 @@ The full list of installable names is in [`registry.json`](./registry.json), and
 
 ## Use with AI agents
 
-[`skills/shad-table`](./skills/shad-table) is an agent skill for Claude Code, Cursor, Codex and other agents that read `SKILL.md`. Describe the table you need ("an audit log for 2M events", "edit prices and save to our API", "roles × permissions"); the agent fills in a requirements card, picks the block that fits from a [catalog](./skills/shad-table/references/catalog.md) of all 55, installs it, and adapts it to your data, data source and UI.
+[`skills/shad-table`](./skills/shad-table) is an agent skill for Claude Code, Cursor, Codex and other agents that read `SKILL.md`. Describe the table you need ("an audit log for 2M events", "edit prices and save to our API", "roles × permissions"); the agent fills in a requirements card, picks the block that fits from a [catalog](./skills/shad-table/references/catalog.md) of all 54, installs it, and adapts it to your data, data source and UI.
 
 ```bash
 npx skills add coros-hq/shadcn-table-library
