@@ -2,7 +2,7 @@
 
 # Block catalog
 
-55 installable blocks plus an optional theme. Registry base, pinned to one commit: `https://raw.githubusercontent.com/coros-hq/shadcn-table-library/523b73bf5883e337f4755627a10120c6442c5a03/public/r`. Install: `npx shadcn@latest add <base>/<name>.json` (TanStack Table v8) or `<base>/<name>-v9.json` (v9). Every block has a v9 item. Vue and Svelte ports are source only: copy them from the `vue` / `svelte` links.
+55 installable blocks plus an optional theme. Registry base, pinned to one commit: `https://raw.githubusercontent.com/coros-hq/shadcn-table-library/e011162df70b831c61bd760aeb752fcc63ab3401/public/r`. Install: `npx shadcn@latest add <base>/<name>.json` (TanStack Table v8) or `<base>/<name>-v9.json` (v9). Every block has a v9 item. Vue and Svelte ports are source only: copy them from the `vue` / `svelte` links.
 
 Fields: **shape** = data shape · **src** = where rows come from (client = all rows in memory, server = fetched per page/filter, query = TanStack Query, live = pushed/polled updates) · **does** = interactions built in.
 
@@ -14,7 +14,7 @@ Generic list of records under a few thousand rows that needs sort, a search box,
 - avoid when: Rows live on a server or exceed ~10k; use server-combined-table or infinite-scroll-table.
 - pairs with: `empty-state-table`, `loading-state-table`, `error-state-table`
 - files: columns.tsx, data-table.tsx, index.tsx, data-table-filter.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/basic) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/basic) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/basic)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/basic) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/basic) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/basic)
 
 ## Server data
 
@@ -24,7 +24,7 @@ Large dataset where only paging happens on the server; URL holds the page.
 - avoid when: Users also sort or filter; take server-combined-table instead.
 - pairs with: `loading-state-table`, `error-state-table`
 - files: data.ts, columns.tsx, data-table.tsx, index.tsx, server-table.ts · extra deps: @tanstack/react-router, @tanstack/react-start
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/ssr/pagination-example) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/ssr/pagination-example) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/ssr/pagination-example)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/ssr/pagination-example) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/ssr/pagination-example) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/ssr/pagination-example)
 
 ### `server-filter-table`
 Server-side column filtering driven by URL state, no server sort.
@@ -32,7 +32,7 @@ Server-side column filtering driven by URL state, no server sort.
 - avoid when: Sort and paging are also needed; take server-combined-table.
 - pairs with: `loading-state-table`
 - files: data.ts, columns.tsx, data-table.tsx, index.tsx, server-filter.ts · extra deps: @tanstack/react-router, @tanstack/react-start
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/ssr/filter-example) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/ssr/filter-example) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/ssr/filter-example)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/ssr/filter-example) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/ssr/filter-example) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/ssr/filter-example)
 
 ### `server-combined-table`
 The real-world server table: sort, filter and paginate resolved in one request from one URL. Reference pattern whenever any other block must go server-side.
@@ -40,7 +40,7 @@ The real-world server table: sort, filter and paginate resolved in one request f
 - avoid when: Not on TanStack Start/Router: keep its manual* table options and move the URL/loader wiring to the app's router or fetch layer.
 - pairs with: `loading-state-table`, `error-state-table`, `empty-state-table`
 - files: data.ts, columns.tsx, data-table.tsx, index.tsx, server-combined-table.ts · extra deps: @tanstack/react-router, @tanstack/react-start
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/ssr/combined-example) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/ssr/combined-example) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/ssr/combined-example)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/ssr/combined-example) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/ssr/combined-example) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/ssr/combined-example)
 
 ### `infinite-scroll-table`
 Long feeds loaded page by page as the user scrolls: cursor-based hook, skeleton rows, inline retry, sticky header.
@@ -48,7 +48,7 @@ Long feeds loaded page by page as the user scrolls: cursor-based hook, skeleton 
 - avoid when: Users need to jump to page N or know the total; use server-combined-table.
 - pairs with: `logs-table`, `error-state-table`
 - files: data.ts, use-infinite-rows.ts, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/infinite-scroll) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/infinite-scroll) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/infinite-scroll)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/infinite-scroll) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/infinite-scroll) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/infinite-scroll)
 
 ## Filtering & views
 
@@ -58,7 +58,7 @@ Event/history list (deploys, builds, runs, orders) with status badges and facete
 - avoid when: Each row needs a full detail view; consider logs-table or split-detail-table.
 - pairs with: `empty-state-table`
 - files: data.ts, columns.tsx, faceted-filter.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/deployments) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/deployments) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/deployments)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/deployments) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/deployments) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/deployments)
 
 ### `logs-table`
 Log or audit-event explorer: date range, multi-select level/service/status with live counts, highlighted search, rows expand into the full event.
@@ -66,7 +66,7 @@ Log or audit-event explorer: date range, multi-select level/service/status with 
 - avoid when: Events have rich payloads users step through one after another; use logs-table-side-panel.
 - pairs with: `infinite-scroll-table`, `server-combined-table`
 - files: data.ts, columns.tsx, use-logs-table.ts, log-fields.tsx, faceted-filter.tsx, date-range-filter.tsx, toolbar.tsx, data-table.tsx, index.tsx · extra deps: react-day-picker
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/logs) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/logs) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/logs)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/logs) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/logs) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/logs)
 
 ### `logs-table-side-panel`
 Log explorer where the user inspects events one by one in a right-hand panel with keyboard stepping.
@@ -74,7 +74,7 @@ Log explorer where the user inspects events one by one in a right-hand panel wit
 - avoid when: The panel must edit the record; use split-detail-table.
 - pairs with: `infinite-scroll-table`
 - files: data.ts, columns.tsx, use-logs-table.ts, log-fields.tsx, faceted-filter.tsx, date-range-filter.tsx, toolbar.tsx, side-panel-data-table.tsx, index.tsx · extra deps: react-day-picker
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/logs) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/logs) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/logs)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/logs) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/logs) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/logs)
 
 ### `crm-employees-table`
 Data-dense directory of people or entities with stacked avatar cells, status badges, progress bars, currency, single-select filters and row selection.
@@ -82,7 +82,7 @@ Data-dense directory of people or entities with stacked avatar cells, status bad
 - avoid when: Filters need multiple values each; use crm-employees-multi-select-table.
 - pairs with: `bulk-actions-table`, `export-selected-table`
 - files: data.ts, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/crm-employees) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/crm-employees) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/crm-employees)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/crm-employees) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/crm-employees) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/crm-employees)
 
 ### `crm-employees-multi-select-table`
 Same dense directory with multi-select faceted filters, live option counts, reset and density toggle.
@@ -90,7 +90,7 @@ Same dense directory with multi-select faceted filters, live option counts, rese
 - avoid when: A single value per filter is enough; crm-employees-table is lighter.
 - pairs with: `saved-views-table`
 - files: data.ts, columns.tsx, multi-select-filter.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/crm-employees-multi) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/crm-employees-multi) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/crm-employees-multi)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/crm-employees-multi) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/crm-employees-multi) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/crm-employees-multi)
 
 ### `saved-views-table`
 Power users switch between named views (filters, sort, visible columns, density) as tabs, like Linear or Airtable views.
@@ -98,7 +98,7 @@ Power users switch between named views (filters, sort, visible columns, density)
 - avoid when: Views must be shared across users; keep the UI and move views.ts persistence to the backend.
 - pairs with: `bulk-actions-table`
 - files: data.ts, views.ts, columns.tsx, view-tabs.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/saved-views) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/saved-views) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/saved-views)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/saved-views) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/saved-views) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/saved-views)
 
 ## Hierarchy & structure
 
@@ -108,7 +108,7 @@ Parent/child records of arbitrary depth (org chart, categories, accounts) with e
 - avoid when: Children are a different entity with their own columns; use master-detail-table.
 - pairs with: `tree-table-selection`, `tree-table-reorder`
 - files: columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/tree) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/tree) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/tree)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/tree) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/tree) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/tree)
 
 ### `tree-table-variants`
 Product catalog where a product opens a bracketed group of variant rows (size, colour), with selection and row actions.
@@ -116,14 +116,14 @@ Product catalog where a product opens a bracketed group of variant rows (size, c
 - avoid when: Hierarchy is deeper than two levels; use tree-table.
 - pairs with: `bulk-actions-table`
 - files: data.ts, product-actions.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/tree/variants) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/tree/variants) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/tree/variants)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/tree/variants) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/tree/variants) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/tree/variants)
 
 ### `tree-table-detail-card`
 Each parent has exactly one child record (order → shipment) and clicking it opens a detail card beside the table.
 - shape: tree · src: client · does: expand, side-panel
 - avoid when: Parents have many children; use tree-table or master-detail-table.
 - files: data.ts, columns.tsx, shipment-card.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/tree/detail) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/tree/detail) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/tree/detail)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/tree/detail) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/tree/detail) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/tree/detail)
 
 ### `tree-table-selection`
 Hierarchical checkbox picking with cascading and indeterminate parents (folders, permissions groups, category pickers).
@@ -131,21 +131,21 @@ Hierarchical checkbox picking with cascading and indeterminate parents (folders,
 - avoid when: Selection is flat; use crm-employees-table or export-selected-table.
 - pairs with: `bulk-actions-table`
 - files: columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/tree-select) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/tree-select) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/tree-select)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/tree-select) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/tree-select) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/tree-select)
 
 ### `tree-table-reorder`
 Users reorder items within their own parent (menu builder, outline, nested priorities).
 - shape: tree · src: client · does: expand, reorder
 - avoid when: Rows are flat; use reorderable-table.
 - files: columns.tsx, data-table.tsx, index.tsx · extra deps: @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, @dnd-kit/modifiers
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/tree-reorder) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/tree-reorder) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/tree-reorder)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/tree-reorder) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/tree-reorder) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/tree-reorder)
 
 ### `grouped-table`
 Flat rows bucketed by one column value with collapsible group headers and subtotals.
 - shape: grouped · src: client · does: group, aggregate, expand
 - avoid when: Users choose the row and column dimensions themselves; use pivot-table. Groups are dates on a ledger; use transactions-table.
 - files: columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/grouped) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/grouped) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/grouped)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/grouped) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/grouped) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/grouped)
 
 ### `pivot-table`
 Ad-hoc analysis: user picks the row dimension, column dimension and aggregation (sum/avg/count).
@@ -153,14 +153,14 @@ Ad-hoc analysis: user picks the row dimension, column dimension and aggregation 
 - avoid when: Grouping is fixed; grouped-table is simpler.
 - pairs with: `heatmap-table`
 - files: pivot.ts, data.ts, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/pivot) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/pivot) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/pivot)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/pivot) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/pivot) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/pivot)
 
 ### `master-detail-table`
 Expanding a row reveals a different related dataset as a nested sub-table (order → line items, customer → invoices).
 - shape: tree · src: client · does: expand
 - avoid when: The detail must be edited side by side with the list; use split-detail-table.
 - files: columns.tsx, data-table.tsx, order-detail.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/master-detail) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/master-detail) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/master-detail)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/master-detail) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/master-detail) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/master-detail)
 
 ## Editing & data entry
 
@@ -169,7 +169,7 @@ Inline cell editing with per-cell validation, optimistic save and undo, without 
 - shape: flat · src: client · does: edit, validate, undo
 - avoid when: App uses TanStack Query; use query-mutations-table. Users need Excel keyboard/range behaviour; use spreadsheet-table.
 - files: columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/editable) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/editable) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/editable)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/editable) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/editable) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/editable)
 
 ### `spreadsheet-table`
 Excel-like grid: A1 headers, arrow-key navigation, range selection, type-to-edit, copy/paste, simple formulas.
@@ -177,7 +177,7 @@ Excel-like grid: A1 headers, arrow-key navigation, range selection, type-to-edit
 - avoid when: Rows are typed records with validation; use editable-table or draft-rows-table.
 - pairs with: `column-pinning-table`
 - files: formula.ts, data.ts, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/spreadsheet) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/spreadsheet) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/spreadsheet)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/spreadsheet) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/spreadsheet) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/spreadsheet)
 
 ### `inventory-allocation-table`
 Editable operational grid with derived formula columns that recalc on every edit and expandable sub-allocations (stock, budgets, capacity).
@@ -185,21 +185,21 @@ Editable operational grid with derived formula columns that recalc on every edit
 - avoid when: Free-form cells with user-written formulas; use spreadsheet-table.
 - pairs with: `conditional-formatting-table`
 - files: formulas.ts, editable-cell.tsx, columns.tsx, batch-detail.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/inventory-allocation) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/inventory-allocation) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/inventory-allocation)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/inventory-allocation) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/inventory-allocation) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/inventory-allocation)
 
 ### `permissions-matrix-table`
 Roles/access grid: resources as rows, actions as columns, inherited/required/unavailable checkbox states, tri-state group toggles, unsaved changes.
 - shape: matrix · src: client · does: select, group, batch-save
 - avoid when: Cells hold values other than on/off; use schedule-matrix-table.
 - files: data.ts, permissions.ts, permission-checkbox.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/permissions-matrix) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/permissions-matrix) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/permissions-matrix)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/permissions-matrix) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/permissions-matrix) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/permissions-matrix)
 
 ### `realtime-collab-table`
 Multiplayer editing: peer cursors and selections, live incoming edits highlighted, cells locked while someone types.
 - shape: flat · src: live · does: edit, presence, realtime
 - avoid when: Single user; presence.ts is a simulation to replace with the app's socket/CRDT layer.
 - files: data.ts, presence.ts, columns.tsx, cell-editor.tsx, peer-cursors.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/realtime-collab)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/realtime-collab)
 
 ### `schedule-matrix-table`
 People × days (or resources × slots) matrix with editable cells, coverage counts, rule conflicts, draft/publish.
@@ -207,7 +207,7 @@ People × days (or resources × slots) matrix with editable cells, coverage coun
 - avoid when: Cells are booleans for access rules; use permissions-matrix-table.
 - pairs with: `column-pinning-table`
 - files: data.ts, schedule.ts, shift-cell.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/schedule-matrix) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/schedule-matrix) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/schedule-matrix)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/schedule-matrix) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/schedule-matrix) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/schedule-matrix)
 
 ### `draft-rows-table`
 Quick batch entry: add several new rows inline, validate as you type, flag duplicates, then save or discard the batch.
@@ -215,7 +215,7 @@ Quick batch entry: add several new rows inline, validate as you type, flag dupli
 - avoid when: Rows come from a file; use csv-import-table.
 - pairs with: `query-mutations-table`
 - files: data.ts, drafts.ts, pickers.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/draft-rows) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/draft-rows) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/draft-rows)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/draft-rows) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/draft-rows) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/draft-rows)
 
 ### `query-mutations-table`
 Inline edits persisted to an API via TanStack Query: optimistic update, per-row saving/error, rollback and retry, cache invalidation.
@@ -223,7 +223,7 @@ Inline edits persisted to an API via TanStack Query: optimistic update, per-row 
 - avoid when: No TanStack Query in the app and none wanted; use editable-table.
 - pairs with: `loading-state-table`, `error-state-table`
 - files: data.ts, api.ts, use-projects.ts, columns.tsx, data-table.tsx, index.tsx · extra deps: @tanstack/react-query
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/query-mutations) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/query-mutations) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/query-mutations)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/query-mutations) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/query-mutations) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/query-mutations)
 
 ## Review & workflow
 
@@ -232,14 +232,14 @@ Import a CSV: map columns to fields in the header, highlight invalid cells, flag
 - shape: flat · src: client · does: column-mapping, validate, edit, select
 - avoid when: Users type new rows by hand; use draft-rows-table.
 - files: schema.ts, csv.ts, review.ts, sample.ts, review-cell.tsx, mapping-select.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/csv-import) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/csv-import) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/csv-import)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/csv-import) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/csv-import) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/csv-import)
 
 ### `change-review-table`
 Review a proposed bulk update as git-style field diffs; accept or reject per field or all.
 - shape: flat · src: client · does: diff, side-panel, select, approve
 - avoid when: Changes are applied directly; use editable-table.
 - files: data.ts, diff.ts, diff-panel.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/change-review) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/change-review) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/change-review)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/change-review) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/change-review) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/change-review)
 
 ### `job-queue-table`
 Background jobs/tasks with live progress, attempts, backoff retries, expandable error history, retry/cancel per job.
@@ -247,14 +247,14 @@ Background jobs/tasks with live progress, attempts, backoff retries, expandable 
 - avoid when: Rows are services/health checks rather than jobs; use live-status-table.
 - pairs with: `live-status-table`
 - files: data.ts, queue.ts, columns.tsx, job-errors.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/job-queue) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/job-queue) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/job-queue)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/job-queue) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/job-queue) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/job-queue)
 
 ### `file-browser-table`
 Folders and files: breadcrumb navigation, folders first, selection with total size, bulk download/delete, expandable details.
 - shape: tree · src: client · does: navigate, select, bulk-actions, expand
 - avoid when: Users need to see the whole tree at once; use tree-table.
 - files: data.ts, files.ts, file-icon.tsx, file-details.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/file-browser) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/file-browser) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/file-browser)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/file-browser) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/file-browser) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/file-browser)
 
 ### `split-detail-table`
 Queue/inbox (tickets, leads, applications): a row opens a side panel that pushes the table aside to edit and reply, with prev/next while filters, sort, page and scroll persist.
@@ -262,7 +262,7 @@ Queue/inbox (tickets, leads, applications): a row opens a side panel that pushes
 - avoid when: Detail is read-only; logs-table-side-panel or master-detail-table are lighter.
 - pairs with: `saved-views-table`, `bulk-actions-table`
 - files: data.ts, tickets.ts, columns.tsx, data-table.tsx, ticket-panel.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/split-detail) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/split-detail) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/split-detail)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/split-detail) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/split-detail) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/split-detail)
 
 ### `bulk-actions-table`
 Select rows and act on them together (assign, change status, delete with undo), including select-all-matching across pages.
@@ -270,7 +270,7 @@ Select rows and act on them together (assign, change status, delete with undo), 
 - avoid when: The only bulk action is export; use export-selected-table.
 - pairs with: `saved-views-table`, `export-selected-table`
 - files: data.ts, selection.ts, columns.tsx, bulk-actions-bar.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/bulk-actions) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/bulk-actions) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/bulk-actions)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/bulk-actions) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/bulk-actions) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/bulk-actions)
 
 ## Layout & columns
 
@@ -279,7 +279,7 @@ Users set row order by drag (priorities, playlist, steps).
 - shape: flat · src: client · does: reorder
 - avoid when: Rows are nested; use tree-table-reorder.
 - files: columns.tsx, data-table.tsx, index.tsx · extra deps: @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, @dnd-kit/modifiers
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/reorder) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/reorder) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/reorder)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/reorder) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/reorder) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/reorder)
 
 ### `resizable-reorderable-columns-table`
 Users customize column width and order, persisted to localStorage.
@@ -287,7 +287,7 @@ Users customize column width and order, persisted to localStorage.
 - avoid when: Only freezing columns is needed; use column-pinning-table.
 - pairs with: `column-pinning-table`, `saved-views-table`
 - files: columns.tsx, data-table.tsx, index.tsx · extra deps: @dnd-kit/core, @dnd-kit/sortable, @dnd-kit/utilities, @dnd-kit/modifiers
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/resizable-reorder) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/resizable-reorder) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/resizable-reorder)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/resizable-reorder) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/resizable-reorder) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/resizable-reorder)
 
 ### `column-pinning-table`
 Wide tables where key columns stay frozen left/right while the rest scrolls horizontally.
@@ -295,7 +295,7 @@ Wide tables where key columns stay frozen left/right while the rest scrolls hori
 - avoid when: Table fits the viewport; on phones use mobile-cards-table.
 - pairs with: `resizable-reorderable-columns-table`
 - files: columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/column-pinning) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/column-pinning) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/column-pinning)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/column-pinning) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/column-pinning) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/column-pinning)
 
 ## Live & animated
 
@@ -304,7 +304,7 @@ Polished row actions (favorite, notify, archive, delete) with animated icons.
 - shape: flat · src: client · does: row-actions, animation
 - avoid when: Actions call an API and must show pending/failed; use async-actions-table.
 - files: animated-icon.ts, star-icon.tsx, bell-ringing-icon.tsx, archive-icon.tsx, trash-icon.tsx, arrows-clockwise-icon.tsx, columns.tsx, data-table.tsx, index.tsx · extra deps: motion
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/animated-icons) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/animated-icons) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/animated-icons)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/animated-icons) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/animated-icons) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/animated-icons)
 
 ### `async-actions-table`
 Row actions that hit an API and must show pending, failure with retry, undo, and confirm-on-delete.
@@ -312,7 +312,7 @@ Row actions that hit an API and must show pending, failure with retry, undo, and
 - avoid when: The edits happen inside cells; use query-mutations-table.
 - pairs with: `query-mutations-table`
 - files: animated-icon.ts, arrows-clockwise-icon.tsx, archive-icon.tsx, trash-icon.tsx, data.ts, action-buttons.tsx, data-table.tsx, index.tsx · extra deps: motion
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/async-actions) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/async-actions) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/async-actions)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/async-actions) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/async-actions) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/async-actions)
 
 ### `live-status-table`
 Service health / monitoring: status and latency update on a timer, pulsing indicators, Live/Paused toggle.
@@ -320,7 +320,7 @@ Service health / monitoring: status and latency update on a timer, pulsing indic
 - avoid when: Rows are jobs with progress and retries; use job-queue-table.
 - pairs with: `kpi-table`
 - files: status-indicator.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/live-status) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/live-status) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/live-status)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/live-status) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/live-status) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/live-status)
 
 ## Analytics & dashboards
 
@@ -330,14 +330,14 @@ Compact metric list with period-over-period change and a sparkline per row.
 - avoid when: Metrics must be judged against expected ranges; use anomaly-investigation-table.
 - pairs with: `anomaly-investigation-table`
 - files: kpi.ts, sparkline.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/kpi) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/kpi) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/kpi)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/kpi) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/kpi) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/kpi)
 
 ### `comparison-table`
 Entities as columns, features as rows (pricing plans, product comparison) with a highlighted recommended column.
 - shape: matrix · src: client · does: dynamic-columns
 - avoid when: Values are numeric intensities; use heatmap-table.
 - files: comparison.ts, data.ts, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/comparison) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/comparison) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/comparison)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/comparison) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/comparison) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/comparison)
 
 ### `heatmap-table`
 Numeric matrix where colour intensity shows magnitude (hour × weekday, region × product).
@@ -345,7 +345,7 @@ Numeric matrix where colour intensity shows magnitude (hour × weekday, region �
 - avoid when: Rows are signup cohorts over time; use cohort-retention-table.
 - pairs with: `pivot-table`
 - files: heatmap.ts, data.ts, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/heatmap) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/heatmap) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/heatmap)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/heatmap) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/heatmap) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/heatmap)
 
 ### `conditional-formatting-table`
 Rule-driven highlighting of cells/badges based on the whole row (thresholds, SLAs, risk flags).
@@ -353,7 +353,7 @@ Rule-driven highlighting of cells/badges based on the whole row (thresholds, SLA
 - avoid when: Also needs progress bars and trends; production-dashboard-table bundles them.
 - pairs with: `production-dashboard-table`
 - files: rules.ts, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/conditional-formatting) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/conditional-formatting) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/conditional-formatting)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/conditional-formatting) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/conditional-formatting) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/conditional-formatting)
 
 ### `production-dashboard-table`
 Operational status board: conditional formatting, progress/utilization bars and 7-day trend sparklines together.
@@ -361,7 +361,7 @@ Operational status board: conditional formatting, progress/utilization bars and 
 - avoid when: Only one of those features is needed; take the smaller block.
 - pairs with: `live-status-table`
 - files: rules.ts, progress-bar.tsx, sparkline.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/production-dashboard) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/production-dashboard) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/production-dashboard)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/production-dashboard) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/production-dashboard) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/production-dashboard)
 
 ### `transactions-table`
 Bank statement / ledger: grouped by day, debit and credit columns, running balance computed before filtering, pending excluded.
@@ -369,14 +369,14 @@ Bank statement / ledger: grouped by day, debit and credit columns, running balan
 - avoid when: No running balance; grouped-table is simpler.
 - pairs with: `export-config-table`
 - files: data.ts, ledger.ts, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/transactions) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/transactions) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/transactions)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/transactions) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/transactions) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/transactions)
 
 ### `cohort-retention-table`
 Retention by signup cohort × months since: one-hue heatmap, counts/percent toggle, weighted average row.
 - shape: matrix · src: client · does: color-scale, toggle-units, highlight
 - avoid when: Generic numeric matrix; use heatmap-table.
 - files: data.ts, cohorts.ts, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/cohort-retention) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/cohort-retention) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/cohort-retention)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/cohort-retention) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/cohort-retention) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/cohort-retention)
 
 ### `anomaly-investigation-table`
 Metrics against expected ranges with spikes/drops by severity, range bar, history band chart on expand, review queue.
@@ -384,7 +384,7 @@ Metrics against expected ranges with spikes/drops by severity, range bar, histor
 - avoid when: Money lines where up can be good or bad; use anomaly-investigation-finance-table.
 - pairs with: `kpi-table`
 - files: data.ts, anomalies.ts, history-chart.tsx, columns.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/anomaly-investigation) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/anomaly-investigation) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/anomaly-investigation)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/anomaly-investigation) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/anomaly-investigation) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/anomaly-investigation)
 
 ### `anomaly-investigation-finance-table`
 Finance anomaly review (spend, refunds, chargebacks, revenue, cash) read as better/worse per line.
@@ -392,7 +392,7 @@ Finance anomaly review (spend, refunds, chargebacks, revenue, cash) read as bett
 - avoid when: Non-financial metrics; use anomaly-investigation-table.
 - pairs with: `transactions-table`
 - files: data.ts, finance.ts, anomalies.ts, history-chart.tsx, columns.tsx, data-table.tsx, index.tsx, finance-demo.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/anomaly-investigation) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/anomaly-investigation) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/anomaly-investigation)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/anomaly-investigation) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/anomaly-investigation) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/anomaly-investigation)
 
 ## Export & selection
 
@@ -401,7 +401,7 @@ Density toggle plus one-click CSV/Excel export and print-to-PDF of the current v
 - shape: flat · src: client · does: density, export, print
 - avoid when: Users choose columns or filters for the export; use export-config-table.
 - files: columns.tsx, export.ts, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/utility) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/utility) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/utility)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/utility) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/utility) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/utility)
 
 ### `export-config-table`
 Export dialog: filter by status/region/date, pick columns and CSV or Excel, live count before download.
@@ -409,7 +409,7 @@ Export dialog: filter by status/region/date, pick columns and CSV or Excel, live
 - avoid when: Exporting hand-picked rows; use export-selected-table.
 - pairs with: `transactions-table`
 - files: columns.tsx, data.ts, export.ts, export-config.ts, export-dialog.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/export-config) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/export-config) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/export-config)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/export-config) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/export-config) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/export-config)
 
 ### `export-selected-table`
 Checkbox selection that persists across pages, select-all, export only selected rows.
@@ -417,7 +417,7 @@ Checkbox selection that persists across pages, select-all, export only selected 
 - avoid when: Selection drives actions other than export; use bulk-actions-table.
 - pairs with: `bulk-actions-table`
 - files: columns.tsx, data.ts, export.ts, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/export-selected) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/export-selected) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/export-selected)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/export-selected) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/export-selected) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/export-selected)
 
 ## States & responsive
 
@@ -427,7 +427,7 @@ Skeleton rows matching the column layout on first load and dimmed rows during re
 - avoid when: Data is static and local.
 - pairs with: `error-state-table`, `empty-state-table`
 - files: data.ts, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/loading-state) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/loading-state) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/loading-state)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/loading-state) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/loading-state) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/loading-state)
 
 ### `empty-state-table`
 Reusable EmptyState: first-use call to action and no-results-with-clear-search, inside the table body.
@@ -435,7 +435,7 @@ Reusable EmptyState: first-use call to action and no-results-with-clear-search, 
 - avoid when: Never; add to any table whose data can be empty.
 - pairs with: `loading-state-table`, `error-state-table`
 - files: data.ts, empty-state.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/empty-state) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/empty-state) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/empty-state)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/empty-state) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/empty-state) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/empty-state)
 
 ### `error-state-table`
 Reusable ErrorState: panel when nothing loaded, banner over stale rows, retry with retrying state.
@@ -443,7 +443,7 @@ Reusable ErrorState: panel when nothing loaded, banner over stale rows, retry wi
 - avoid when: Data cannot fail to load.
 - pairs with: `loading-state-table`, `empty-state-table`
 - files: data.ts, error-state.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/error-state) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/error-state) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/error-state)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/error-state) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/error-state) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/error-state)
 
 ### `mobile-cards-table`
 Table must work on phones: becomes labelled stacked cards below a container-query breakpoint, pure CSS, same markup.
@@ -451,7 +451,7 @@ Table must work on phones: becomes labelled stacked cards below a container-quer
 - avoid when: Desktop-only dense grids (spreadsheet, matrices).
 - pairs with: `data-table`
 - files: columns.tsx, data-table.tsx, viewport-toggle.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/mobile-cards) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/mobile-cards) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/mobile-cards)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/mobile-cards) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/mobile-cards) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/mobile-cards)
 
 ## Theme
 
@@ -466,16 +466,16 @@ Not registry items: copy the folder from the source link and merge it into the i
 
 ### `toolbar-filter-table`
 Simple filter row: dropdown selects plus search, applied immediately. The 80% filtering case.
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/toolbar-filter) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/toolbar-filter) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/toolbar-filter)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/toolbar-filter) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/toolbar-filter) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/toolbar-filter)
 
 ### `filter-state-shape-table`
 Normalized ActiveFilter[] as single source of truth for multi-select and date-range filters with a chips row.
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/filter-state-shape) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/filter-state-shape) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/filter-state-shape)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/filter-state-shape) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/filter-state-shape) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/filter-state-shape)
 
 ### `filter-toolbar-table`
 Config-driven filters generated from column.meta with operators (is, contains, between) and active-filter chips.
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/filter-toolbar) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/filter-toolbar) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/filter-toolbar)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/filter-toolbar) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/filter-toolbar) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/filter-toolbar)
 
 ### `params-filter-table`
 Filter state synced to URL search params (native or nuqs) so views are shareable and survive reload.
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/params-filter) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/vue/params-filter) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/523b73bf5883e337f4755627a10120c6442c5a03/src/components/svelte/params-filter)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/params-filter) · [vue](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/vue/params-filter) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/e011162df70b831c61bd760aeb752fcc63ab3401/src/components/svelte/params-filter)
