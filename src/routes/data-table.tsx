@@ -241,13 +241,13 @@ function Home() {
           </div>
         </div>
 
-        <p className="text-xs text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Looking for more data table layouts? See the{' '}
           <a
-            href="https://shadcnstudio.com/blocks#datatable"
+            href="https://shadcnstudio.com/blocks/datatable/datatable-advanced"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-4 hover:text-foreground"
+            className="font-medium text-foreground underline underline-offset-4"
           >
             data table blocks on Shadcn Studio
           </a>
