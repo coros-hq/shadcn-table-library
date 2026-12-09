@@ -240,6 +240,19 @@ function Home() {
             ))}
           </div>
         </div>
+
+        <p className="text-xs text-muted-foreground">
+          Looking for more data table layouts? See the{' '}
+          <a
+            href="https://shadcnstudio.com/blocks#datatable"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            data table blocks on Shadcn Studio
+          </a>
+          .
+        </p>
       </section>
     </DocsLayout>
   )
