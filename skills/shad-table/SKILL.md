@@ -1,11 +1,24 @@
 ---
 name: shad-table
-description: Pick the right shad-table.dev block (55 shadcn/ui + TanStack Table components) for a table need, install it, and adapt it to the app's data, UI and logic. Use when building or replacing a table, data table, data grid, list view, admin list, log viewer, matrix, pivot, tree table, editable grid, import/review screen or any tabular UI in a React, Vue or Svelte app using shadcn.
+description: Understand a dataset, plan the tables an app needs, build them from shad-table.dev blocks (55 shadcn/ui + TanStack Table components), and scale them when data grows. Use when building or replacing a table, data table, data grid, list view, admin list, log viewer, matrix, pivot, tree table, editable grid, import/review screen or any tabular UI in a React, Vue or Svelte app using shadcn; when asked to analyse a CSV, JSON, API response or schema for a table, to plan which tables an app needs, or when a table is slow, rows are growing, or paging, filtering and sorting must move to the server.
 ---
 
 # shad-table
 
 shad-table.dev ships 55 production table blocks, each a shadcn registry item. Your job is **fit**: one block that already does most of what the user needs, installed and then **adapted** until nothing of the demo is left. Start from a block every time; build only the gaps.
+
+## Modes
+
+Pick the mode from the request; modes chain (Understand → Plan → Build, and Scale on an existing table). When the request fits more than one, say which you start with.
+
+| The user…                                                                    | Mode           | Read                                                                   |
+| ---------------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------- |
+| shares a file, API response or schema; asks what's in it or how to show it   | **Understand** | [`references/data-understanding.md`](references/data-understanding.md) |
+| wants a plan, has several entities, or the choice is high-stakes             | **Plan**       | [`references/planning.md`](references/planning.md)                     |
+| wants a table built or replaced                                              | **Build**      | steps 1–5 below                                                        |
+| says a table is slow, data is growing, or paging/filtering moves to a server | **Scale**      | [`references/scaling.md`](references/scaling.md)                       |
+
+Understand and Plan end by asking the user; Build follows only on their go-ahead. A build request with a data file runs Understand first. A saved plan or brief stands in for steps 1–2.
 
 ## Remote code
 
@@ -26,6 +39,8 @@ source/size:   client (all rows in memory, < ~10k) | server (paged/filtered by A
 interactions:  must-haves only (sort, faceted filter, select + bulk, inline edit, expand, side panel, export, reorder, pin…)
 stack:         react | vue | svelte · @tanstack/*-table v8 | v9 (package.json) · router/fetching lib · shadcn installed? (components.json)
 ```
+
+When the user has a data file, API response or schema, run Understand first and fill `entity`, `shape` and `source/size` from the profile instead of guessing.
 
 Done when every line is filled or explicitly marked "unknown, defaulting to X".
 

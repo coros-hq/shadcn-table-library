@@ -2,13 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.shad-table.dev/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.shad-table.dev/ai-skill</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shad-table.dev/ai-skill/build</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shad-table.dev/ai-skill/plan</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shad-table.dev/ai-skill/scale</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.shad-table.dev/ai-skill/understand</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -38,7 +62,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/bulk-actions-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -56,7 +80,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/column-pinning-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -68,7 +92,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/conditional-formatting-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -86,7 +110,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/data-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -152,7 +176,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/grouped-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -182,7 +206,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/kpi-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -206,7 +230,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/master-detail</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -218,7 +242,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/mobile-cards-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -242,7 +266,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/production-dashboard-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -266,7 +290,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/resizable-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -314,7 +338,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/storybook</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -338,19 +362,19 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/tree-select</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.shad-table.dev/tree-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.shad-table.dev/utility-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -368,7 +392,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/column-pinning-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -380,13 +404,13 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/conditional-formatting-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/data-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -428,7 +452,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/grouped-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -446,13 +470,13 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/inventory-allocation-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/kpi-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -470,19 +494,19 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/master-detail</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/mobile-cards-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/params-filter-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -494,7 +518,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/production-dashboard-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -506,7 +530,7 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/resizable-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -548,19 +572,19 @@
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/tree-select</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/tree-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.shad-table.dev/v9/utility-table</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

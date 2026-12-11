@@ -199,3 +199,18 @@ writeFileSync(join(OUT, 'catalog.md'), lines.join('\n'))
 console.log(
   `Wrote ${items.length} blocks and ${patterns.length} patterns to ${OUT}/catalog.{json,md}`,
 )
+
+// The skill's own links must resolve: SKILL.md routes to these files and
+// the profiler script, so a rename or deletion fails the build instead of
+// leaving the agent with a dead link.
+const skillText = readFileSync(join(SKILL, 'SKILL.md'), 'utf8')
+const missing = [...skillText.matchAll(/\]\((references\/[^)#]+)/g)]
+  .map((m) => m[1])
+  .filter((rel) => !existsSync(join(SKILL, rel)))
+if (!existsSync(join(SKILL, 'scripts/profile-data.cjs'))) {
+  missing.push('scripts/profile-data.cjs')
+}
+if (missing.length) {
+  console.error(`SKILL.md links missing files: ${missing.join(', ')}`)
+  process.exit(1)
+}

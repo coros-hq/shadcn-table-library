@@ -37,18 +37,20 @@ interface Category {
   links: NavLink[]
 }
 
+// The agent skill pages are guides, not tables: the hero links to them
+const GUIDE_GROUP = 'Agent skill'
+
 // Derived from the sidebar so every docs page is linked from the homepage.
 const categories: Category[] = [
   {
     title: 'Data Table',
     links: topLevelLinks.filter(
-      (link) =>
-        !['/migrate-v9', '/builder', '/ai-skill', '/storybook'].includes(
-          link.to,
-        ),
+      (link) => !['/migrate-v9', '/builder', '/storybook'].includes(link.to),
     ),
   },
-  ...navGroups.map((group) => ({ title: group.title, links: group.items })),
+  ...navGroups
+    .filter((group) => group.title !== GUIDE_GROUP)
+    .map((group) => ({ title: group.title, links: group.items })),
 ]
 
 // Guides are not tables, so they stay out of the count

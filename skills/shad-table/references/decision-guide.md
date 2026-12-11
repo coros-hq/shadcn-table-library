@@ -35,7 +35,7 @@ Use after reading `catalog.md`. Walk the forks in order; the first fork that mat
 | edit the record beside the list   | `split-detail-table`                                       |
 | one child per parent, card beside | `tree-table-detail-card`                                   |
 
-**Server vs client**: client blocks hold every row in memory. Above ~10k rows, or when the API pages, keep the primary block's UI and take the data layer from `server-combined-table` (jump to page N, totals) or `infinite-scroll-table` (feeds, no totals). Combine with `query-mutations-table` when edits also go to the API.
+**Server vs client**: client blocks hold every row in memory (the data profile's `card.source` gives the row count; for a table that is already slow, [`scaling.md`](scaling.md) picks the rung). Above ~10k rows, or when the API pages, keep the primary block's UI and take the data layer from `server-combined-table` (jump to page N, totals) or `infinite-scroll-table` (feeds, no totals). Combine with `query-mutations-table` when edits also go to the API.
 
 **Selection**: export only → `export-selected-table` · act on rows → `bulk-actions-table` · hierarchical → `tree-table-selection`.
 

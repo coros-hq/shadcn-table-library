@@ -68,6 +68,10 @@ import { Route as TreeReorderRouteImport } from './routes/tree-reorder'
 import { Route as TreeSelectRouteImport } from './routes/tree-select'
 import { Route as TreeTableRouteImport } from './routes/tree-table'
 import { Route as UtilityTableRouteImport } from './routes/utility-table'
+import { Route as AiSkillBuildRouteImport } from './routes/ai-skill.build'
+import { Route as AiSkillPlanRouteImport } from './routes/ai-skill.plan'
+import { Route as AiSkillScaleRouteImport } from './routes/ai-skill.scale'
+import { Route as AiSkillUnderstandRouteImport } from './routes/ai-skill.understand'
 import { Route as RBuilderDotjsonRouteImport } from './routes/r.builder[.]json'
 import { Route as V9IndexRouteImport } from './routes/v9/index'
 import { Route as V9AnimatedIconsTableRouteImport } from './routes/v9/animated-icons-table'
@@ -405,6 +409,26 @@ const UtilityTableRoute = UtilityTableRouteImport.update({
   path: '/utility-table',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiSkillBuildRoute = AiSkillBuildRouteImport.update({
+  id: '/build',
+  path: '/build',
+  getParentRoute: () => AiSkillRoute,
+} as any)
+const AiSkillPlanRoute = AiSkillPlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
+  getParentRoute: () => AiSkillRoute,
+} as any)
+const AiSkillScaleRoute = AiSkillScaleRouteImport.update({
+  id: '/scale',
+  path: '/scale',
+  getParentRoute: () => AiSkillRoute,
+} as any)
+const AiSkillUnderstandRoute = AiSkillUnderstandRouteImport.update({
+  id: '/understand',
+  path: '/understand',
+  getParentRoute: () => AiSkillRoute,
+} as any)
 const RBuilderDotjsonRoute = RBuilderDotjsonRouteImport.update({
   id: '/r/builder.json',
   path: '/r/builder.json',
@@ -596,7 +620,7 @@ const V9UtilityTableRoute = V9UtilityTableRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/ai-skill': typeof AiSkillRoute
+  '/ai-skill': typeof AiSkillRouteWithChildren
   '/animated-icons-table': typeof AnimatedIconsTableRoute
   '/anomaly-investigation-table': typeof AnomalyInvestigationTableRoute
   '/async-actions-table': typeof AsyncActionsTableRoute
@@ -654,6 +678,10 @@ export interface FileRoutesByFullPath {
   '/tree-select': typeof TreeSelectRoute
   '/tree-table': typeof TreeTableRoute
   '/utility-table': typeof UtilityTableRoute
+  '/ai-skill/build': typeof AiSkillBuildRoute
+  '/ai-skill/plan': typeof AiSkillPlanRoute
+  '/ai-skill/scale': typeof AiSkillScaleRoute
+  '/ai-skill/understand': typeof AiSkillUnderstandRoute
   '/r/builder.json': typeof RBuilderDotjsonRoute
   '/v9/animated-icons-table': typeof V9AnimatedIconsTableRoute
   '/v9/async-actions-table': typeof V9AsyncActionsTableRoute
@@ -694,7 +722,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/ai-skill': typeof AiSkillRoute
+  '/ai-skill': typeof AiSkillRouteWithChildren
   '/animated-icons-table': typeof AnimatedIconsTableRoute
   '/anomaly-investigation-table': typeof AnomalyInvestigationTableRoute
   '/async-actions-table': typeof AsyncActionsTableRoute
@@ -752,6 +780,10 @@ export interface FileRoutesByTo {
   '/tree-select': typeof TreeSelectRoute
   '/tree-table': typeof TreeTableRoute
   '/utility-table': typeof UtilityTableRoute
+  '/ai-skill/build': typeof AiSkillBuildRoute
+  '/ai-skill/plan': typeof AiSkillPlanRoute
+  '/ai-skill/scale': typeof AiSkillScaleRoute
+  '/ai-skill/understand': typeof AiSkillUnderstandRoute
   '/r/builder.json': typeof RBuilderDotjsonRoute
   '/v9/animated-icons-table': typeof V9AnimatedIconsTableRoute
   '/v9/async-actions-table': typeof V9AsyncActionsTableRoute
@@ -793,7 +825,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/ai-skill': typeof AiSkillRoute
+  '/ai-skill': typeof AiSkillRouteWithChildren
   '/animated-icons-table': typeof AnimatedIconsTableRoute
   '/anomaly-investigation-table': typeof AnomalyInvestigationTableRoute
   '/async-actions-table': typeof AsyncActionsTableRoute
@@ -851,6 +883,10 @@ export interface FileRoutesById {
   '/tree-select': typeof TreeSelectRoute
   '/tree-table': typeof TreeTableRoute
   '/utility-table': typeof UtilityTableRoute
+  '/ai-skill/build': typeof AiSkillBuildRoute
+  '/ai-skill/plan': typeof AiSkillPlanRoute
+  '/ai-skill/scale': typeof AiSkillScaleRoute
+  '/ai-skill/understand': typeof AiSkillUnderstandRoute
   '/r/builder.json': typeof RBuilderDotjsonRoute
   '/v9/animated-icons-table': typeof V9AnimatedIconsTableRoute
   '/v9/async-actions-table': typeof V9AsyncActionsTableRoute
@@ -951,6 +987,10 @@ export interface FileRouteTypes {
     | '/tree-select'
     | '/tree-table'
     | '/utility-table'
+    | '/ai-skill/build'
+    | '/ai-skill/plan'
+    | '/ai-skill/scale'
+    | '/ai-skill/understand'
     | '/r/builder.json'
     | '/v9/animated-icons-table'
     | '/v9/async-actions-table'
@@ -1049,6 +1089,10 @@ export interface FileRouteTypes {
     | '/tree-select'
     | '/tree-table'
     | '/utility-table'
+    | '/ai-skill/build'
+    | '/ai-skill/plan'
+    | '/ai-skill/scale'
+    | '/ai-skill/understand'
     | '/r/builder.json'
     | '/v9/animated-icons-table'
     | '/v9/async-actions-table'
@@ -1147,6 +1191,10 @@ export interface FileRouteTypes {
     | '/tree-select'
     | '/tree-table'
     | '/utility-table'
+    | '/ai-skill/build'
+    | '/ai-skill/plan'
+    | '/ai-skill/scale'
+    | '/ai-skill/understand'
     | '/r/builder.json'
     | '/v9/animated-icons-table'
     | '/v9/async-actions-table'
@@ -1188,7 +1236,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AiSkillRoute: typeof AiSkillRoute
+  AiSkillRoute: typeof AiSkillRouteWithChildren
   AnimatedIconsTableRoute: typeof AnimatedIconsTableRoute
   AnomalyInvestigationTableRoute: typeof AnomalyInvestigationTableRoute
   AsyncActionsTableRoute: typeof AsyncActionsTableRoute
@@ -1700,6 +1748,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UtilityTableRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-skill/build': {
+      id: '/ai-skill/build'
+      path: '/build'
+      fullPath: '/ai-skill/build'
+      preLoaderRoute: typeof AiSkillBuildRouteImport
+      parentRoute: typeof AiSkillRoute
+    }
+    '/ai-skill/plan': {
+      id: '/ai-skill/plan'
+      path: '/plan'
+      fullPath: '/ai-skill/plan'
+      preLoaderRoute: typeof AiSkillPlanRouteImport
+      parentRoute: typeof AiSkillRoute
+    }
+    '/ai-skill/scale': {
+      id: '/ai-skill/scale'
+      path: '/scale'
+      fullPath: '/ai-skill/scale'
+      preLoaderRoute: typeof AiSkillScaleRouteImport
+      parentRoute: typeof AiSkillRoute
+    }
+    '/ai-skill/understand': {
+      id: '/ai-skill/understand'
+      path: '/understand'
+      fullPath: '/ai-skill/understand'
+      preLoaderRoute: typeof AiSkillUnderstandRouteImport
+      parentRoute: typeof AiSkillRoute
+    }
     '/r/builder.json': {
       id: '/r/builder.json'
       path: '/r/builder.json'
@@ -1962,9 +2038,26 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AiSkillRouteChildren {
+  AiSkillBuildRoute: typeof AiSkillBuildRoute
+  AiSkillPlanRoute: typeof AiSkillPlanRoute
+  AiSkillScaleRoute: typeof AiSkillScaleRoute
+  AiSkillUnderstandRoute: typeof AiSkillUnderstandRoute
+}
+
+const AiSkillRouteChildren: AiSkillRouteChildren = {
+  AiSkillBuildRoute: AiSkillBuildRoute,
+  AiSkillPlanRoute: AiSkillPlanRoute,
+  AiSkillScaleRoute: AiSkillScaleRoute,
+  AiSkillUnderstandRoute: AiSkillUnderstandRoute,
+}
+
+const AiSkillRouteWithChildren =
+  AiSkillRoute._addFileChildren(AiSkillRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AiSkillRoute: AiSkillRoute,
+  AiSkillRoute: AiSkillRouteWithChildren,
   AnimatedIconsTableRoute: AnimatedIconsTableRoute,
   AnomalyInvestigationTableRoute: AnomalyInvestigationTableRoute,
   AsyncActionsTableRoute: AsyncActionsTableRoute,

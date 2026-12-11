@@ -10,6 +10,15 @@ vi.mock('#/components/docs/docs-layout.tsx', () => ({
   DocsLayout: ({ children }: { children: ReactNode }) => <div>{children}</div>,
 }))
 
+// Link needs the app router; a plain anchor keeps the hrefs checkable
+vi.mock('@tanstack/react-router', () => ({
+  Link: ({ to, children, ...rest }: { to: string; children: ReactNode }) => (
+    <a href={to} {...rest}>
+      {children}
+    </a>
+  ),
+}))
+
 const blocks = catalog.items.filter((item) => item.category !== 'theme')
 
 describe('AiSkillPage catalog', () => {
@@ -43,5 +52,13 @@ describe('AiSkillPage catalog', () => {
       target: { value: 'zzz-nothing' },
     })
     expect(screen.getByText(/No block matches/)).toBeTruthy()
+  })
+
+  it('links the four modes to their pages', () => {
+    render(<AiSkillPage />)
+    for (const mode of ['Understand', 'Plan', 'Build', 'Scale']) {
+      const link = screen.getByRole('heading', { name: mode }).closest('a')
+      expect(link?.getAttribute('href')).toBe(`/ai-skill/${mode.toLowerCase()}`)
+    }
   })
 })

@@ -1,5 +1,15 @@
-import { createFileRoute } from '@tanstack/react-router'
+import {
+  Outlet,
+  createFileRoute,
+  useChildMatches,
+} from '@tanstack/react-router'
 import { AiSkillPage } from '#/components/ai-skill/ai-skill-page'
+
+// /ai-skill is the overview; the mode pages nest under it and replace it
+function AiSkillRoot() {
+  const children = useChildMatches()
+  return children.length > 0 ? <Outlet /> : <AiSkillPage />
+}
 
 export const Route = createFileRoute('/ai-skill')({
   head: () => ({
@@ -40,5 +50,5 @@ export const Route = createFileRoute('/ai-skill')({
       },
     ],
   }),
-  component: AiSkillPage,
+  component: AiSkillRoot,
 })

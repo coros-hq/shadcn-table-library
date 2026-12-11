@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
+import { Link } from '@tanstack/react-router'
+import { ArrowRight, Search } from 'lucide-react'
 
 import { DocsLayout } from '#/components/docs/docs-layout.tsx'
 import { CodeBlock } from '#/components/docs/code-block.tsx'
 import { Input } from '#/components/ui/input.tsx'
+import { modes } from '#/components/ai-skill/modes.ts'
 import catalog from '../../../skills/shad-table/references/catalog.json'
 
 interface CatalogItem {
@@ -90,10 +92,9 @@ export function AiSkillPage() {
           </h1>
           <p className="mt-3 max-w-2xl text-base text-muted-foreground text-balance">
             An agent skill for Claude Code, Cursor, Codex and any other agent
-            that reads <code>SKILL.md</code>. Describe the table you need. The
-            agent picks the block from this site that fits, installs it, and
-            adapts it to your data, data source and UI, instead of writing a
-            table from scratch.
+            that reads <code>SKILL.md</code>. It understands your data, plans
+            the tables your app needs, builds each one from the block on this
+            site that fits, and helps you scale it when the data grows.
           </p>
         </div>
 
@@ -119,8 +120,40 @@ export function AiSkillPage() {
           </p>
         </div>
 
+        <div className="space-y-4">
+          <h2 className="text-xl font-medium tracking-tight">Four modes</h2>
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            The skill picks the mode from your request. They chain: understand
+            the data, plan the tables, build them, scale them when the data
+            grows. Each page has an animated walkthrough.
+          </p>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {modes.map((mode) => (
+              <li key={mode.slug}>
+                <Link
+                  to={mode.to}
+                  className="group block h-full space-y-2 rounded-lg border p-4 transition-colors hover:border-foreground/30"
+                >
+                  <h3 className="flex items-center gap-2 font-medium">
+                    {mode.title}
+                    <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+                  </h3>
+                  <p className="text-sm text-foreground">
+                    &ldquo;{mode.ask}&rdquo;
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    {mode.tagline}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <div className="space-y-6">
-          <h2 className="text-xl font-medium tracking-tight">How it works</h2>
+          <h2 className="text-xl font-medium tracking-tight">
+            How building works
+          </h2>
           <ol className="space-y-5">
             {steps.map((step, i) => (
               <li key={step.title} className="space-y-1">
