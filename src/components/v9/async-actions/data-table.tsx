@@ -20,7 +20,8 @@ import { cn } from '#/lib/utils.ts'
 import { ArchiveButton, DeleteButton, SyncButton } from './action-buttons'
 import { formatLastSynced } from './data'
 import type { Source, SyncStatus } from './data'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 const statusStyle: Record<SyncStatus, { dot: string; label: string }> = {
   synced: { dot: 'bg-success', label: 'Synced' },

@@ -21,7 +21,8 @@ import {
 } from '#/components/ui/table'
 import { useState } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 interface TreeSelectDataTableProps<TData extends RowData & { children?: TData[] }> {
   columns: ColumnDef<V9Features, TData, any>[]

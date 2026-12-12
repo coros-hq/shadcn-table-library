@@ -1,7 +1,7 @@
 import type * as React from 'react'
 import { useState } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
-import { Menu } from 'lucide-react'
+import { Menu, Sparkles } from 'lucide-react'
 import DiscordIcon from '#/../public/icons/discord-logo.svg'
 import { ThemeToggle } from '#/components/docs/theme-toggle.tsx'
 import { GlobalSearch } from '#/components/docs/global-search.tsx'
@@ -125,6 +125,17 @@ function SiteTopBar({
 
       <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
         <GlobalSearch className={cn(sidebar && 'md:hidden')} />
+        <Link
+          to="/ai-skill"
+          className={cn(
+            'hidden shrink-0 items-center gap-1 rounded-sm text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:inline-flex',
+            pathname.startsWith('/ai-skill') && 'font-medium text-foreground',
+          )}
+          aria-current={pathname.startsWith('/ai-skill') ? 'page' : undefined}
+        >
+          <Sparkles className="size-3.5" aria-hidden />
+          Skill
+        </Link>
         <VersionSwitcher />
         <ThemeToggle />
         <a

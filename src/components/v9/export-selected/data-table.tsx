@@ -20,7 +20,8 @@ import { Button } from '#/components/ui/button'
 import { cn } from '#/lib/utils.ts'
 import type { Customer } from './columns'
 import { downloadFile, toCsv, toExcelHtml } from './export'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 type ExportFormat = 'csv' | 'excel'
 

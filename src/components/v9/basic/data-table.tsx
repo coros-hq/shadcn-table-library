@@ -39,7 +39,8 @@ import {
   SelectValue,
 } from '#/components/ui/select'
 import { Input } from '#/components/ui/input'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<V9Features, TData, any>[]

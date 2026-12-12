@@ -34,7 +34,8 @@ import { StatusIcon, hiddenColumns } from './columns'
 import { environments, statuses } from './data'
 import type { Deployment, DeploymentStatus } from './data'
 import { FacetedFilter } from './faceted-filter'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 const datePresets = [
   { value: 'all', label: 'All time', days: undefined },

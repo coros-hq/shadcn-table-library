@@ -28,6 +28,19 @@ export const Route = createFileRoute('/ai-skill')({
           'Agent Skill: pick and adapt the right shadcn table — ShadTable',
       },
       {
+        property: 'og:image',
+        content: 'https://www.shad-table.dev/og-ai-skill.png',
+      },
+      {
+        property: 'og:image:alt',
+        content:
+          'The shad-table agent skill: understand your data, plan your tables, build them and scale them',
+      },
+      {
+        name: 'twitter:image',
+        content: 'https://www.shad-table.dev/og-ai-skill.png',
+      },
+      {
         property: 'og:description',
         content:
           'Describe the table you need; the agent picks one of 55 shadcn/ui table blocks, installs it and adapts it to your app.',

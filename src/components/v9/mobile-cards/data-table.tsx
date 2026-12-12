@@ -12,7 +12,8 @@ import {
   TableRow,
 } from '#/components/ui/table'
 import { cn } from '#/lib/utils.ts'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<V9Features, TData, any>[]

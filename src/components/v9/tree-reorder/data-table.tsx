@@ -34,7 +34,8 @@ import {
   TableHeader,
   TableRow,
 } from '#/components/ui/table'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 type TreeNode = { id: string; children?: TreeNode[] }
 

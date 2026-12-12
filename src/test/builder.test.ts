@@ -9,9 +9,8 @@ import {
 import {
   applyFacets,
   applyRules,
-  operators,
+  operators, emptyFacet 
 } from '#/components/builder/filters'
-import { emptyFacet } from '#/components/builder/filters'
 import { parse, validate } from '#/components/builder/editable-cell'
 import type { EditField } from '#/components/builder/editable-cell'
 import { toCsv, toExcelHtml } from '#/components/builder/export-menu'

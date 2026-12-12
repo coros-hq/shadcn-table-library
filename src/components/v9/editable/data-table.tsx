@@ -21,7 +21,8 @@ import { Input } from '#/components/ui/input'
 import { cn } from '#/lib/utils.ts'
 import type { FieldConfig, Product } from './columns'
 import { editableFields } from './columns'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 interface HistoryEntry {
   rowId: string
@@ -123,7 +124,7 @@ export function EditableTable({ data, onDataChange }: EditableTableProps) {
     setEditingCell(null)
     if (!row) return
 
-    const previousValue = row[columnId as keyof Product] as string | number
+    const previousValue = row[columnId as keyof Product]
     if (previousValue === parsedValue) return
 
     onDataChange((prev) =>
@@ -137,8 +138,8 @@ export function EditableTable({ data, onDataChange }: EditableTableProps) {
     setHistory((prev) => {
       if (prev.length === 0) return prev
       const last = prev[prev.length - 1]
-      onDataChange((data) =>
-        data.map((r) =>
+      onDataChange((rows) =>
+        rows.map((r) =>
           r.id === last.rowId ? { ...r, [last.columnId]: last.previousValue } : r,
         ),
       )

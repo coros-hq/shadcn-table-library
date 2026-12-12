@@ -20,7 +20,8 @@ import {
 import { useState } from 'react'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 import { Input } from '#/components/ui/input'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 interface TreeDataTableProps<TData extends RowData & { children?: TData[] }> {
   columns: ColumnDef<V9Features, TData, any>[]

@@ -1,7 +1,7 @@
 'use client'
 
 import { createColumnHelper } from '@tanstack/react-table-v9'
-import { v9Features } from '#/lib/table-v9-features.ts'
+import type { v9Features } from '#/lib/table-v9-features.ts'
 
 // This type is used to define the shape of our data.
 // You can use a Zod schema here if you want.

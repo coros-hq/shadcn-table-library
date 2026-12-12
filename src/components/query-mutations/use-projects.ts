@@ -96,7 +96,7 @@ const toSave = (m: Mutation<unknown, Error, unknown, unknown>) => ({
 export function useRowSaves(): Map<string, RowSave> {
   const mutations = useMutationState({
     filters: { mutationKey: updateKey },
-    select: (m) => toSave(m as Mutation<unknown, Error, unknown, unknown>),
+    select: (m) => toSave(m),
   })
 
   const latest = new Map<string, ReturnType<typeof toSave>>()

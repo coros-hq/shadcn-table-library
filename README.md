@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://www.shad-table.dev/">Docs</a> ·
+  <a href="https://www.shad-table.dev/ai-skill">Agent skill</a> ·
   <a href="./registry.json">Registry</a> ·
   <a href="./CONTRIBUTING.md">Contributing</a> ·
   <a href="https://www.shad-table.dev/migrate-v9">v8 → v9 migration</a>
@@ -15,7 +16,7 @@
 
 ShadTable is 54 table components for [shadcn/ui](https://ui.shadcn.com) and [TanStack Table](https://tanstack.com/table) v8 and v9: the hard ones, like server-side filtering, trees, pivots, spreadsheets, review queues and realtime editing. Each has a live demo, the full source and a "How it works" walkthrough, and installs on its own with `npx shadcn add`.
 
-**Three ways in:** [browse the docs](https://www.shad-table.dev/), build one in the [Table Builder](https://www.shad-table.dev/builder) (add your columns or import them from a CSV or JSON sample, then copy the code), or let your agent pick one with the [agent skill](#use-with-ai-agents).
+**Three ways in:** [browse the docs](https://www.shad-table.dev/), build one in the [Table Builder](https://www.shad-table.dev/builder) (add your columns or import them from a CSV or JSON sample, then copy the code), or let your agent pick one with the [agent skill](#agent-skill).
 
 Live docs: https://www.shad-table.dev/
 
@@ -35,15 +36,30 @@ This drops the component's files into `components/tables/<name>/` in your projec
 
 The full list of installable names is in [`registry.json`](./registry.json), and the published index is at https://www.shad-table.dev/r/registry.json.
 
-## Use with AI agents
+## Agent skill
 
-[`skills/shad-table`](./skills/shad-table) is an agent skill for Claude Code, Cursor, Codex and other agents that read `SKILL.md`. Describe the table you need ("an audit log for 2M events", "edit prices and save to our API", "roles × permissions"); the agent fills in a requirements card, picks the block that fits from a [catalog](./skills/shad-table/references/catalog.md) of all 54, installs it, and adapts it to your data, data source and UI.
+[`skills/shad-table`](./skills/shad-table) is an agent skill for Claude Code, Cursor, Codex and other agents that read `SKILL.md`. It does more than pick a table: it reads your data, plans the tables your app needs, builds them from the [catalog](./skills/shad-table/references/catalog.md) of all 54 blocks, and fixes them when they get slow.
+
+<p align="center">
+  <a href="https://www.shad-table.dev/ai-skill">
+    <img src="./.github/assets/skill-demo.gif" alt="The Scale mode: the agent measures a slow 60k-row orders table, finds the causes, moves it to server paging and measures again" width="640" />
+  </a>
+</p>
 
 ```bash
 npx skills add coros-hq/shadcn-table-library
 ```
 
 Or copy `skills/shad-table/` into your project's `.claude/skills/` (or your agent's skills folder).
+
+| Mode                                                         | You say                                           | You get                                                   |
+| ------------------------------------------------------------ | ------------------------------------------------- | --------------------------------------------------------- |
+| [Understand](https://www.shad-table.dev/ai-skill/understand) | "Here is `customers.csv`. How should we show it?" | Field roles, filters, sensitive columns, client or server |
+| [Plan](https://www.shad-table.dev/ai-skill/plan)             | "Plan the tables for our back office."            | A brief per table, with a runner-up and a scale forecast  |
+| [Build](https://www.shad-table.dev/ai-skill/build)           | "Add an orders table with inline status edits."   | The right block, installed and wired to your data         |
+| [Scale](https://www.shad-table.dev/ai-skill/scale)           | "Search is slow on our 60k orders."               | Measured causes, a fix up the ladder, before and after    |
+
+Still in development: please [open an issue](https://github.com/coros-hq/shadcn-table-library/issues/new) with feedback.
 
 ## TanStack Table v8 and v9
 

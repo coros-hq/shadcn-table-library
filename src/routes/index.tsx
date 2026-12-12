@@ -110,9 +110,9 @@ function Home() {
                 </Link>
                 <Link
                   to="/ai-skill"
-                  className="rounded-md border px-2.5 py-1 font-medium transition-colors hover:bg-muted"
+                  className="rounded-md border border-primary/40 bg-primary/5 px-2.5 py-1 font-medium text-primary transition-colors hover:bg-primary/10"
                 >
-                  Agent skill →
+                  New: agent skill →
                 </Link>
               </div>
 

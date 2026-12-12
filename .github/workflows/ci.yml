@@ -34,12 +34,9 @@ jobs:
         run: npm run build
 
   lint:
-    name: Lint (advisory)
+    name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # The codebase has a backlog of lint errors; this reports them without
-    # blocking merges. Remove continue-on-error once the backlog is cleared.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

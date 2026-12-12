@@ -1,4 +1,5 @@
-import { columns, type Employee } from './columns'
+import { columns  } from './columns'
+import type {Employee} from './columns';
 import { DataTable } from './data-table'
 
 export const data: Employee[] = [

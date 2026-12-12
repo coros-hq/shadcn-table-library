@@ -105,7 +105,7 @@ export function ProjectsTable({ api }: { api: ProjectsApi }) {
           </TableHeader>
           <TableBody>
             {projects.isPending ? (
-              Array.from({ length: 5 }, (_, i) => (
+              Array.from({ length: 5 }, (_row, i) => (
                 <TableRow key={i}>
                   {columns.map((_, j) => (
                     <TableCell key={j} className="h-12">

@@ -4,7 +4,7 @@ import { createProjectsApi } from '#/components/query-mutations/api'
 import { QueryMutationsDemo } from '#/components/query-mutations'
 
 const budget = () =>
-  screen.getByLabelText('Budget of Billing migration') as HTMLInputElement
+  screen.getByLabelText<HTMLInputElement>('Budget of Billing migration')
 
 async function editBudget(value: string) {
   const input = budget()
@@ -54,16 +54,16 @@ describe('QueryMutationsDemo', () => {
     await screen.findByLabelText('Budget of Billing migration')
     fireEvent.click(screen.getByLabelText('Make saves fail'))
 
-    const name = screen.getByLabelText(
+    const name = screen.getByLabelText<HTMLInputElement>(
       'Name of Billing migration',
-    ) as HTMLInputElement
+    )
     fireEvent.focus(name)
     fireEvent.change(name, { target: { value: 'Billing v2' } })
     fireEvent.blur(name)
     expect(name.value).toBe('Billing v2')
     expect(await screen.findByText(/change undone/)).toBeTruthy()
     expect(
-      (screen.getByLabelText('Name of Billing migration') as HTMLInputElement)
+      screen.getByLabelText<HTMLInputElement>('Name of Billing migration')
         .value,
     ).toBe('Billing migration')
   })

@@ -223,11 +223,11 @@ describe('privacy', () => {
 
   it('writes the records only into the locally generated data.ts', () => {
     const files = generate(state, { rows })
-    const data = files.find((f) => f.path.endsWith('data.ts'))!.code
-    expect(data).toContain(`name: 'Ada Lovelace'`)
-    expect(data).toContain('seats: number | null')
-    expect(data).toContain('seats: null,')
-    expect(data).toContain('Your imported rows')
+    const dataCode = files.find((f) => f.path.endsWith('data.ts'))!.code
+    expect(dataCode).toContain(`name: 'Ada Lovelace'`)
+    expect(dataCode).toContain('seats: number | null')
+    expect(dataCode).toContain('seats: null,')
+    expect(dataCode).toContain('Your imported rows')
     const cols = files.find((f) => f.path.endsWith('columns.tsx'))!.code
     expect(cols).toContain(`row.original.seats?.toLocaleString('en-US')`)
   })
@@ -238,13 +238,13 @@ describe('privacy', () => {
       id: String(i + 1),
       seats: i,
     }))
-    const data = generate(state, { rows: many }).find((f) =>
+    const dataCode = generate(state, { rows: many }).find((f) =>
       f.path.endsWith('data.ts'),
     )!.code
-    expect(data.match(/^ {2}\{$/gm)).toHaveLength(MAX_EMBEDDED_ROWS)
-    expect(data).toContain(`The first ${MAX_EMBEDDED_ROWS} of your 60`)
+    expect(dataCode.match(/^ {2}\{$/gm)).toHaveLength(MAX_EMBEDDED_ROWS)
+    expect(dataCode).toContain(`The first ${MAX_EMBEDDED_ROWS} of your 60`)
     // No empty numbers in the embedded part, so no `| null`
-    expect(data).toContain('seats: number\n')
+    expect(dataCode).toContain('seats: number\n')
   })
 
   it('generates valid TypeScript from imported data with every feature on', () => {

@@ -20,7 +20,8 @@ import {
 } from '#/components/ui/table'
 import { useState } from 'react'
 import { cn } from '#/lib/utils.ts'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 interface GroupedDataTableProps<TData extends RowData> {
   columns: ColumnDef<V9Features, TData, any>[]

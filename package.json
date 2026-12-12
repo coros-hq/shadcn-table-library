@@ -2,6 +2,16 @@
   "name": "shadcn-table-library",
   "private": true,
   "license": "MIT",
+  "keywords": [
+    "shadcn",
+    "shadcn-ui",
+    "tanstack-table",
+    "react-table",
+    "data-table",
+    "table-components",
+    "agent-skills",
+    "claude-code"
+  ],
   "type": "module",
   "imports": {
     "#/*": "./src/*"
@@ -26,7 +36,8 @@
     "build-storybook": "npm run stories:local && storybook build",
     "stories:build": "node scripts/build-stories.mjs && npx shadcn@latest build registry-stories.json -o public/r/stories",
     "stories:local": "node scripts/build-stories.mjs --local",
-    "test:stories": "npm run stories:local && vitest run --project storybook"
+    "test:stories": "npm run stories:local && vitest run --project storybook",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

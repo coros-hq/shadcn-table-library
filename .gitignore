@@ -22,3 +22,5 @@ registry-v9.json
 registry-stories/
 registry-stories.json
 src/stories/tables/
+graphify-out/cache/
+graphify-out/20*/

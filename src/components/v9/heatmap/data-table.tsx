@@ -18,7 +18,8 @@ import {
 import { cn } from '#/lib/utils.ts'
 import type { HeatmapRow } from './heatmap'
 import { getHeatColor, getHeatmapRange } from './heatmap'
-import { v9Features, type V9Features } from '#/lib/table-v9-features.ts'
+import { v9Features  } from '#/lib/table-v9-features.ts'
+import type {V9Features} from '#/lib/table-v9-features.ts';
 
 interface HeatmapTableProps {
   columns: string[]

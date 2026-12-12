@@ -19,8 +19,8 @@ import {
 import { FilterToolbar } from './filter-toolbar'
 import { ActiveFilterChips } from './active-filter-chips'
 import { conditionFilterFn } from './filter-fns'
-import { filterToolbarFeatures, type FilterToolbarFeatures } from './types'
-import './types'
+import { filterToolbarFeatures  } from './types'
+import type {FilterToolbarFeatures} from './types';
 
 type Task = {
   id: string

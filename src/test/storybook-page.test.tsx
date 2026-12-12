@@ -69,6 +69,15 @@ describe('InstallCommand install method', () => {
     expect(shown()).toBe('$ npx shad-table add data-table --v9')
   })
 
+  it('offers an agent prompt that names the skill and the block', () => {
+    render(<InstallCommand name="data-table" />)
+    choose('Agent')
+    expect(shown()).toBe(
+      '> Use the shad-table skill to add the data-table table to my app',
+    )
+    expect(localStorage.getItem('shad-table:install-method')).toBe('agent')
+  })
+
   it('has no method tabs for a custom command', () => {
     render(<InstallCommand name="" command="npx shadcn add x.json" />)
     expect(screen.queryByRole('tab')).toBeNull()

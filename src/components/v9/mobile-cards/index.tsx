@@ -1,4 +1,5 @@
-import { columns, type Order } from './columns'
+import { columns  } from './columns'
+import type {Order} from './columns';
 import { DataTable } from './data-table'
 import { ViewportToggle } from './viewport-toggle'
 

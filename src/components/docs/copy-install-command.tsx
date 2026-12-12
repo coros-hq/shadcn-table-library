@@ -9,7 +9,7 @@ import { Tabs, TabsList, TabsTrigger } from '#/components/ui/tabs.tsx'
 
 const REGISTRY_BASE_URL = 'https://www.shad-table.dev/r'
 
-type Method = 'shadcn' | 'cli'
+type Method = 'shadcn' | 'cli' | 'agent'
 
 // One choice for every install command on the site, remembered across pages
 const METHOD_KEY = 'shad-table:install-method'
@@ -17,7 +17,8 @@ const METHOD_EVENT = 'shad-table:install-method-change'
 
 function readMethod(): Method {
   try {
-    return localStorage.getItem(METHOD_KEY) === 'cli' ? 'cli' : 'shadcn'
+    const saved = localStorage.getItem(METHOD_KEY)
+    return saved === 'cli' || saved === 'agent' ? saved : 'shadcn'
   } catch {
     return 'shadcn'
   }
@@ -48,14 +49,15 @@ export function InstallCommand({
     setMethod(readMethod())
     const sync = (event: Event) => {
       const next = (event as CustomEvent<string>).detail
-      if (next === 'shadcn' || next === 'cli') setMethod(next)
+      if (next === 'shadcn' || next === 'cli' || next === 'agent')
+        setMethod(next)
     }
     window.addEventListener(METHOD_EVENT, sync)
     return () => window.removeEventListener(METHOD_EVENT, sync)
   }, [])
 
   function changeMethod(next: string) {
-    if (next !== 'shadcn' && next !== 'cli') return
+    if (next !== 'shadcn' && next !== 'cli' && next !== 'agent') return
     setMethod(next)
     try {
       localStorage.setItem(METHOD_KEY, next)
@@ -67,9 +69,11 @@ export function InstallCommand({
 
   const command =
     commandOverride ??
-    (method === 'cli'
-      ? `npx shad-table add ${name}${isV9 ? ' --v9' : ''}`
-      : `npx shadcn add ${REGISTRY_BASE_URL}/${name}${isV9 ? '-v9' : ''}.json`)
+    (method === 'agent'
+      ? `Use the shad-table skill to add the ${name} table to my app${isV9 ? ' (TanStack Table v9)' : ''}`
+      : method === 'cli'
+        ? `npx shad-table add ${name}${isV9 ? ' --v9' : ''}`
+        : `npx shadcn add ${REGISTRY_BASE_URL}/${name}${isV9 ? '-v9' : ''}.json`)
 
   async function handleCopy() {
     try {
@@ -100,6 +104,13 @@ export function InstallCommand({
             >
               CLI
             </TabsTrigger>
+            <TabsTrigger
+              value="agent"
+              className={methodTrigger}
+              title="Ask your AI agent: needs the shad-table skill (shad-table.dev/ai-skill)"
+            >
+              Agent
+            </TabsTrigger>
           </TabsList>
         </Tabs>
       )}
@@ -107,14 +118,22 @@ export function InstallCommand({
         tabIndex={0}
         className="min-w-0 flex-1 overflow-x-auto rounded-sm font-mono text-xs whitespace-nowrap text-inset-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
-        <span className="text-inset-muted select-none">$ </span>
+        <span className="text-inset-muted select-none">
+          {method === 'agent' ? '> ' : '$ '}
+        </span>
         <span className="select-all">{command}</span>
       </code>
       <Button
         type="button"
         variant="ghost"
         size="icon"
-        aria-label={copied ? 'Copied' : 'Copy install command'}
+        aria-label={
+          copied
+            ? 'Copied'
+            : method === 'agent'
+              ? 'Copy prompt'
+              : 'Copy install command'
+        }
         onClick={handleCopy}
         className="size-7 shrink-0 text-inset-muted hover:bg-inset-foreground/10 hover:text-inset-foreground"
       >
