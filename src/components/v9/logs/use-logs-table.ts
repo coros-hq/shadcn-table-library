@@ -5,8 +5,8 @@ import {
 } from '@tanstack/react-table-v9'
 import type { FilterFn, TableOptions } from '@tanstack/react-table-v9'
 import type { LogEntry } from './data'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 export const PAGE_SIZE = 20
 

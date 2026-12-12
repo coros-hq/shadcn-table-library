@@ -25,8 +25,8 @@ import {
 } from '#/components/ui/select'
 import type { AggregationType, PivotRow, SalesRecord } from './pivot'
 import { pivotData } from './pivot'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 const DIMENSIONS: { value: keyof SalesRecord; label: string }[] = [
   { value: 'region', label: 'Region' },

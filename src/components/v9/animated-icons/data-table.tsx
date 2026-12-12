@@ -14,8 +14,8 @@ import { TrashIcon } from '#/components/ui/icons/trash-icon.tsx'
 import type { IconHandle } from '#/lib/animated-icon.ts'
 import { cn } from '#/lib/utils.ts'
 import type { TeamMember } from './columns'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface AnimatedIconsTableProps {
   data: TeamMember[]

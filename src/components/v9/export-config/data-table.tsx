@@ -22,8 +22,8 @@ import { applyExportConfig, defaultExportConfig } from './export-config'
 import type { ExportConfig } from './export-config'
 import { ExportDialog } from './export-dialog'
 import { downloadFile, toCsv, toExcelHtml } from './export'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface ExportConfigTableProps {
   columns: ColumnDef<V9Features, Order, any>[]

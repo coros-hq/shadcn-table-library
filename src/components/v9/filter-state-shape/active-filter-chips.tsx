@@ -1,6 +1,6 @@
 import { X } from "lucide-react";
 import { Badge } from '#/components/ui/badge';
-import type { ActiveFilter } from "./type";
+import type { ActiveFilter } from "./type"
 import { Button } from '#/components/ui/button';
 import { format } from "date-fns";
 

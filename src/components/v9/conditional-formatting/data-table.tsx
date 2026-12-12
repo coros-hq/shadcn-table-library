@@ -5,7 +5,7 @@ import {
   flexRender,
   useTable,
 } from '@tanstack/react-table-v9'
-import type { ColumnDef, SortingState, RowData} from '@tanstack/react-table-v9'
+import type { ColumnDef, SortingState, RowData } from '@tanstack/react-table-v9'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
 
 import {
@@ -16,8 +16,8 @@ import {
   TableHeader,
   TableRow,
 } from '#/components/ui/table'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<V9Features, TData, any>[]

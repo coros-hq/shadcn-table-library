@@ -28,8 +28,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '#/components/ui/select'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface FilterOption {
   value: string

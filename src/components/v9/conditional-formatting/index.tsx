@@ -1,5 +1,5 @@
-import { columns  } from './columns'
-import type {InventoryItem} from './columns';
+import { columns } from './columns'
+import type { InventoryItem } from './columns'
 import { DataTable } from './data-table'
 
 export const data: InventoryItem[] = [

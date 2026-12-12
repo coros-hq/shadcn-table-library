@@ -23,7 +23,7 @@ import {
   flexRender,
   useTable,
 } from '@tanstack/react-table-v9'
-import type { Cell, ColumnDef, ExpandedState, Row, RowData} from '@tanstack/react-table-v9'
+import type { Cell, ColumnDef, ExpandedState, Row, RowData } from '@tanstack/react-table-v9'
 import { GripVertical } from 'lucide-react'
 
 import {
@@ -34,8 +34,8 @@ import {
   TableHeader,
   TableRow,
 } from '#/components/ui/table'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 type TreeNode = { id: string; children?: TreeNode[] }
 

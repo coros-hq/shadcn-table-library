@@ -15,8 +15,8 @@ import {
   TableRow,
 } from '#/components/ui/table'
 import type { Kpi } from './kpi'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface KpiTableProps {
   columns: ColumnDef<V9Features, Kpi, any>[]

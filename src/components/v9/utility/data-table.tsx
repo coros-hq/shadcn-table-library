@@ -5,7 +5,7 @@ import {
   flexRender,
   useTable,
 } from '@tanstack/react-table-v9'
-import type { ColumnDef, RowData} from '@tanstack/react-table-v9'
+import type { ColumnDef, RowData } from '@tanstack/react-table-v9'
 import { FileSpreadsheet, FileText, Printer } from 'lucide-react'
 
 import {
@@ -26,8 +26,8 @@ import {
 } from '#/components/ui/select'
 import { cn } from '#/lib/utils.ts'
 import { downloadFile, toCsv, toExcelHtml } from './export'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 type Density = 'compact' | 'comfortable' | 'spacious'
 

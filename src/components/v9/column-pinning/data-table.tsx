@@ -5,7 +5,7 @@ import {
   flexRender,
   useTable,
 } from '@tanstack/react-table-v9'
-import type { Column, ColumnDef, ColumnPinningState, RowData} from '@tanstack/react-table-v9'
+import type { Column, ColumnDef, ColumnPinningState, RowData } from '@tanstack/react-table-v9'
 import { useState } from 'react'
 import { ArrowLeftToLine, ArrowRightToLine, PinOff } from 'lucide-react'
 
@@ -19,8 +19,8 @@ import {
 } from '#/components/ui/table'
 import { Button } from '#/components/ui/button'
 import { cn } from '#/lib/utils.ts'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface DataTableProps<TData extends RowData> {
   columns: ColumnDef<V9Features, TData, any>[]

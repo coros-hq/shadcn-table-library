@@ -8,7 +8,7 @@ import {
   useTable,
 } from '@tanstack/react-table-v9'
 
-import type { ColumnDef, ColumnFiltersState, RowData} from '@tanstack/react-table-v9'
+import type { ColumnDef, ColumnFiltersState, RowData } from '@tanstack/react-table-v9'
 import type { DateRange } from 'react-day-picker'
 
 import {
@@ -30,8 +30,8 @@ import {
 import { MultiSelectFilter } from '#/components/ui/multiple-select-filter'
 import { ActiveFilterChips } from './active-filter-chips'
 import type { ActiveFilter } from './type'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface FilterOption {
   value: string

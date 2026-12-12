@@ -9,7 +9,7 @@ import {
   getDefaultClassNames
   
 } from "react-day-picker"
-import type {DayButton} from "react-day-picker";
+import type { DayButton } from "react-day-picker"
 
 import { cn } from "#/lib/utils.ts"
 import { Button, buttonVariants } from "#/components/ui/button.tsx"

@@ -38,8 +38,8 @@ import {
 import { cn } from '#/lib/utils.ts'
 import type { User } from './columns'
 import { Route } from '#/routes/v9/server-filter'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface DataTableProps {
   columns: ColumnDef<V9Features, User>[]

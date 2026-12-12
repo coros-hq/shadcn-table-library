@@ -1,5 +1,5 @@
-import { columns  } from './columns'
-import type {TeamMember} from './columns';
+import { columns } from './columns'
+import type { TeamMember } from './columns'
 import { ParamsDataTable } from './data-table'
 import { useNuqsFilters } from './use-nuqs-filters'
 // Prefer no extra dependency? Swap the import/hook above for:

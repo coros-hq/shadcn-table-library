@@ -5,7 +5,7 @@ import {
   flexRender,
   useTable,
 } from '@tanstack/react-table-v9'
-import type { ColumnDef, RowData} from '@tanstack/react-table-v9'
+import type { ColumnDef, RowData } from '@tanstack/react-table-v9'
 import { X } from 'lucide-react'
 
 import {
@@ -25,8 +25,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '#/components/ui/select'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface DataTableProps<TData extends RowData & { role: string }> {
   columns: ColumnDef<V9Features, TData, any>[]

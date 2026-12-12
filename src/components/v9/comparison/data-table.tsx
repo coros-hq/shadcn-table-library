@@ -19,8 +19,8 @@ import {
 import { Button } from '#/components/ui/button'
 import { cn } from '#/lib/utils.ts'
 import type { Feature, FeatureValue, Plan } from './comparison'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface ComparisonTableProps {
   plans: Plan[]

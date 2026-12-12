@@ -21,8 +21,8 @@ import { Input } from '#/components/ui/input'
 import { cn } from '#/lib/utils.ts'
 import type { FieldConfig, Product } from './columns'
 import { editableFields } from './columns'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface HistoryEntry {
   rowId: string

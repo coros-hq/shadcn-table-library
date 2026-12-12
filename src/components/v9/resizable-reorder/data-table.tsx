@@ -23,7 +23,7 @@ import {
   flexRender,
   useTable,
 } from '@tanstack/react-table-v9'
-import type { ColumnDef, Header, RowData} from '@tanstack/react-table-v9'
+import type { ColumnDef, Header, RowData } from '@tanstack/react-table-v9'
 import { GripVertical } from 'lucide-react'
 
 import {
@@ -36,8 +36,8 @@ import {
 } from '#/components/ui/table'
 import { Button } from '#/components/ui/button'
 import { cn } from '#/lib/utils.ts'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 const STORAGE_KEY = 'resizable-table-layout'
 

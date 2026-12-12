@@ -18,8 +18,8 @@ import {
 } from '#/components/ui/table'
 import type { Order } from './columns'
 import { OrderDetail } from './order-detail'
-import { v9Features  } from '#/lib/table-v9-features.ts'
-import type {V9Features} from '#/lib/table-v9-features.ts';
+import { v9Features } from '#/lib/table-v9-features.ts'
+import type { V9Features } from '#/lib/table-v9-features.ts'
 
 interface MasterDetailTableProps {
   columns: ColumnDef<V9Features, Order, any>[]
