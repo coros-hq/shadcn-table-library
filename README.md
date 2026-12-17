@@ -29,6 +29,12 @@ Live docs: https://www.shad-table.dev/
 Every example is a [shadcn registry](https://ui.shadcn.com/docs/registry) item. Copy the install command shown above any example on the docs site, or run it directly:
 
 ```bash
+npx shadcn add coros-hq/shadcn-table-library/tree-table
+```
+
+That is the GitHub shorthand: the CLI reads the item straight from this repo, and every item has a `-v9` twin there too (`coros-hq/shadcn-table-library/tree-table-v9`). The full URL does the same thing from the docs site, and is what the docs and the banner above show:
+
+```bash
 npx shadcn add https://www.shad-table.dev/r/tree-table.json
 ```
 

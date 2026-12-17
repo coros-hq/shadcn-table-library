@@ -7,7 +7,8 @@
 // project (real `@tanstack/react-table` package, no docs-site aliases).
 //
 //   npm run registry:build
-//     1. node scripts/build-registry.mjs          stage v9 files + registry-v9.json
+//     1. node scripts/build-registry.mjs          stage v9 files, write registry-v9.json and
+//                                                 append the v9 twins to registry.json
 //     2. shadcn build registry.json               v8 items → public/r
 //     3. shadcn build registry-v9.json -o registry-v9/dist
 //     4. node scripts/build-registry.mjs publish  copy v9 items into public/r and
@@ -39,7 +40,14 @@ if (process.argv[2] === 'publish') {
   process.exit(0)
 }
 
-const registry = JSON.parse(readFileSync('registry.json', 'utf8'))
+// registry.json holds the hand-edited v8 items plus the generated `-v9` twins
+// (so GitHub installs, which read this file, can find them). Only the v8 items
+// are the source of truth; the twins are regenerated below.
+const rootRegistry = JSON.parse(readFileSync('registry.json', 'utf8'))
+const registry = {
+  ...rootRegistry,
+  items: rootRegistry.items.filter((item) => !item.name.endsWith('-v9')),
+}
 const featuresSource = readFileSync('src/lib/table-v9-features.ts', 'utf8')
 
 const stripExt = (file) => basename(file, extname(file))
@@ -144,6 +152,13 @@ const v9Items = registry.items
   }
 })
 
+// Root registry.json: v8 items, then the v9 twins. The twins point at the
+// staged, import-rewritten files in registry-v9/, which are committed so a
+// GitHub install can read them.
+writeFileSync(
+  'registry.json',
+  JSON.stringify({ ...rootRegistry, items: [...registry.items, ...v9Items] }, null, 2) + '\n',
+)
 writeFileSync(
   'registry-v9.json',
   JSON.stringify({ ...registry, name: `${registry.name}-v9`, items: v9Items }, null, 2) + '\n',

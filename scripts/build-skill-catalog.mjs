@@ -21,6 +21,7 @@ const SKILL = 'skills/shad-table'
 const OUT = join(SKILL, 'references')
 
 const registry = JSON.parse(readFileSync('registry.json', 'utf8'))
+registry.items = registry.items.filter((i) => !i.name.endsWith('-v9')) // v9 twins are generated
 const v9Names = new Set(
   JSON.parse(readFileSync('registry-v9.json', 'utf8')).items.map((i) => i.name),
 )

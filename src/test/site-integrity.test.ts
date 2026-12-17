@@ -141,7 +141,11 @@ const KNOWN_UNINSTALLABLE_IMPORTS = new Set([
   'server-combined-table',
 ])
 
-const registry = JSON.parse(read('registry.json')) as { items: RegistryItem[] }
+const rootRegistry = JSON.parse(read('registry.json')) as { items: RegistryItem[] }
+// registry.json also lists the generated `-v9` twins; the checks below are about the v8 sources
+const registry = {
+  items: rootRegistry.items.filter((item) => !item.name.endsWith('-v9')),
+}
 // The optional theme is CSS variables only: no files, no v9 twin
 const tables = registry.items.filter((item) => item.type !== 'registry:theme')
 const builtIndex = JSON.parse(read('public/r/registry.json')) as {
@@ -158,6 +162,13 @@ describe('registry', () => {
   it('has unique item names', () => {
     const names = registry.items.map((item) => item.name)
     expect(names.filter((name, i) => names.indexOf(name) !== i)).toEqual([])
+  })
+
+  it('lists a v9 twin in registry.json for every table, so GitHub installs find it', () => {
+    const listed = new Set(rootRegistry.items.map((item) => item.name))
+    expect(
+      tables.map((item) => `${item.name}-v9`).filter((name) => !listed.has(name)),
+    ).toEqual([])
   })
 
   it('has a built v8 and v9 file for every item (run `npm run registry:build`)', () => {

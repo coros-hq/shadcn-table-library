@@ -37,8 +37,9 @@ const only = onlyArg >= 0 ? new Set(args[onlyArg + 1].split(',')) : null
 // type-checked inside a Start project, so they are installed but not compiled.
 const SKIP_TYPECHECK = new Set(
   JSON.parse(readFileSync('registry.json', 'utf8'))
-    .items.filter((item) =>
-      item.files.some((file) => file.path.startsWith('src/routes/')),
+    .items.filter((item) => !item.name.endsWith('-v9'))
+    .filter((item) =>
+      item.files?.some((file) => file.path.startsWith('src/routes/')),
     )
     .flatMap((item) => [item.name, `${item.name}-v9`]),
 )

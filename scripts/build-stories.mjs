@@ -41,6 +41,7 @@ const LOCAL = 'src/stories/tables'
 const localOnly = process.argv.includes('--local')
 
 const registry = readJson('registry.json')
+registry.items = registry.items.filter((i) => !i.name.endsWith('-v9')) // v9 twins are generated
 const v9Items = new Map(
   (existsSync('registry-v9.json')
     ? readJson('registry-v9.json').items
