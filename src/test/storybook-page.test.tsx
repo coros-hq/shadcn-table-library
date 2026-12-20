@@ -4,9 +4,11 @@ import type { ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { InstallCommand } from '#/components/docs/copy-install-command.tsx'
+import { SVELTE_ITEMS, SVELTE_V9_ITEMS } from '#/lib/svelte-items.ts'
 import {
   StorybookPage,
   sampleStory,
+  sampleSvelteStory,
   tablesWithoutStory,
 } from '#/components/storybook/storybook-page.tsx'
 
@@ -78,6 +80,65 @@ describe('InstallCommand install method', () => {
     expect(localStorage.getItem('shad-table:install-method')).toBe('agent')
   })
 
+  describe('with Svelte chosen in the example previews', () => {
+    beforeEach(() => localStorage.setItem('shad-table:framework', 'svelte'))
+
+    it('installs the Svelte item with shadcn-svelte', () => {
+      render(<InstallCommand name="data-table" />)
+      expect(shown()).toBe(
+        '$ npx shadcn-svelte@latest add https://www.shad-table.dev/r/data-table-svelte.json',
+      )
+    })
+
+    it('uses the v9 Svelte item on v9 pages when there is one', () => {
+      pathname = '/v9/data-table'
+      render(<InstallCommand name="data-table" />)
+      expect(shown()).toBe(
+        '$ npx shadcn-svelte@latest add https://www.shad-table.dev/r/data-table-v9-svelte.json',
+      )
+    })
+
+    it('installs the v8 Svelte port on v9 pages when there is no v9 port', () => {
+      pathname = '/v9/csv-import-table'
+      render(<InstallCommand name="csv-import-table" />)
+      expect(SVELTE_V9_ITEMS.has('csv-import-table')).toBe(false)
+      expect(shown()).toBe(
+        '$ npx shadcn-svelte@latest add https://www.shad-table.dev/r/csv-import-table-svelte.json',
+      )
+    })
+
+    it('falls back to the React command for a table with no Svelte port', () => {
+      render(<InstallCommand name="params-filter-table" />)
+      expect(SVELTE_ITEMS.has('params-filter-table')).toBe(false)
+      expect(shown()).toBe(
+        '$ npx shadcn add https://www.shad-table.dev/r/params-filter-table.json',
+      )
+    })
+
+    it('leaves the CLI command alone: it detects the project itself', () => {
+      localStorage.setItem('shad-table:install-method', 'cli')
+      render(<InstallCommand name="data-table" />)
+      expect(shown()).toBe('$ npx shad-table add data-table')
+    })
+  })
+
+  it('lists the same Svelte items the registry publishes', () => {
+    const index = JSON.parse(readFileSync('public/r/registry.json', 'utf8'))
+    const names = index.items.map((item: { name: string }) => item.name)
+    const published = (suffix: string) =>
+      names
+        .filter(
+          (n: string) =>
+            n.endsWith(suffix) &&
+            !n.startsWith('svelte-') &&
+            (suffix !== '-svelte' || !n.endsWith('-v9-svelte')),
+        )
+        .map((n: string) => n.slice(0, -suffix.length))
+        .sort()
+    expect([...SVELTE_ITEMS].sort()).toEqual(published('-svelte'))
+    expect([...SVELTE_V9_ITEMS].sort()).toEqual(published('-v9-svelte'))
+  })
+
   it('has no method tabs for a custom command', () => {
     render(<InstallCommand name="" command="npx shadcn add x.json" />)
     expect(screen.queryByRole('tab')).toBeNull()
@@ -91,6 +152,13 @@ describe('StorybookPage', () => {
       readFileSync('public/r/stories/data-table-story.json', 'utf8'),
     )
     expect(sampleStory).toBe(published.files[0].content)
+  })
+
+  it('shows exactly the Svelte story the registry publishes', () => {
+    const published = JSON.parse(
+      readFileSync('public/r/stories/data-table-story-svelte.json', 'utf8'),
+    )
+    expect(sampleSvelteStory).toBe(published.files[0].content)
   })
 
   it('lists the tables without a story, linked to their docs', () => {

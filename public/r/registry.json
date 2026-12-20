@@ -6810,7 +6810,6 @@
       "type": "registry:block",
       "description": "Hierarchical rows with expand/collapse, sorting, and search that keeps a matching row's ancestors visible.",
       "dependencies": [
-        " : ",
         "@lucide/svelte",
         "@tanstack/table-core@^8.21.3"
       ],
@@ -6830,7 +6829,6 @@
       "type": "registry:block",
       "description": "Hierarchical rows with expand/collapse, sorting, and search that keeps a matching row's ancestors visible.",
       "dependencies": [
-        " : ",
         "@lucide/svelte",
         "@tanstack/svelte-table@^9.3.1"
       ],
@@ -6850,7 +6848,6 @@
       "type": "registry:block",
       "description": "A product catalog table where a Show variants link opens a bracketed group of variant rows, with selectable products and row actions.",
       "dependencies": [
-        " : ",
         "@lucide/svelte",
         "@tanstack/table-core@^8.21.3"
       ],
@@ -6868,7 +6865,6 @@
       "type": "registry:block",
       "description": "A product catalog table where a Show variants link opens a bracketed group of variant rows, with selectable products and row actions.",
       "dependencies": [
-        " : ",
         "@lucide/svelte",
         "@tanstack/svelte-table@^9.3.1"
       ],
@@ -7665,10 +7661,8 @@
       "type": "registry:block",
       "description": "Review a CSV before importing: map its columns to fields in the table header, highlight invalid cells, flag duplicate emails, fix rows inline or skip them, and import only the rows that are ready.",
       "dependencies": [
-        ">Don",
         "@lucide/svelte",
-        "@tanstack/table-core@^8.21.3",
-        "}\n    <"
+        "@tanstack/table-core@^8.21.3"
       ],
       "registryDependencies": [
         "badge",

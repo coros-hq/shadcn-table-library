@@ -184,8 +184,9 @@ export function ComponentPreview({
       </div>
       {active !== 'react' ? (
         <p className="border-b px-4 py-2 text-xs text-muted-foreground">
-          Source only. There&apos;s no live preview or registry item for{' '}
-          {active === 'vue' ? 'Vue' : 'Svelte'}.
+          {active === 'vue'
+            ? "Source only. There's no live preview or registry item for Vue."
+            : 'No live preview for Svelte. The install command on this page now installs the Svelte version, with shadcn-svelte or npx shad-table add.'}
         </p>
       ) : null}
       {/* The demo stands on white. Inside it, bg-background means that same

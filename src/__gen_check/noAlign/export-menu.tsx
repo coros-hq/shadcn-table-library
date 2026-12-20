@@ -13,7 +13,9 @@ import {
   DropdownMenuTrigger,
 } from '#/components/ui/dropdown-menu'
 
-import { exportTable, type ExportFormat } from './export'
+import { exportTable } from './export'
+import type { ExportFormat } from './export'
+
 export {
   toCsv,
   toExcelHtml,

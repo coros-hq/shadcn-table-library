@@ -2,6 +2,7 @@ import { DocsLayout } from '#/components/docs/docs-layout.tsx'
 import { CodeBlock } from '#/components/docs/code-block.tsx'
 import overrides from '../../../storybook.json'
 import published from '../../../public/r/stories/data-table-story.json'
+import publishedSvelte from '../../../public/r/stories/data-table-story-svelte.json'
 import catalog from '../../../skills/shad-table/references/catalog.json'
 
 const REPO = 'https://github.com/coros-hq/shadcn-table-library'
@@ -20,6 +21,9 @@ export const tablesWithoutStory = Object.entries(
 
 /** What `npx shad-table add data-table` writes next to the table. */
 export const sampleStory = published.files[0].content
+
+/** The same story in a Svelte project. */
+export const sampleSvelteStory = publishedSvelte.files[0].content
 
 const tree = `components/tables/data-table/
 ├── columns.tsx
@@ -98,7 +102,14 @@ export function StorybookPage() {
             Install tables with the shad-table CLI and each one can come with a
             Storybook story and a docs page, rendered with its demo data. The
             CLI asks first: it never sets up Storybook or writes a story without
-            your OK.
+            your OK. Using Svelte?{' '}
+            <a
+              href="#svelte"
+              className="text-foreground underline underline-offset-4"
+            >
+              Jump to the Svelte section
+            </a>
+            .
           </p>
         </div>
 
@@ -110,9 +121,10 @@ export function StorybookPage() {
             code="npx shad-table add data-table"
           />
           <p className="text-muted-foreground">
-            Needs a shadcn project (a <code>components.json</code>). Every docs
-            page has this command: pick <span className="font-mono">CLI</span>{' '}
-            in its install box.
+            Needs a shadcn or shadcn-svelte project (a{' '}
+            <code>components.json</code>). The CLI sees which one you have.
+            Every docs page has this command: pick{' '}
+            <span className="font-mono">CLI</span> in its install box.
           </p>
         </div>
 
@@ -155,6 +167,36 @@ export function StorybookPage() {
             filename="data-table.stories.tsx"
             language="tsx"
             code={sampleStory}
+          />
+        </div>
+
+        <div id="svelte" className="scroll-mt-20 space-y-3">
+          <h2 className="group text-xl font-medium tracking-tight">
+            <a href="#svelte" className="no-underline">
+              Svelte
+              <span
+                aria-hidden
+                className="ml-2 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+              >
+                #
+              </span>
+            </a>
+          </h2>
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            In a shadcn-svelte project the CLI works the same way: it installs
+            the Svelte table with <code>shadcn-svelte</code>, picks v8 or v9
+            from <code>@tanstack/svelte-table</code>, asks about Storybook, and
+            writes <code>data-table.stories.ts</code> next to the table. The
+            story renders the Svelte demo, and Storybook reads the
+            component&apos;s props for its Controls and docs page.{' '}
+            <code>storybook init</code> runs Storybook&apos;s own Svelte or
+            SvelteKit setup. Tables that have no v9 Svelte port install the v8
+            one.
+          </p>
+          <CodeBlock
+            filename="data-table.stories.ts"
+            language="ts"
+            code={sampleSvelteStory}
           />
         </div>
 
@@ -225,14 +267,22 @@ export function StorybookPage() {
             Without the CLI
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            Each story is a shadcn registry item too, one per table for both the
-            v8 and v9 builds. Install the table first: the story imports its
-            demo.
+            Each story is a registry item too, one per table for both the v8 and
+            v9 builds. Install the table first: the story imports its demo.
           </p>
           <CodeBlock
             filename="terminal"
             language="bash"
             code="npx shadcn add https://www.shad-table.dev/r/stories/data-table-story.json"
+          />
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            In a Svelte project, use shadcn-svelte and the{' '}
+            <code>-story-svelte</code> item:
+          </p>
+          <CodeBlock
+            filename="terminal"
+            language="bash"
+            code="npx shadcn-svelte@latest add https://www.shad-table.dev/r/stories/data-table-story-svelte.json"
           />
           <p className="max-w-2xl text-sm text-muted-foreground">
             {tablesWithoutStory.length} tables have no story because their demo

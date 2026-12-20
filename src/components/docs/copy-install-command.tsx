@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { Check, Copy } from 'lucide-react'
 
+import { useSnippetFramework } from '#/components/docs/framework-toggle.tsx'
+import { SVELTE_ITEMS, SVELTE_V9_ITEMS } from '#/lib/svelte-items.ts'
 import { Button } from '#/components/ui/button.tsx'
 import { Tabs, TabsList, TabsTrigger } from '#/components/ui/tabs.tsx'
 
@@ -67,13 +69,21 @@ export function InstallCommand({
     window.dispatchEvent(new CustomEvent(METHOD_EVENT, { detail: next }))
   }
 
+  // The React | Vue | Svelte choice from the example previews applies here too
+  const [framework] = useSnippetFramework()
+  const svelte = framework === 'svelte' && SVELTE_ITEMS.has(name)
+  // Some tables have a v8 Svelte port only; it still installs on its own
+  const svelteV9 = isV9 && SVELTE_V9_ITEMS.has(name)
+
   const command =
     commandOverride ??
     (method === 'agent'
       ? `Use the shad-table skill to add the ${name} table to my app${isV9 ? ' (TanStack Table v9)' : ''}`
       : method === 'cli'
         ? `npx shad-table add ${name}${isV9 ? ' --v9' : ''}`
-        : `npx shadcn add ${REGISTRY_BASE_URL}/${name}${isV9 ? '-v9' : ''}.json`)
+        : svelte
+          ? `npx shadcn-svelte@latest add ${REGISTRY_BASE_URL}/${name}${svelteV9 ? '-v9' : ''}-svelte.json`
+          : `npx shadcn add ${REGISTRY_BASE_URL}/${name}${isV9 ? '-v9' : ''}.json`)
 
   async function handleCopy() {
     try {
@@ -100,7 +110,7 @@ export function InstallCommand({
             <TabsTrigger
               value="cli"
               className={methodTrigger}
-              title="shad-table CLI: also offers a Storybook story"
+              title="shad-table CLI: also offers a Storybook story. Works in React and Svelte projects"
             >
               CLI
             </TabsTrigger>

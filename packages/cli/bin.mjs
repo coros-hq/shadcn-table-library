@@ -24,6 +24,7 @@ import {
 } from './lib/project.mjs'
 import {
   baseName,
+  publishedItems,
   storyUrl,
   tablesWithStories,
   tableUrl,
@@ -261,6 +262,24 @@ function importCssInPreview() {
   log(`Imported ${relative(cwd, css)} in ${relative(cwd, preview)}.`)
 }
 
+/**
+ * Install URLs for `names`. Not every table has a v9 Svelte port: where one is
+ * missing, a Svelte project gets the v8 port, which installs on its own.
+ */
+async function tableUrls(names, major) {
+  const framework = svelte ? 'svelte' : 'react'
+  if (!svelte || major !== 9) {
+    return names.map((name) => tableUrl(name, major, framework))
+  }
+  const published = await publishedItems()
+  return names.map((name) => {
+    const v9 = `${baseName(name)}-v9-svelte`
+    if (!published || published.has(v9)) return tableUrl(name, 9, framework)
+    log(`${baseName(name)} has no v9 Svelte port yet: installing the v8 port.`)
+    return tableUrl(name, 8, framework)
+  })
+}
+
 async function add(names) {
   if (names.length === 0)
     fail('Name at least one table, e.g. `npx shad-table add data-table`.')
@@ -271,9 +290,7 @@ async function add(names) {
   }
 
   const major = opts.v9 ? 9 : opts.v8 ? 8 : (tableMajor(cwd) ?? 8)
-  shadcnAdd(
-    names.map((name) => tableUrl(name, major, svelte ? 'svelte' : 'react')),
-  )
+  shadcnAdd(await tableUrls(names, major))
 
   await offerStories(names)
 }

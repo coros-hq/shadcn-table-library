@@ -5,7 +5,6 @@
 	"type": "registry:block",
 	"description": "A product catalog table where a Show variants link opens a bracketed group of variant rows, with selectable products and row actions.",
 	"dependencies": [
-		" : ",
 		"@lucide/svelte",
 		"@tanstack/svelte-table@^9.3.1"
 	],

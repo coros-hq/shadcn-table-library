@@ -5,7 +5,6 @@
 	"type": "registry:block",
 	"description": "Hierarchical rows with expand/collapse, sorting, and search that keeps a matching row's ancestors visible.",
 	"dependencies": [
-		" : ",
 		"@lucide/svelte",
 		"@tanstack/table-core@^8.21.3"
 	],

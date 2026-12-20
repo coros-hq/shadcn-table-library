@@ -36,7 +36,7 @@ const steps = [
   },
   {
     title: 'Install it',
-    body: 'React projects get the block with the shadcn CLI, the v8 or v9 item to match your TanStack Table version. Vue and Svelte projects get the source port copied from this repo.',
+    body: 'React projects get the block with the shadcn CLI, and Svelte projects with shadcn-svelte: the v8 or v9 item to match your TanStack Table version. Vue projects get the source port copied from this repo.',
   },
   {
     title: 'Adapt it',

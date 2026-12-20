@@ -58,10 +58,14 @@ if (!existsSync(join(REGISTRY_DIR, 'registry.json'))) {
 const index = JSON.parse(
   readFileSync(join(REGISTRY_DIR, 'registry.json'), 'utf8'),
 )
+// The index also lists the Svelte items (installed with shadcn-svelte, not this CLI).
+const isSvelte = (i) =>
+  i.name.endsWith('-svelte') || i.name.startsWith('svelte-')
+const reactItems = index.items.filter((i) => !isSvelte(i))
 // v8 first, then v9: each group installs its own @tanstack/react-table major once
 const items = [
-  ...index.items.filter((i) => !i.name.endsWith('-v9')),
-  ...index.items.filter((i) => i.name.endsWith('-v9')),
+  ...reactItems.filter((i) => !i.name.endsWith('-v9')),
+  ...reactItems.filter((i) => i.name.endsWith('-v9')),
 ].filter((i) => !only || only.has(i.name))
 
 if (items.length === 0) {

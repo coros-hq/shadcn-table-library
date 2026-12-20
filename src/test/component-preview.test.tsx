@@ -81,7 +81,7 @@ describe('ComponentPreview framework toggle', () => {
     expect(screen.getByRole('tab', { name: 'react.tsx' })).toBeTruthy()
   })
 
-  it('says a port is source only, and only for the selected port', () => {
+  it('notes the missing preview for the selected port only, and points Svelte at its install command', () => {
     renderPreview({ vueFiles, svelteFiles })
     expect(screen.queryByText(/Source only/)).toBeNull()
     choose('Vue')
@@ -89,8 +89,11 @@ describe('ComponentPreview framework toggle', () => {
       "Source only. There's no live preview or registry item for Vue.",
     )
     choose('Svelte')
-    expect(document.body.textContent).toContain('registry item for Svelte.')
-    choose('React')
     expect(screen.queryByText(/Source only/)).toBeNull()
+    expect(document.body.textContent).toContain(
+      'No live preview for Svelte. The install command on this page now installs the Svelte version',
+    )
+    choose('React')
+    expect(screen.queryByText(/No live preview for Svelte/)).toBeNull()
   })
 })

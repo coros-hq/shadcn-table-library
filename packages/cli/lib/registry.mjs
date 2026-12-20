@@ -32,3 +32,15 @@ export async function tablesWithStories(framework = 'react') {
     return null
   }
 }
+
+/** Names of every published item, or null if the index can't be fetched. */
+export async function publishedItems() {
+  try {
+    const res = await fetch(`${REGISTRY_BASE}/r/registry.json`)
+    if (!res.ok) return null
+    const index = await res.json()
+    return new Set(index.items.map((item) => item.name))
+  } catch {
+    return null
+  }
+}

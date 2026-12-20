@@ -5,10 +5,8 @@
 	"type": "registry:block",
 	"description": "Review a CSV before importing: map its columns to fields in the table header, highlight invalid cells, flag duplicate emails, fix rows inline or skip them, and import only the rows that are ready.",
 	"dependencies": [
-		">Don",
 		"@lucide/svelte",
-		"@tanstack/table-core@^8.21.3",
-		"}\n    <"
+		"@tanstack/table-core@^8.21.3"
 	],
 	"registryDependencies": [
 		"badge",
