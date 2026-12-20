@@ -222,7 +222,8 @@ function undeclaredImports(item, registryItem) {
     ),
   )
   const missing = new Set()
-  for (const file of registryItem.files) {
+  // a theme has CSS variables and no files
+  for (const file of registryItem.files ?? []) {
     const specifiers = file.content.matchAll(
       /(?:from|import)\s+['"]([^'"]+)['"]/g,
     )
@@ -257,7 +258,8 @@ for (const item of items) {
   if (!add.ok) {
     problems.push(`shadcn add failed:\n${add.output}`)
   } else {
-    for (const file of registryItem.files) {
+    // a theme has CSS variables and no files
+    for (const file of registryItem.files ?? []) {
       const name = file.target.split('/').pop()
       if (!findFile(join(root, 'src'), name)) {
         problems.push(`file did not land: ${file.target}`)
