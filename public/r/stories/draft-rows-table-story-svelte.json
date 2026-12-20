@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "draft-rows-table-story-svelte",
+	"title": "Table with Draft Rows story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for draft-rows-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './DraftRowsDemo.svelte'\n\nexport default {\n  title: \"Tables/Table with Draft Rows\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Add several rows inline as drafts, validate them as you type with errors shown once a field is left, flag likely duplicates, then save or discard the whole batch.\\n\\n### When to use it\\n\\nQuick batch entry: add several new rows inline, validate as you type, flag duplicates, then save or discard the batch.\\n\\n### Features\\n\\n`create` · `validate` · `batch-save`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `DraftActions.svelte`\\n- `DraftField.svelte`\\n- `DraftRowsDemo.svelte`\\n- `DraftRowsTable.svelte`\\n- `TextCell.svelte`\\n- `columns.ts`\\n- `data.ts`\\n- `drafts.ts`\\n- `types.ts`\\n\\n### Dependencies\\n\\n`@internationalized/date` · `@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/draft-rows-table/draft-rows-table.stories.ts"
+		}
+	]
+}

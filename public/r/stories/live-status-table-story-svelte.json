@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "live-status-table-story-svelte",
+	"title": "Live Status Indicators story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for live-status-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './LiveStatusTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Live Status Indicators\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"A service-health table whose status and latency columns update on their own on a timer, with a pulsing indicator for actively-monitored states and a Live/Paused toggle.\\n\\n### When to use it\\n\\nService health / monitoring: status and latency update on a timer, pulsing indicators, Live/Paused toggle.\\n\\n### Features\\n\\n`realtime` · `pause`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `LatencyCell.svelte`\\n- `LiveStatusTable.svelte`\\n- `LiveStatusTableDemo.svelte`\\n- `ServiceCell.svelte`\\n- `StatusIndicator.svelte`\\n- `UptimeCell.svelte`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/live-status-table/live-status-table.stories.ts"
+		}
+	]
+}

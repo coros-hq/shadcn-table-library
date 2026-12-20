@@ -1,5 +1,8 @@
 {
-  "$comment": "Overrides for scripts/build-stories.mjs. Every registry item gets a Storybook story rendering the demo exported by the file it installs as index.tsx. Only list items here when that guess is wrong (entry/export) or the demo can't render standalone (skip).",
+  "$comment": "Overrides for scripts/build-stories.mjs. Every registry item gets a Storybook story rendering the demo exported by the file it installs as index.tsx. Only list items here when that guess is wrong (entry/export; svelte = the Svelte demo's file name when it differs from the React export) or the demo can't render standalone (skip).",
+  "data-table": {
+    "svelte": "BasicTable"
+  },
   "server-pagination-table": {
     "skip": "Demo loads rows through a TanStack Start server function and reads router search params."
   },

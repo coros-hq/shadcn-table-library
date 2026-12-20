@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "change-review-table-story-svelte",
+	"title": "Diff / Change Review Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for change-review-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './ChangeReviewDemo.svelte'\n\nexport default {\n  title: \"Tables/Diff / Change Review Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Review a bulk update: products with changes are highlighted in the catalog, and each opens in a panel that slides into the table as a git-style diff to accept or reject, field by field or all at once.\\n\\n### When to use it\\n\\nReview a proposed bulk update as git-style field diffs; accept or reject per field or all.\\n\\n### Features\\n\\n`diff` · `side-panel` · `select` · `approve`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ChangeReviewDemo.svelte`\\n- `ChangeReviewTable.svelte`\\n- `DiffPanel.svelte`\\n- `HeaderLabel.svelte`\\n- `ProductCell.svelte`\\n- `ReviewCell.svelte`\\n- `ValueCell.svelte`\\n- `columns.ts`\\n- `data.ts`\\n- `diff.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/change-review-table/change-review-table.stories.ts"
+		}
+	]
+}

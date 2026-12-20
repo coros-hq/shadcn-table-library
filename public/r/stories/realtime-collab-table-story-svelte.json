@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "realtime-collab-table-story-svelte",
+	"title": "Realtime Collaborative Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for realtime-collab-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './RealtimeCollabDemo.svelte'\n\nexport default {\n  title: \"Tables/Realtime Collaborative Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Multiplayer table: other people's cursors and selected cells in their color, rows highlighted as their edits arrive live, cells locked while someone types, and a pause control.\\n\\n### When to use it\\n\\nMultiplayer editing: peer cursors and selections, live incoming edits highlighted, cells locked while someone types.\\n\\n### Features\\n\\n`edit` · `presence` · `realtime`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `RealtimeCollabDemo.svelte`\\n- `data.ts`\\n- `presence.ts`\\n\\n### Dependencies\\n\\n`@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/realtime-collab-table/realtime-collab-table.stories.ts"
+		}
+	]
+}

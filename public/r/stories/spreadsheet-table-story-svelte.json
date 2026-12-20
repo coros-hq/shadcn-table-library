@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "spreadsheet-table-story-svelte",
+	"title": "Excel-like Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for spreadsheet-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './SpreadsheetDemo.svelte'\n\nexport default {\n  title: \"Tables/Excel-like Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"A spreadsheet grid: A1 headers, keyboard navigation, range selection, type-to-edit, copy and paste, and a small formula engine (cell references, ranges, SUM, AVERAGE, MIN, MAX, COUNT).\\n\\n### When to use it\\n\\nExcel-like grid: A1 headers, arrow-key navigation, range selection, type-to-edit, copy/paste, simple formulas.\\n\\n### Features\\n\\n`edit` · `keyboard` · `range-select` · `clipboard` · `formula`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `SpreadsheetDemo.svelte`\\n- `SpreadsheetTable.svelte`\\n- `columns.ts`\\n- `data.ts`\\n- `formula.ts`\\n\\n### Dependencies\\n\\n`@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/spreadsheet-table/spreadsheet-table.stories.ts"
+		}
+	]
+}

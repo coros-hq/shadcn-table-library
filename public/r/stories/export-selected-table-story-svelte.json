@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "export-selected-table-story-svelte",
+	"title": "Export Selected Rows story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for export-selected-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './ExportSelectedDemo.svelte'\n\nexport default {\n  title: \"Tables/Export Selected Rows\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Row checkboxes with selection that persists across pages, a page-level select-all plus a Select all shortcut, and CSV or Excel export of only the selected rows.\\n\\n### When to use it\\n\\nCheckbox selection that persists across pages, select-all, export only selected rows.\\n\\n### Features\\n\\n`select` · `export` · `paginate`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ExportSelectedDemo.svelte`\\n- `ExportSelectedTable.svelte`\\n- `MrrCell.svelte`\\n- `PlanBadge.svelte`\\n- `SelectCheckbox.svelte`\\n- `columns.ts`\\n- `data.ts`\\n- `export.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/export-selected-table/export-selected-table.stories.ts"
+		}
+	]
+}

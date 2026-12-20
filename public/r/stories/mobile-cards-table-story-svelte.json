@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "mobile-cards-table-story-svelte",
+	"title": "Mobile Cards Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for mobile-cards-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './MobileCardsTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Mobile Cards Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Transforms into stacked, labeled cards below a container-query breakpoint using pure CSS display overrides on the same markup — no separate mobile component, no JS media query, no viewport dependency.\\n\\n### When to use it\\n\\nTable must work on phones: becomes labelled stacked cards below a container-query breakpoint, pure CSS, same markup.\\n\\n### Features\\n\\n`responsive`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `DataTable.svelte`\\n- `MobileCardsTableDemo.svelte`\\n- `StatusBadge.svelte`\\n- `ViewportToggle.svelte`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/mobile-cards-table/mobile-cards-table.stories.ts"
+		}
+	]
+}

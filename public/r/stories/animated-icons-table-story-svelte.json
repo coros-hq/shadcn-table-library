@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "animated-icons-table-story-svelte",
+	"title": "Animated Icons Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for animated-icons-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './AnimatedIconsTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Animated Icons Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Row actions built with Iconimate animated icons (favorite, notify, archive, delete) that animate on hover, focus, and click instead of static glyphs.\\n\\n### When to use it\\n\\nPolished row actions (favorite, notify, archive, delete) with animated icons.\\n\\n### Features\\n\\n`row-actions` · `animation`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AnimatedIconsTable.svelte`\\n- `AnimatedIconsTableDemo.svelte`\\n- `NameCell.svelte`\\n- `RowActions.svelte`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/animated-icons-table/animated-icons-table.stories.ts"
+		}
+	]
+}

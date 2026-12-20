@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "empty-state-table-story-svelte",
+	"title": "Empty State Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for empty-state-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './EmptyStateTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Empty State Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Reusable EmptyState component with a first-use state (call to action) and a no-results state (clear search) rendered inside the table body.\\n\\n### When to use it\\n\\nReusable EmptyState: first-use call to action and no-results-with-clear-search, inside the table body.\\n\\n### Features\\n\\n`empty`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AmountCell.svelte`\\n- `CustomerCell.svelte`\\n- `DataTable.svelte`\\n- `EmptyState.svelte`\\n- `EmptyStateTableDemo.svelte`\\n- `StatusBadge.svelte`\\n- `columns.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/empty-state-table/empty-state-table.stories.ts"
+		}
+	]
+}

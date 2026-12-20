@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "data-table-story-svelte",
+	"title": "Data Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for data-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './BasicTable.svelte'\n\nexport default {\n  title: \"Tables/Data Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Sortable, filterable, paginated client-side table with a composable filter toolbar.\\n\\n### When to use it\\n\\nGeneric list of records under a few thousand rows that needs sort, a search box, simple column filters and pagination. The default starting point.\\n\\n### Features\\n\\n`sort` · `filter` · `paginate`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `BasicTable.svelte`\\n- `DataTable.svelte`\\n- `DataTableFilter.svelte`\\n- `StatusPill.svelte`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/data-table/data-table.stories.ts"
+		}
+	]
+}

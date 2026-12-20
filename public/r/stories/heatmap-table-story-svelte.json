@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "heatmap-table-story-svelte",
+	"title": "Heatmap Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for heatmap-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './HeatmapTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Heatmap Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Matrix data with cell background intensity mapped to value, normalized globally across the whole table.\\n\\n### When to use it\\n\\nNumeric matrix where colour intensity shows magnitude (hour × weekday, region × product).\\n\\n### Features\\n\\n`color-scale`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `HeatCell.svelte`\\n- `HeatmapTable.svelte`\\n- `HeatmapTableDemo.svelte`\\n- `RowLabel.svelte`\\n- `data.ts`\\n- `heatmap.ts`\\n\\n### Dependencies\\n\\n`@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/heatmap-table/heatmap-table.stories.ts"
+		}
+	]
+}

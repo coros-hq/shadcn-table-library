@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "export-config-table-story-svelte",
+	"title": "Export Configuration story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for export-config-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './ExportConfigDemo.svelte'\n\nexport default {\n  title: \"Tables/Export Configuration\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Export button opens a dialog to filter by status, region, and date, pick columns and CSV or Excel, with a live count of matching rows before download.\\n\\n### When to use it\\n\\nExport dialog: filter by status/region/date, pick columns and CSV or Excel, live count before download.\\n\\n### Features\\n\\n`export` · `dialog`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AmountCell.svelte`\\n- `CheckboxGroup.svelte`\\n- `ExportConfigDemo.svelte`\\n- `ExportConfigTable.svelte`\\n- `ExportDialog.svelte`\\n- `StatusBadge.svelte`\\n- `columns.ts`\\n- `data.ts`\\n- `export-config.ts`\\n- `export.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/export-config-table/export-config-table.stories.ts"
+		}
+	]
+}

@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "grouped-table-story-svelte",
+	"title": "Grouped Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for grouped-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './GroupedTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Grouped Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Rows grouped by a column value with collapsible group headers and live subtotals via aggregationFn.\\n\\n### When to use it\\n\\nFlat rows bucketed by one column value with collapsible group headers and subtotals.\\n\\n### Features\\n\\n`group` · `aggregate` · `expand`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AmountCell.svelte`\\n- `CategoryToggle.svelte`\\n- `GroupedDataTable.svelte`\\n- `GroupedTableDemo.svelte`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/grouped-table/grouped-table.stories.ts"
+		}
+	]
+}

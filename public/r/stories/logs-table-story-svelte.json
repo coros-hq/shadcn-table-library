@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "logs-table-story-svelte",
+	"title": "Logs Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for logs-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './LogsDemo.svelte'\n\nexport default {\n  title: \"Tables/Logs Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Observability-style log explorer with a date range picker, multi-select level, service, and status filters with live counts, highlighted search, and rows that expand into the full event.\\n\\n### When to use it\\n\\nLog or audit-event explorer: date range, multi-select level/service/status with live counts, highlighted search, rows expand into the full event.\\n\\n### Features\\n\\n`search` · `faceted-filter` · `date-filter` · `expand` · `highlight`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `DateRangeFilter.svelte`\\n- `ExpandButton.svelte`\\n- `FacetedFilter.svelte`\\n- `Highlight.svelte`\\n- `LevelDot.svelte`\\n- `LevelLabel.svelte`\\n- `LoadOlderEvents.svelte`\\n- `LogFields.svelte`\\n- `LogPanel.svelte`\\n- `LogsDemo.svelte`\\n- `LogsSidePanelDemo.svelte`\\n- `LogsSidePanelTable.svelte`\\n- `LogsTable.svelte`\\n- `LogsToolbar.svelte`\\n- `MessageCell.svelte`\\n- `NoResults.svelte`\\n- `RequestCell.svelte`\\n- `TimeCell.svelte`\\n- `columns.ts`\\n- `data.ts`\\n- `date-range.ts`\\n- `level-styles.ts`\\n- `toolbar.ts`\\n- `use-logs-table.ts`\\n\\n### Dependencies\\n\\n`@internationalized/date` · `@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/logs-table/logs-table.stories.ts"
+		}
+	]
+}

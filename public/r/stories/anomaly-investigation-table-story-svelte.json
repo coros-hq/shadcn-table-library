@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "anomaly-investigation-table-story-svelte",
+	"title": "Anomaly Investigation Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for anomaly-investigation-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './AnomalyInvestigationDemo.svelte'\n\nexport default {\n  title: \"Tables/Anomaly Investigation Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Metrics against their expected ranges with spikes and drops flagged by severity, a range bar per row, two weeks of history with a band chart on expand, spike/drop filters and a review queue.\\n\\n### When to use it\\n\\nMetrics against expected ranges with spikes/drops by severity, range bar, history band chart on expand, review queue.\\n\\n### Features\\n\\n`expand` · `filter` · `review-queue` · `chart`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AnomalyInvestigationDemo.svelte`\\n- `AnomalyTable.svelte`\\n- `ChangeCell.svelte`\\n- `ExpandButton.svelte`\\n- `FinanceAnomalyDemo.svelte`\\n- `FlagCell.svelte`\\n- `HistoryChart.svelte`\\n- `MetricCell.svelte`\\n- `MetricDetails.svelte`\\n- `RangeBar.svelte`\\n- `ReviewButton.svelte`\\n- `TextCell.svelte`\\n- `anomalies.ts`\\n- `columns.ts`\\n- `data.ts`\\n- `finance.ts`\\n- `styles.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/anomaly-investigation-table/anomaly-investigation-table.stories.ts"
+		}
+	]
+}

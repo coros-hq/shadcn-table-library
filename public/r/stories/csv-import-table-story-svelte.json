@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "csv-import-table-story-svelte",
+	"title": "CSV Import Review Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for csv-import-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './CsvImportDemo.svelte'\n\nexport default {\n  title: \"Tables/CSV Import Review Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Review a CSV before importing: map its columns to fields in the table header, highlight invalid cells, flag duplicate emails, fix rows inline or skip them, and import only the rows that are ready.\\n\\n### When to use it\\n\\nImport a CSV: map columns to fields in the header, highlight invalid cells, flag duplicates, fix or skip rows, import only valid rows.\\n\\n### Features\\n\\n`column-mapping` · `validate` · `edit` · `select`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `CsvImportDemo.svelte`\\n- `IncludeCheckbox.svelte`\\n- `MappingSelect.svelte`\\n- `ReviewCell.svelte`\\n- `ReviewTable.svelte`\\n- `StatusBadge.svelte`\\n- `TextCell.svelte`\\n- `columns.ts`\\n- `csv.ts`\\n- `review.ts`\\n- `sample.ts`\\n- `schema.ts`\\n\\n### Dependencies\\n\\n`>Don` · `@lucide/svelte` · `@tanstack/table-core@^8.21.3` · `}\\n    <`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/csv-import-table/csv-import-table.stories.ts"
+		}
+	]
+}

@@ -296,6 +296,15 @@ writeFileSync(
       $schema: 'https://shadcn-svelte.com/schema/registry.json',
       name: `${registry.name}-svelte`,
       homepage: registry.homepage,
+      // The imports the ports use. shadcn-svelte rewrites exactly these to the
+      // project's own aliases (e.g. `#lib` in SvelteKit 3, where `$lib` is gone).
+      aliases: {
+        lib: '$lib',
+        ui: '$lib/components/ui',
+        components: '$lib/components',
+        utils: '$lib/utils',
+        hooks: '$lib/hooks',
+      },
       items: [...shared, ...items],
     },
     null,

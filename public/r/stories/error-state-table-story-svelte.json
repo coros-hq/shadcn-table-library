@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "error-state-table-story-svelte",
+	"title": "Error State Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for error-state-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './ErrorStateTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Error State Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Reusable ErrorState component with a panel variant for empty tables and a banner variant over stale rows, both with a retry button and retrying state.\\n\\n### When to use it\\n\\nReusable ErrorState: panel when nothing loaded, banner over stale rows, retry with retrying state.\\n\\n### Features\\n\\n`error` · `retry`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AmountCell.svelte`\\n- `CustomerCell.svelte`\\n- `DataTable.svelte`\\n- `ErrorState.svelte`\\n- `ErrorStateTableDemo.svelte`\\n- `StatusBadge.svelte`\\n- `columns.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/error-state-table/error-state-table.stories.ts"
+		}
+	]
+}

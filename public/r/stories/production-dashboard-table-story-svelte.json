@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "production-dashboard-table-story-svelte",
+	"title": "Production Dashboard Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for production-dashboard-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './ProductionDashboardTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Production Dashboard Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"A production-line status table combining conditional formatting, output/utilization progress bars, and 7-day trend sparklines on one realistic dataset.\\n\\n### When to use it\\n\\nOperational status board: conditional formatting, progress/utilization bars and 7-day trend sparklines together.\\n\\n### Features\\n\\n`rules` · `sparkline` · `progress`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `DataTable.svelte`\\n- `LineCell.svelte`\\n- `ProductionDashboardTableDemo.svelte`\\n- `ProgressBar.svelte`\\n- `ProgressCell.svelte`\\n- `Sparkline.svelte`\\n- `StatusBadge.svelte`\\n- `columns.ts`\\n- `rules.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/production-dashboard-table/production-dashboard-table.stories.ts"
+		}
+	]
+}

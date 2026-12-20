@@ -678,6 +678,422 @@
           "target": "@components/tables/mobile-cards-table/mobile-cards-table.stories.tsx"
         }
       ]
+    },
+    {
+      "name": "data-table-story-svelte",
+      "title": "Data Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for data-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "data-table-story-svelte.json"
+    },
+    {
+      "name": "deployments-table-story-svelte",
+      "title": "Deployments Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for deployments-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "deployments-table-story-svelte.json"
+    },
+    {
+      "name": "logs-table-story-svelte",
+      "title": "Logs Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for logs-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "logs-table-story-svelte.json"
+    },
+    {
+      "name": "logs-table-side-panel-story-svelte",
+      "title": "Logs Table — Side Panel story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for logs-table-side-panel. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "logs-table-side-panel-story-svelte.json"
+    },
+    {
+      "name": "tree-table-story-svelte",
+      "title": "Tree Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for tree-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "tree-table-story-svelte.json"
+    },
+    {
+      "name": "tree-table-variants-story-svelte",
+      "title": "Tree Table — Product Variants story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for tree-table-variants. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "tree-table-variants-story-svelte.json"
+    },
+    {
+      "name": "tree-table-detail-card-story-svelte",
+      "title": "Tree Table — Detail Card story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for tree-table-detail-card. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "tree-table-detail-card-story-svelte.json"
+    },
+    {
+      "name": "tree-table-selection-story-svelte",
+      "title": "Tree Table — Selection story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for tree-table-selection. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "tree-table-selection-story-svelte.json"
+    },
+    {
+      "name": "tree-table-reorder-story-svelte",
+      "title": "Tree Table — Reorder story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for tree-table-reorder. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "tree-table-reorder-story-svelte.json"
+    },
+    {
+      "name": "reorderable-table-story-svelte",
+      "title": "Reorderable Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for reorderable-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "reorderable-table-story-svelte.json"
+    },
+    {
+      "name": "resizable-reorderable-columns-table-story-svelte",
+      "title": "Resizable / Reorderable Columns story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for resizable-reorderable-columns-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "resizable-reorderable-columns-table-story-svelte.json"
+    },
+    {
+      "name": "column-pinning-table-story-svelte",
+      "title": "Column Pinning Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for column-pinning-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "column-pinning-table-story-svelte.json"
+    },
+    {
+      "name": "grouped-table-story-svelte",
+      "title": "Grouped Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for grouped-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "grouped-table-story-svelte.json"
+    },
+    {
+      "name": "pivot-table-story-svelte",
+      "title": "Pivot Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for pivot-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "pivot-table-story-svelte.json"
+    },
+    {
+      "name": "master-detail-table-story-svelte",
+      "title": "Master-Detail Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for master-detail-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "master-detail-table-story-svelte.json"
+    },
+    {
+      "name": "editable-table-story-svelte",
+      "title": "Editable Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for editable-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "editable-table-story-svelte.json"
+    },
+    {
+      "name": "animated-icons-table-story-svelte",
+      "title": "Animated Icons Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for animated-icons-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "animated-icons-table-story-svelte.json"
+    },
+    {
+      "name": "async-actions-table-story-svelte",
+      "title": "Async Row Actions story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for async-actions-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "async-actions-table-story-svelte.json"
+    },
+    {
+      "name": "infinite-scroll-table-story-svelte",
+      "title": "Infinite Scroll Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for infinite-scroll-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "infinite-scroll-table-story-svelte.json"
+    },
+    {
+      "name": "spreadsheet-table-story-svelte",
+      "title": "Excel-like Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for spreadsheet-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "spreadsheet-table-story-svelte.json"
+    },
+    {
+      "name": "live-status-table-story-svelte",
+      "title": "Live Status Indicators story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for live-status-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "live-status-table-story-svelte.json"
+    },
+    {
+      "name": "kpi-table-story-svelte",
+      "title": "Summary / KPI Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for kpi-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "kpi-table-story-svelte.json"
+    },
+    {
+      "name": "comparison-table-story-svelte",
+      "title": "Comparison Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for comparison-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "comparison-table-story-svelte.json"
+    },
+    {
+      "name": "heatmap-table-story-svelte",
+      "title": "Heatmap Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for heatmap-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "heatmap-table-story-svelte.json"
+    },
+    {
+      "name": "conditional-formatting-table-story-svelte",
+      "title": "Conditional Formatting Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for conditional-formatting-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "conditional-formatting-table-story-svelte.json"
+    },
+    {
+      "name": "production-dashboard-table-story-svelte",
+      "title": "Production Dashboard Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for production-dashboard-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "production-dashboard-table-story-svelte.json"
+    },
+    {
+      "name": "crm-employees-table-story-svelte",
+      "title": "CRM Employees Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for crm-employees-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "crm-employees-table-story-svelte.json"
+    },
+    {
+      "name": "crm-employees-multi-select-table-story-svelte",
+      "title": "CRM Employees Table (Multi-select Filters) story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for crm-employees-multi-select-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "crm-employees-multi-select-table-story-svelte.json"
+    },
+    {
+      "name": "loading-state-table-story-svelte",
+      "title": "Loading State Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for loading-state-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "loading-state-table-story-svelte.json"
+    },
+    {
+      "name": "empty-state-table-story-svelte",
+      "title": "Empty State Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for empty-state-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "empty-state-table-story-svelte.json"
+    },
+    {
+      "name": "error-state-table-story-svelte",
+      "title": "Error State Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for error-state-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "error-state-table-story-svelte.json"
+    },
+    {
+      "name": "inventory-allocation-table-story-svelte",
+      "title": "Inventory Allocation Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for inventory-allocation-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "inventory-allocation-table-story-svelte.json"
+    },
+    {
+      "name": "permissions-matrix-table-story-svelte",
+      "title": "Permissions Matrix Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for permissions-matrix-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "permissions-matrix-table-story-svelte.json"
+    },
+    {
+      "name": "csv-import-table-story-svelte",
+      "title": "CSV Import Review Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for csv-import-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "csv-import-table-story-svelte.json"
+    },
+    {
+      "name": "change-review-table-story-svelte",
+      "title": "Diff / Change Review Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for change-review-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "change-review-table-story-svelte.json"
+    },
+    {
+      "name": "job-queue-table-story-svelte",
+      "title": "Job Queue Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for job-queue-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "job-queue-table-story-svelte.json"
+    },
+    {
+      "name": "realtime-collab-table-story-svelte",
+      "title": "Realtime Collaborative Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for realtime-collab-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "realtime-collab-table-story-svelte.json"
+    },
+    {
+      "name": "schedule-matrix-table-story-svelte",
+      "title": "Schedule Matrix Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for schedule-matrix-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "schedule-matrix-table-story-svelte.json"
+    },
+    {
+      "name": "draft-rows-table-story-svelte",
+      "title": "Table with Draft Rows story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for draft-rows-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "draft-rows-table-story-svelte.json"
+    },
+    {
+      "name": "file-browser-table-story-svelte",
+      "title": "File Browser Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for file-browser-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "file-browser-table-story-svelte.json"
+    },
+    {
+      "name": "split-detail-table-story-svelte",
+      "title": "Table with Split Detail Panel story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for split-detail-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "split-detail-table-story-svelte.json"
+    },
+    {
+      "name": "saved-views-table-story-svelte",
+      "title": "Table with Saved Views story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for saved-views-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "saved-views-table-story-svelte.json"
+    },
+    {
+      "name": "query-mutations-table-story-svelte",
+      "title": "Table with TanStack Query Mutations story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for query-mutations-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "query-mutations-table-story-svelte.json"
+    },
+    {
+      "name": "bulk-actions-table-story-svelte",
+      "title": "Table with Bulk Actions Bar story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for bulk-actions-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "bulk-actions-table-story-svelte.json"
+    },
+    {
+      "name": "transactions-table-story-svelte",
+      "title": "Bank Transactions Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for transactions-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "transactions-table-story-svelte.json"
+    },
+    {
+      "name": "cohort-retention-table-story-svelte",
+      "title": "Cohort Retention Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for cohort-retention-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "cohort-retention-table-story-svelte.json"
+    },
+    {
+      "name": "anomaly-investigation-table-story-svelte",
+      "title": "Anomaly Investigation Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for anomaly-investigation-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "anomaly-investigation-table-story-svelte.json"
+    },
+    {
+      "name": "anomaly-investigation-finance-table-story-svelte",
+      "title": "Anomaly Investigation Table (Finance) story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for anomaly-investigation-finance-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "anomaly-investigation-finance-table-story-svelte.json"
+    },
+    {
+      "name": "density-export-table-story-svelte",
+      "title": "Density & Export story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for density-export-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "density-export-table-story-svelte.json"
+    },
+    {
+      "name": "export-config-table-story-svelte",
+      "title": "Export Configuration story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for export-config-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "export-config-table-story-svelte.json"
+    },
+    {
+      "name": "export-selected-table-story-svelte",
+      "title": "Export Selected Rows story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for export-selected-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "export-selected-table-story-svelte.json"
+    },
+    {
+      "name": "mobile-cards-table-story-svelte",
+      "title": "Mobile Cards Table story (Svelte)",
+      "type": "registry:block",
+      "description": "Storybook story + autodocs page for mobile-cards-table. Works with the v8 and v9 Svelte install.",
+      "registryDependencies": [],
+      "relativeUrl": "mobile-cards-table-story-svelte.json"
     }
   ]
 }

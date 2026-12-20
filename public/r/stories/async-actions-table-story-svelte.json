@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "async-actions-table-story-svelte",
+	"title": "Async Row Actions story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for async-actions-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './AsyncActionsDemo.svelte'\n\nexport default {\n  title: \"Tables/Async Row Actions\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Row actions with animated icons that reflect request state: sync spins while pending and becomes Retry on failure, archive offers Undo, and delete needs a confirming second click.\\n\\n### When to use it\\n\\nRow actions that hit an API and must show pending, failure with retry, undo, and confirm-on-delete.\\n\\n### Features\\n\\n`row-actions` · `retry` · `undo` · `confirm`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ArchiveButton.svelte`\\n- `AsyncActionsDemo.svelte`\\n- `AsyncActionsTable.svelte`\\n- `DeleteButton.svelte`\\n- `LastSyncedCell.svelte`\\n- `RowActions.svelte`\\n- `SourceCell.svelte`\\n- `StatusCell.svelte`\\n- `SyncButton.svelte`\\n- `actionButtonStyles.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/async-actions-table/async-actions-table.stories.ts"
+		}
+	]
+}

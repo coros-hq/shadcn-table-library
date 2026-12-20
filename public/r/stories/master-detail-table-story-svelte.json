@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "master-detail-table-story-svelte",
+	"title": "Master-Detail Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for master-detail-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './MasterDetailDemo.svelte'\n\nexport default {\n  title: \"Tables/Master-Detail Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Expand a row to reveal a nested sub-table detail panel, rendered as a full-width row beneath the row that owns it.\\n\\n### When to use it\\n\\nExpanding a row reveals a different related dataset as a nested sub-table (order → line items, customer → invoices).\\n\\n### Features\\n\\n`expand`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ExpanderCell.svelte`\\n- `MasterDetailDemo.svelte`\\n- `MasterDetailTable.svelte`\\n- `OrderDetail.svelte`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/master-detail-table/master-detail-table.stories.ts"
+		}
+	]
+}

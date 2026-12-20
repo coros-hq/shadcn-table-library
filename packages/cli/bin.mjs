@@ -52,8 +52,8 @@ Usage
 
 Options
   --v8 / --v9        TanStack Table major (default: what package.json has, else v8)
-                     Svelte projects (shadcn-svelte) are detected and use the Svelte items
-  --stories          Add <table>.stories.tsx without asking
+                     Svelte projects (shadcn-svelte) are detected: Svelte tables and stories
+  --stories          Add <table>.stories.tsx (.ts in Svelte) without asking
   --no-stories       Don't ask about Storybook
   -y, --yes          Skip prompts. Storybook is left alone unless --stories
   -o, --overwrite    Overwrite existing files
@@ -77,6 +77,10 @@ const { values: opts, positionals } = parseArgs({
 })
 
 const cwd = resolve(opts.cwd ?? process.cwd())
+const svelte = framework(cwd) === 'svelte'
+// shadcn-svelte installs the Svelte items; React items and stories go through shadcn.
+const installer = svelte ? 'shadcn-svelte@latest' : 'shadcn@latest'
+const storyFile = (name) => `${name}.stories.${svelte ? 'ts' : 'tsx'}`
 const [command, ...args] = positionals
 
 function log(message) {
@@ -125,9 +129,9 @@ function npx(pkgArgs) {
   }
 }
 
-function shadcnAdd(urls, cli = 'shadcn@latest') {
+function shadcnAdd(urls) {
   npx([
-    cli,
+    installer,
     'add',
     ...urls,
     ...(opts.yes ? ['--yes'] : []),
@@ -137,7 +141,7 @@ function shadcnAdd(urls, cli = 'shadcn@latest') {
 
 /** Install story items for `names`; skips tables that don't ship a story. */
 async function addStories(names) {
-  const available = await tablesWithStories()
+  const available = await tablesWithStories(svelte ? 'svelte' : 'react')
   const installed = new Set(installedTables(cwd).names)
   const wanted = [...new Set(names.map(baseName))]
   const toAdd = []
@@ -158,7 +162,7 @@ async function addStories(names) {
   }
   if (toAdd.length === 0) return fixStorybookMain()
   log(`Adding Storybook stories: ${toAdd.join(', ')}`)
-  shadcnAdd(toAdd.map(storyUrl))
+  shadcnAdd(toAdd.map((name) => storyUrl(name, svelte ? 'svelte' : 'react')))
   checkPreviewCss()
   fixStorybookMain()
 }
@@ -173,7 +177,7 @@ function fixStorybookMain() {
   const main = storybookMain(cwd)
   const { dir: tablesDir, names } = installedTables(cwd)
   const hasStories = names.some((name) =>
-    existsSync(join(tablesDir, name, `${name}.stories.tsx`)),
+    existsSync(join(tablesDir, name, storyFile(name))),
   )
   if (!main || !hasStories) return
   const file = relative(cwd, main)
@@ -267,18 +271,9 @@ async function add(names) {
   }
 
   const major = opts.v9 ? 9 : opts.v8 ? 8 : (tableMajor(cwd) ?? 8)
-  const svelte = framework(cwd) === 'svelte'
-  if (svelte) {
-    // Svelte items install with shadcn-svelte. Storybook stories are React-only.
-    shadcnAdd(
-      names.map((name) => tableUrl(name, major, 'svelte')),
-      'shadcn-svelte@latest',
-    )
-    return log(
-      'Done. Tables go in $lib/components/tables. If shadcn-svelte skipped files that already exist, re-run with --overwrite. Storybook stories are React-only for now.',
-    )
-  }
-  shadcnAdd(names.map((name) => tableUrl(name, major)))
+  shadcnAdd(
+    names.map((name) => tableUrl(name, major, svelte ? 'svelte' : 'react')),
+  )
 
   await offerStories(names)
 }
@@ -332,7 +327,7 @@ async function stories(names) {
     : targets.filter((name) => {
         const file =
           installed.dir &&
-          join(installed.dir, baseName(name), `${baseName(name)}.stories.tsx`)
+          join(installed.dir, baseName(name), storyFile(baseName(name)))
         return !(file && existsSync(file))
       })
   if (fresh.length === 0) {

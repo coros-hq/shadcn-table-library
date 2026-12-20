@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "tree-table-detail-card-story-svelte",
+	"title": "Tree Table — Detail Card story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for tree-table-detail-card. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './DetailPanelTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Tree Table — Detail Card\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Orders with one shipment each: clicking the child row opens a details card beside the table, which makes room for it.\\n\\n### When to use it\\n\\nEach parent has exactly one child record (order → shipment) and clicking it opens a detail card beside the table.\\n\\n### Features\\n\\n`expand` · `side-panel`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AmountCell.svelte`\\n- `DateCell.svelte`\\n- `DetailPanelTable.svelte`\\n- `DetailPanelTableDemo.svelte`\\n- `DetailsCell.svelte`\\n- `ItemCell.svelte`\\n- `OpenChevron.svelte`\\n- `ShipmentCard.svelte`\\n- `StatusBadge.svelte`\\n- `columns.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/tree-table-detail-card/tree-table-detail-card.stories.ts"
+		}
+	]
+}

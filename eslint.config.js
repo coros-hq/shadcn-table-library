@@ -35,6 +35,8 @@ export default [
       '.output/**',
       'src/__gen_check/**',
       'registry-stories/**',
+      'registry-stories-svelte/**',
+      'registry-svelte/**',
       // outside tsconfig: framework ports, storybook config and skill scripts
       '.storybook/**',
       'skills/**',

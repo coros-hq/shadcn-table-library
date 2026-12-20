@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "file-browser-table-story-svelte",
+	"title": "File Browser Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for file-browser-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './FileBrowserDemo.svelte'\n\nexport default {\n  title: \"Tables/File Browser Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Folders and files in a table: breadcrumb navigation with focus kept in place, folders sorted first, file selection with total size and bulk download or delete, and expandable file details.\\n\\n### When to use it\\n\\nFolders and files: breadcrumb navigation, folders first, selection with total size, bulk download/delete, expandable details.\\n\\n### Features\\n\\n`navigate` · `select` · `bulk-actions` · `expand`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `FileBrowserDemo.svelte`\\n- `FileDetails.svelte`\\n- `FileIcon.svelte`\\n- `FileTable.svelte`\\n- `NameCell.svelte`\\n- `SelectCheckbox.svelte`\\n- `SortHeader.svelte`\\n- `TextCell.svelte`\\n- `columns.ts`\\n- `data.ts`\\n- `files.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/file-browser-table/file-browser-table.stories.ts"
+		}
+	]
+}

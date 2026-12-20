@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "job-queue-table-story-svelte",
+	"title": "Job Queue Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for job-queue-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './JobQueueDemo.svelte'\n\nexport default {\n  title: \"Tables/Job Queue Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Background job queue with live progress, attempts and duration, automatic retries with backoff, expandable error history with stack traces, and retry or cancel per job.\\n\\n### When to use it\\n\\nBackground jobs/tasks with live progress, attempts, backoff retries, expandable error history, retry/cancel per job.\\n\\n### Features\\n\\n`realtime` · `expand` · `row-actions` · `retry`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ExpandButton.svelte`\\n- `JobCell.svelte`\\n- `JobErrors.svelte`\\n- `JobQueueDemo.svelte`\\n- `JobQueueTable.svelte`\\n- `NumberCell.svelte`\\n- `ProgressCell.svelte`\\n- `RowActions.svelte`\\n- `StatusBadge.svelte`\\n- `columns.ts`\\n- `data.ts`\\n- `queue.ts`\\n- `status.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/job-queue-table/job-queue-table.stories.ts"
+		}
+	]
+}

@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "split-detail-table-story-svelte",
+	"title": "Table with Split Detail Panel story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for split-detail-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './SplitDetailDemo.svelte'\n\nexport default {\n  title: \"Tables/Table with Split Detail Panel\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Support ticket queue where a ticket opens in a side panel that pushes the table aside: edit status, priority and assignee, reply, and step to the previous or next ticket while the table keeps its filter, sort, page and scroll.\\n\\n### When to use it\\n\\nQueue/inbox (tickets, leads, applications): a row opens a side panel that pushes the table aside to edit and reply, with prev/next while filters, sort, page and scroll persist.\\n\\n### Features\\n\\n`side-panel` · `edit` · `keyboard` · `sort` · `filter`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `PriorityLabel.svelte`\\n- `SortHeader.svelte`\\n- `SplitDetailDemo.svelte`\\n- `StatusBadge.svelte`\\n- `SubjectCell.svelte`\\n- `TextCell.svelte`\\n- `TicketPanel.svelte`\\n- `TicketTable.svelte`\\n- `columns.ts`\\n- `data.ts`\\n- `styles.ts`\\n- `table.ts`\\n- `tickets.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/split-detail-table/split-detail-table.stories.ts"
+		}
+	]
+}

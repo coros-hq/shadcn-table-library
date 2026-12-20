@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "comparison-table-story-svelte",
+	"title": "Comparison Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for comparison-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './ComparisonTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Comparison Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Pricing plans as columns in an ordinary bordered table, with dynamically generated columns and the recommended plan tinted.\\n\\n### When to use it\\n\\nEntities as columns, features as rows (pricing plans, product comparison) with a highlighted recommended column.\\n\\n### Features\\n\\n`dynamic-columns`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ComparisonTable.svelte`\\n- `ComparisonTableDemo.svelte`\\n- `FeatureLabel.svelte`\\n- `FeatureValueCell.svelte`\\n- `comparison.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/comparison-table/comparison-table.stories.ts"
+		}
+	]
+}

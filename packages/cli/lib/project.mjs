@@ -100,6 +100,9 @@ export function componentsDir(cwd) {
       }
     }
   }
+  // SvelteKit: `$lib` (or a `#lib` import alias) is src/lib
+  const lib = alias?.match(/^[$#]lib(\/.*)?$/)
+  if (lib) candidates.push(join(cwd, 'src/lib', lib[1] ?? ''))
   candidates.push(join(cwd, 'src/components'), join(cwd, 'components'))
   return candidates.find((dir) => existsSync(dir)) ?? null
 }

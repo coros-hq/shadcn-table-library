@@ -9,20 +9,25 @@ export const baseName = (name) => name.replace(/(-v9)?(-svelte)?$/, '')
 export const tableUrl = (name, major, framework = 'react') =>
   `${REGISTRY_BASE}/r/${baseName(name)}${major === 9 ? '-v9' : ''}${framework === 'svelte' ? '-svelte' : ''}.json`
 
-export const storyUrl = (name) =>
-  `${REGISTRY_BASE}/r/stories/${baseName(name)}-story.json`
+export const storyUrl = (name, framework = 'react') =>
+  `${REGISTRY_BASE}/r/stories/${baseName(name)}-story${framework === 'svelte' ? '-svelte' : ''}.json`
 
 /**
  * Names of tables that ship a story (some demos can't render outside the app,
  * e.g. ones that need server functions). Null if the index can't be fetched;
  * callers then just try the story URL.
  */
-export async function tablesWithStories() {
+export async function tablesWithStories(framework = 'react') {
   try {
     const res = await fetch(`${REGISTRY_BASE}/r/stories/registry.json`)
     if (!res.ok) return null
     const index = await res.json()
-    return new Set(index.items.map((item) => item.name.replace(/-story$/, '')))
+    const suffix = framework === 'svelte' ? '-story-svelte' : '-story'
+    return new Set(
+      index.items
+        .filter((item) => item.name.endsWith(suffix))
+        .map((item) => item.name.slice(0, -suffix.length)),
+    )
   } catch {
     return null
   }

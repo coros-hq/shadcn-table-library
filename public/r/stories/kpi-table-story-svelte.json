@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "kpi-table-story-svelte",
+	"title": "Summary / KPI Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for kpi-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './KpiTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Summary / KPI Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Compact metrics table with period-over-period change and a hand-rolled SVG sparkline per row.\\n\\n### When to use it\\n\\nCompact metric list with period-over-period change and a sparkline per row.\\n\\n### Features\\n\\n`sparkline` · `delta`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ChangeCell.svelte`\\n- `KpiTable.svelte`\\n- `KpiTableDemo.svelte`\\n- `MetricLabel.svelte`\\n- `Sparkline.svelte`\\n- `columns.ts`\\n- `kpi.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/kpi-table/kpi-table.stories.ts"
+		}
+	]
+}

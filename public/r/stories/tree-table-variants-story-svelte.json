@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "tree-table-variants-story-svelte",
+	"title": "Tree Table — Product Variants story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for tree-table-variants. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './VariantsTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Tree Table — Product Variants\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"A product catalog table where a Show variants link opens a bracketed group of variant rows, with selectable products and row actions.\\n\\n### When to use it\\n\\nProduct catalog where a product opens a bracketed group of variant rows (size, colour), with selection and row actions.\\n\\n### Features\\n\\n`expand` · `select` · `row-actions`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `NameCell.svelte`\\n- `ProductActions.svelte`\\n- `ReservedCell.svelte`\\n- `SelectCheckbox.svelte`\\n- `SkuCell.svelte`\\n- `StockCell.svelte`\\n- `ThumbnailCell.svelte`\\n- `UpdatedCell.svelte`\\n- `VariantsTable.svelte`\\n- `VariantsTableDemo.svelte`\\n- `columns.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n` : ` · `@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/tree-table-variants/tree-table-variants.stories.ts"
+		}
+	]
+}

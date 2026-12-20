@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "anomaly-investigation-finance-table-story-svelte",
+	"title": "Anomaly Investigation Table (Finance) story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for anomaly-investigation-finance-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './FinanceAnomalyDemo.svelte'\n\nexport default {\n  title: \"Tables/Anomaly Investigation Table (Finance)\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"The anomaly investigation table over a company's daily money in and out: spend, refunds, chargebacks, fees, collections, revenue and cash against expected ranges, read as better or worse per line, with history on expand and a review queue.\\n\\n### When to use it\\n\\nFinance anomaly review (spend, refunds, chargebacks, revenue, cash) read as better/worse per line.\\n\\n### Features\\n\\n`expand` · `filter` · `review-queue` · `chart`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AnomalyInvestigationDemo.svelte`\\n- `AnomalyTable.svelte`\\n- `ChangeCell.svelte`\\n- `ExpandButton.svelte`\\n- `FinanceAnomalyDemo.svelte`\\n- `FlagCell.svelte`\\n- `HistoryChart.svelte`\\n- `MetricCell.svelte`\\n- `MetricDetails.svelte`\\n- `RangeBar.svelte`\\n- `ReviewButton.svelte`\\n- `TextCell.svelte`\\n- `anomalies.ts`\\n- `columns.ts`\\n- `data.ts`\\n- `finance.ts`\\n- `styles.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/anomaly-investigation-finance-table/anomaly-investigation-finance-table.stories.ts"
+		}
+	]
+}

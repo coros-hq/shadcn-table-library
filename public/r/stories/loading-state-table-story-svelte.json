@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "loading-state-table-story-svelte",
+	"title": "Loading State Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for loading-state-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './LoadingStateTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Loading State Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Skeleton placeholder rows that match the column layout for first loads, plus a dimmed refetch state that keeps existing rows on screen.\\n\\n### When to use it\\n\\nSkeleton rows matching the column layout on first load and dimmed rows during refetch. Pattern to fold into any async table.\\n\\n### Features\\n\\n`loading`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AmountCell.svelte`\\n- `CustomerCell.svelte`\\n- `DataTable.svelte`\\n- `LoadingStateTableDemo.svelte`\\n- `StatusBadge.svelte`\\n- `columns.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/loading-state-table/loading-state-table.stories.ts"
+		}
+	]
+}

@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "conditional-formatting-table-story-svelte",
+	"title": "Conditional Formatting Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for conditional-formatting-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './ConditionalFormattingTableDemo.svelte'\n\nexport default {\n  title: \"Tables/Conditional Formatting Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Excel-style conditional formatting — a small rule engine highlights cells, colors text, and re-colors badges based on the whole row, not just one value.\\n\\n### When to use it\\n\\nRule-driven highlighting of cells/badges based on the whole row (thresholds, SLAs, risk flags).\\n\\n### Features\\n\\n`rules` · `highlight`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ConditionalFormattingTableDemo.svelte`\\n- `DataTable.svelte`\\n- `MarginCell.svelte`\\n- `StatusBadge.svelte`\\n- `StockCell.svelte`\\n- `columns.ts`\\n- `rules.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/conditional-formatting-table/conditional-formatting-table.stories.ts"
+		}
+	]
+}

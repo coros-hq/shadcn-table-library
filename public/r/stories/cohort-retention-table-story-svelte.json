@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "cohort-retention-table-story-svelte",
+	"title": "Cohort Retention Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for cohort-retention-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './CohortRetentionDemo.svelte'\n\nexport default {\n  title: \"Tables/Cohort Retention Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Users grouped by signup month with retention for each month since: a one-hue heatmap, counts or percentages, a weighted average row, cohort highlighting, and months not reached yet kept distinct from real zeros.\\n\\n### When to use it\\n\\nRetention by signup cohort × months since: one-hue heatmap, counts/percent toggle, weighted average row.\\n\\n### Features\\n\\n`color-scale` · `toggle-units` · `highlight`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `CohortButton.svelte`\\n- `CohortRetentionDemo.svelte`\\n- `CohortTable.svelte`\\n- `RetentionCell.svelte`\\n- `TextCell.svelte`\\n- `cohorts.ts`\\n- `columns.ts`\\n- `data.ts`\\n- `styles.ts`\\n\\n### Dependencies\\n\\n`@lucide/svelte` · `@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/cohort-retention-table/cohort-retention-table.stories.ts"
+		}
+	]
+}

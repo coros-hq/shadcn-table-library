@@ -1,0 +1,14 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "infinite-scroll-table-story-svelte",
+	"title": "Infinite Scroll Table story (Svelte)",
+	"type": "registry:block",
+	"description": "Storybook story + autodocs page for infinite-scroll-table. Works with the v8 and v9 Svelte install.",
+	"files": [
+		{
+			"content": "import Demo from './InfiniteScrollDemo.svelte'\n\nexport default {\n  title: \"Tables/Infinite Scroll Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"A table that loads the next page as you scroll: an IntersectionObserver sentinel, a reusable cursor-based useInfiniteRows hook, skeleton loading rows, inline retry on errors, and a sticky header.\\n\\n### When to use it\\n\\nLong feeds loaded page by page as the user scrolls: cursor-based hook, skeleton rows, inline retry, sticky header.\\n\\n### Features\\n\\n`infinite-scroll` · `retry`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `CustomerCell.svelte`\\n- `DateCell.svelte`\\n- `InfiniteScrollDemo.svelte`\\n- `InfiniteScrollTable.svelte`\\n- `MoneyCell.svelte`\\n- `StatusBadge.svelte`\\n- `TransactionId.svelte`\\n- `columns.ts`\\n- `data.ts`\\n- `use-infinite-rows.svelte.ts`\\n\\n### Dependencies\\n\\n`@tanstack/table-core@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/infinite-scroll-table.stories.ts"
+		}
+	]
+}
