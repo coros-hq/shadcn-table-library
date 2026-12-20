@@ -33,9 +33,19 @@ function allDeps(cwd) {
   return { ...pkg.dependencies, ...pkg.devDependencies }
 }
 
-/** 8, 9, or null when @tanstack/react-table isn't installed yet. */
+/** 'svelte' for a shadcn-svelte project, else 'react'. */
+export function framework(cwd) {
+  const deps = allDeps(cwd)
+  const config = componentsJson(cwd)
+  // shadcn-svelte's components.json points at the shadcn-svelte schema/registry
+  if (/shadcn-svelte/.test(JSON.stringify(config ?? {}))) return 'svelte'
+  return deps.svelte && !deps.react ? 'svelte' : 'react'
+}
+
+/** 8, 9, or null when TanStack Table isn't installed yet. */
 export function tableMajor(cwd) {
-  const range = allDeps(cwd)['@tanstack/react-table']
+  const deps = allDeps(cwd)
+  const range = deps['@tanstack/react-table'] ?? deps['@tanstack/svelte-table']
   const major = range?.match(/\d+/)?.[0]
   return major ? Number(major) : null
 }

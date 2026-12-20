@@ -15,7 +15,9 @@ import { DocsLayout } from '#/components/docs/docs-layout.tsx'
 import { InstallCommand } from '#/components/docs/copy-install-command.tsx'
 import { ComponentPreview } from '#/components/docs/component-preview.tsx'
 import { decodeState, encodeState, replaceColumns } from './schema'
-import type { BuilderState } from './schema'
+import type { ReactNode } from 'react'
+import type { BuilderState, Row } from './schema'
+import { generateSvelte } from './generate-svelte'
 import { generate, registryCommand } from './generate'
 import { PreviewTable } from './preview-table'
 import { FeaturesPanel } from './features-panel'
@@ -177,11 +179,6 @@ export function BuilderPage() {
     setTimeout(() => setCopied(false), 1500)
   }
 
-  const files = useMemo(
-    () => generate(state, { rows: importedRows }),
-    [state, importedRows],
-  )
-
   return (
     <DocsLayout>
       <section className="space-y-4">
@@ -334,65 +331,89 @@ export function BuilderPage() {
           <div className="min-w-0 space-y-4">
             <InstallCommand name="" command={registryCommand(encoded)} />
 
-            <ComponentPreview
-              flat
-              // Row models are cached by TanStack on first use, so a different
-              // feature set needs a fresh table rather than an updated one
-              preview={
-                <div className="space-y-3">
-                  {importedRows && imported ? (
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border bg-muted/40 px-3 py-2 text-sm">
-                      <Database className="size-4 shrink-0 text-muted-foreground" />
-                      <span className="min-w-0 flex-1">
-                        Previewing{' '}
-                        <span className="font-medium">
-                          {importedRows.length.toLocaleString('en-US')} rows
-                        </span>{' '}
-                        from {imported.source}. They stay in this tab and are
-                        left out of the link and the install command.
-                      </span>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="h-7"
-                        onClick={() => setImported(null)}
-                      >
-                        <X className="h-3.5 w-3.5" />
-                        Use sample data
-                      </Button>
-                    </div>
-                  ) : null}
-                  <div className="inline-flex rounded-md border bg-background p-0.5">
-                    {previewViews.map((v) => (
-                      <button
-                        key={v.value}
-                        type="button"
-                        aria-pressed={view === v.value}
-                        onClick={() => setView(v.value)}
-                        className="h-7 rounded px-3 text-xs text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
-                      >
-                        {v.label}
-                      </button>
-                    ))}
+            <BuilderPreview state={state} importedRows={importedRows}>
+              <div className="space-y-3">
+                {importedRows && imported ? (
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border bg-muted/40 px-3 py-2 text-sm">
+                    <Database className="size-4 shrink-0 text-muted-foreground" />
+                    <span className="min-w-0 flex-1">
+                      Previewing{' '}
+                      <span className="font-medium">
+                        {importedRows.length.toLocaleString('en-US')} rows
+                      </span>{' '}
+                      from {imported.source}. They stay in this tab and are left
+                      out of the link and the install command.
+                    </span>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      className="h-7"
+                      onClick={() => setImported(null)}
+                    >
+                      <X className="h-3.5 w-3.5" />
+                      Use sample data
+                    </Button>
                   </div>
-                  <PreviewTable
-                    // Pins only seed the table's initial state, so a new
-                    // pin layout needs a fresh table too
-                    key={`${state.features.join()}|${state.columns
-                      .map((c) => c.pin ?? '')
-                      .join()}`}
-                    state={state}
-                    view={view}
-                    rows={importedRows}
-                  />
+                ) : null}
+                <div className="inline-flex rounded-md border bg-background p-0.5">
+                  {previewViews.map((v) => (
+                    <button
+                      key={v.value}
+                      type="button"
+                      aria-pressed={view === v.value}
+                      onClick={() => setView(v.value)}
+                      className="h-7 rounded px-3 text-xs text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground"
+                    >
+                      {v.label}
+                    </button>
+                  ))}
                 </div>
-              }
-              files={files}
-            />
+                <PreviewTable
+                  // Pins only seed the table's initial state, so a new
+                  // pin layout needs a fresh table too
+                  key={`${state.features.join()}|${state.columns
+                    .map((c) => c.pin ?? '')
+                    .join()}`}
+                  state={state}
+                  view={view}
+                  rows={importedRows}
+                />
+              </div>
+            </BuilderPreview>
           </div>
         </div>
       </section>
     </DocsLayout>
+  )
+}
+
+export function BuilderPreview({
+  state,
+  importedRows,
+  children,
+}: {
+  state: BuilderState
+  importedRows?: Row[]
+  children: ReactNode
+}) {
+  const files = useMemo(
+    () => generate(state, { rows: importedRows }),
+    [state, importedRows],
+  )
+
+  const svelteFiles = useMemo(
+    () => generateSvelte(state, files),
+    [state, files],
+  )
+
+  return (
+    <ComponentPreview
+      flat
+      preview={children}
+      files={files}
+      svelteFiles={svelteFiles}
+      svelteDeps={{ npm: [], shadcn: [], adapter: true }}
+    />
   )
 }

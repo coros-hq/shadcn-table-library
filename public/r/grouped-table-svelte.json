@@ -1,0 +1,42 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "grouped-table-svelte",
+	"title": "Grouped Table (Svelte)",
+	"type": "registry:block",
+	"description": "Rows grouped by a column value with collapsible group headers and live subtotals via aggregationFn.",
+	"dependencies": [
+		"@lucide/svelte",
+		"@tanstack/table-core@^8.21.3"
+	],
+	"registryDependencies": [
+		"https://www.shad-table.dev/r/svelte-data-table.json",
+		"table"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n  let { text, bold = false }: { text: string; bold?: boolean } = $props()\n</script>\n\n<span class={bold ? 'font-medium' : undefined}>{text}</span>\n",
+			"type": "registry:component",
+			"target": "tables/grouped-table/AmountCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import ChevronRight from '@lucide/svelte/icons/chevron-right'\n  import { cn } from '$UTILS$.js'\n\n  let {\n    label,\n    count,\n    expanded,\n    onToggle,\n  }: {\n    label: string\n    count: number\n    expanded: boolean\n    onToggle: () => void\n  } = $props()\n</script>\n\n<button type=\"button\" onclick={onToggle} class=\"flex items-center gap-1.5 font-medium\">\n  <ChevronRight\n    class={cn('h-3.5 w-3.5 transition-transform', expanded && 'rotate-90')}\n  />\n  {label}\n  <span class=\"font-normal text-muted-foreground\">({count})</span>\n</button>\n",
+			"type": "registry:component",
+			"target": "tables/grouped-table/CategoryToggle.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\" generics=\"TData\">\n  import {\n    getCoreRowModel,\n    getExpandedRowModel,\n    getGroupedRowModel,\n    type ColumnDef,\n    type ExpandedState,\n    type GroupingState,\n  } from '@tanstack/table-core'\n  import { cn } from '$UTILS$.js'\n  import {\n    FlexRender,\n    createSvelteTable,\n  } from '$lib/components/ui/data-table/index.js'\n  import * as Table from '$lib/components/ui/table/index.js'\n\n  type Props = {\n    columns: ColumnDef<TData, any>[]\n    data: TData[]\n    groupBy: string\n  }\n\n  let { columns, data, groupBy }: Props = $props()\n\n  // svelte-ignore state_referenced_locally\n  let grouping = $state<GroupingState>([groupBy])\n  let expanded = $state<ExpandedState>(true)\n\n  const table = createSvelteTable({\n    get data() {\n      return data\n    },\n    get columns() {\n      return columns\n    },\n    getCoreRowModel: getCoreRowModel(),\n    getGroupedRowModel: getGroupedRowModel(),\n    getExpandedRowModel: getExpandedRowModel(),\n    onGroupingChange: (updater) => {\n      grouping = typeof updater === 'function' ? updater(grouping) : updater\n    },\n    onExpandedChange: (updater) => {\n      expanded = typeof updater === 'function' ? updater(expanded) : updater\n    },\n    state: {\n      get grouping() {\n        return grouping\n      },\n      get expanded() {\n        return expanded\n      },\n    },\n  })\n</script>\n\n<div class=\"overflow-hidden rounded-md border\">\n  <Table.Root>\n    <Table.Header>\n      {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}\n        <Table.Row>\n          {#each headerGroup.headers as header (header.id)}\n            <Table.Head>\n              {#if !header.isPlaceholder}\n                <FlexRender\n                  content={header.column.columnDef.header}\n                  context={header.getContext()}\n                />\n              {/if}\n            </Table.Head>\n          {/each}\n        </Table.Row>\n      {/each}\n    </Table.Header>\n    <Table.Body>\n      {#each table.getRowModel().rows as row (row.id)}\n        <Table.Row class={cn(row.getIsGrouped() && 'bg-muted/50')}>\n          {#each row.getVisibleCells() as cell (cell.id)}\n            <Table.Cell>\n              <FlexRender\n                content={cell.column.columnDef.cell}\n                context={cell.getContext()}\n              />\n            </Table.Cell>\n          {/each}\n        </Table.Row>\n      {:else}\n        <Table.Row>\n          <Table.Cell colspan={columns.length} class=\"h-24 text-center\">\n            No results.\n          </Table.Cell>\n        </Table.Row>\n      {/each}\n    </Table.Body>\n  </Table.Root>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/grouped-table/GroupedDataTable.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { columns } from './columns'\n  import type { Order } from './columns'\n  import GroupedDataTable from './GroupedDataTable.svelte'\n\n  const data: Order[] = [\n    { id: 'ord-1', customer: 'Ava Thompson', category: 'Electronics', amount: 249.99, status: 'Paid' },\n    { id: 'ord-2', customer: 'Liam Chen', category: 'Electronics', amount: 79.5, status: 'Paid' },\n    { id: 'ord-3', customer: 'Sofia Patel', category: 'Electronics', amount: 1099.0, status: 'Pending' },\n    { id: 'ord-4', customer: 'Noah Garcia', category: 'Clothing', amount: 45.0, status: 'Paid' },\n    { id: 'ord-5', customer: 'Mia Johnson', category: 'Clothing', amount: 120.75, status: 'Refunded' },\n    { id: 'ord-6', customer: 'Ethan Kim', category: 'Clothing', amount: 32.2, status: 'Paid' },\n    { id: 'ord-7', customer: 'Isabella Rossi', category: 'Clothing', amount: 58.0, status: 'Pending' },\n    { id: 'ord-8', customer: 'Lucas Martin', category: 'Home', amount: 310.4, status: 'Paid' },\n    { id: 'ord-9', customer: 'Amelia Novak', category: 'Home', amount: 89.99, status: 'Paid' },\n  ]\n</script>\n\n<GroupedDataTable {columns} {data} groupBy=\"category\" />\n",
+			"type": "registry:component",
+			"target": "tables/grouped-table/GroupedTableDemo.svelte"
+		},
+		{
+			"content": "import type { ColumnDef } from '@tanstack/table-core'\nimport { renderComponent } from '$lib/components/ui/data-table/index.js'\nimport AmountCell from './AmountCell.svelte'\nimport CategoryToggle from './CategoryToggle.svelte'\n\nexport type Order = {\n  id: string\n  customer: string\n  category: string\n  amount: number\n  status: string\n}\n\nconst currency = (value: number) =>\n  value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })\n\nexport const columns: ColumnDef<Order>[] = [\n  {\n    accessorKey: 'category',\n    header: 'Category',\n    cell: ({ row, cell, getValue }) => {\n      if (cell.getIsGrouped()) {\n        return renderComponent(CategoryToggle, {\n          label: getValue() as string,\n          count: row.subRows.length,\n          expanded: row.getIsExpanded(),\n          onToggle: row.getToggleExpandedHandler(),\n        })\n      }\n      if (cell.getIsPlaceholder()) return null\n      return getValue() as string\n    },\n  },\n  {\n    accessorKey: 'customer',\n    header: 'Customer',\n    cell: ({ cell, getValue }) =>\n      cell.getIsAggregated() ? null : (getValue() as string),\n  },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n    cell: ({ cell, getValue }) =>\n      cell.getIsAggregated() ? null : (getValue() as string),\n  },\n  {\n    accessorKey: 'amount',\n    header: 'Amount',\n    aggregationFn: 'sum',\n    cell: ({ cell, getValue }) =>\n      renderComponent(AmountCell, {\n        text: currency(getValue() as number),\n        bold: cell.getIsAggregated(),\n      }),\n  },\n]\n",
+			"type": "registry:component",
+			"target": "tables/grouped-table/columns.ts"
+		}
+	]
+}

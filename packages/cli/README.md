@@ -8,6 +8,8 @@ npx shad-table storybook init              # set up Storybook, story for every i
 npx shad-table stories                     # add stories for installed tables that lack one
 ```
 
+In a Svelte project (shadcn-svelte `components.json`, or `svelte` without `react` in `package.json`) `add` runs `shadcn-svelte add` with the `-svelte` items instead, picks v8 or v9 from `@tanstack/svelte-table`, and skips Storybook (stories are React-only). If shadcn-svelte finds files that already exist and can't ask, pass `-o`.
+
 `add` runs `shadcn add` for you and picks the TanStack Table v8 or v9 build from your `package.json` (force one with `--v8` / `--v9`). Then it **asks** before it touches Storybook:
 
 | Your project                            | What `add` does                                                |

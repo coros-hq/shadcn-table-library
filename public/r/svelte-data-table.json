@@ -1,0 +1,32 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "svelte-data-table",
+	"title": "Svelte data table adapter",
+	"type": "registry:block",
+	"description": "Shared Svelte helper used by the shad-table.dev Svelte ports.",
+	"dependencies": [
+		"@tanstack/table-core@^8.21.3"
+	],
+	"files": [
+		{
+			"content": "import {\n  createTable,\n  type RowData,\n  type TableOptions,\n  type TableOptionsResolved,\n  type TableState,\n} from '@tanstack/table-core'\n\n/**\n * Merges objects without reading their values, so getters (reactive `$state`\n * reads) stay live instead of being copied once.\n */\nexport function mergeObjects<T extends object>(...sources: any[]): T {\n  const target: Record<string, unknown> = {}\n  for (const source of sources) {\n    const resolved = typeof source === 'function' ? source() : source\n    if (!resolved) continue\n    for (const key of Object.keys(Object.getOwnPropertyDescriptors(resolved))) {\n      if (key in target) continue\n      Object.defineProperty(target, key, {\n        enumerable: true,\n        get() {\n          for (let i = sources.length - 1; i >= 0; i--) {\n            const s = typeof sources[i] === 'function' ? sources[i]() : sources[i]\n            const value = s?.[key]\n            if (value !== undefined) return value\n          }\n        },\n      })\n    }\n  }\n  return target as T\n}\n\n/**\n * Svelte 5 adapter for @tanstack/table-core v8. Pass options with getters\n * (`get data() { return rows }`) so the table follows reactive values.\n */\nexport function createSvelteTable<TData extends RowData>(\n  options: TableOptions<TData>,\n) {\n  const resolvedOptions: TableOptionsResolved<TData> = mergeObjects(\n    {\n      state: {},\n      onStateChange() {},\n      renderFallbackValue: null,\n      mergeOptions: (defaults: object, overrides: object) =>\n        mergeObjects(defaults, overrides),\n    },\n    options,\n  )\n\n  const table = createTable(resolvedOptions)\n  let state = $state<Partial<TableState>>(table.initialState)\n\n  function updateOptions() {\n    table.setOptions((prev) =>\n      mergeObjects(prev, options, {\n        // Read `state` lazily so templates subscribe to the variable itself and\n        // re-render when TanStack's internal updater replaces it\n        state: mergeObjects(() => state, options.state || {}),\n        onStateChange: (updater: any) => {\n          if (updater instanceof Function) state = updater(state)\n          else state = mergeObjects(state, updater)\n          options.onStateChange?.(updater)\n        },\n      }),\n    )\n  }\n\n  updateOptions()\n  $effect.pre(() => {\n    updateOptions()\n  })\n\n  return table\n}\n",
+			"type": "registry:ui",
+			"target": "data-table/data-table.svelte.ts"
+		},
+		{
+			"content": "<script lang=\"ts\" generics=\"TContext extends Record<string, any>\">\n  import type { ColumnDefTemplate } from '@tanstack/table-core'\n  import { RenderComponentConfig, RenderSnippetConfig } from './render-helpers.js'\n\n  type Props = {\n    /** A column's `header`, `cell` or `footer` */\n    content?: ColumnDefTemplate<TContext>\n    context: TContext\n  }\n\n  let { content, context }: Props = $props()\n</script>\n\n{#if typeof content === 'string'}\n  {content}\n{:else if content instanceof Function}\n  {@const result = content(context)}\n  {#if result instanceof RenderComponentConfig}\n    {@const Component = result.component}\n    <Component {...result.props} />\n  {:else if result instanceof RenderSnippetConfig}\n    {@render result.snippet(result.params)}\n  {:else}\n    {result}\n  {/if}\n{/if}\n",
+			"type": "registry:ui",
+			"target": "data-table/flex-render.svelte"
+		},
+		{
+			"content": "export { default as FlexRender } from './flex-render.svelte'\nexport { createSvelteTable, mergeObjects } from './data-table.svelte.js'\nexport { renderComponent, renderSnippet } from './render-helpers.js'\n",
+			"type": "registry:ui",
+			"target": "data-table/index.ts"
+		},
+		{
+			"content": "import type { Component, ComponentProps, Snippet } from 'svelte'\n\n/** Marks a column `header`/`cell` result as a Svelte component to mount */\nexport class RenderComponentConfig<TComponent extends Component<any>> {\n  constructor(\n    public component: TComponent,\n    public props: ComponentProps<TComponent> | Record<string, never>,\n  ) {}\n}\n\n/** Marks a column `header`/`cell` result as a snippet to render */\nexport class RenderSnippetConfig<TProps> {\n  constructor(\n    public snippet: Snippet<[TProps]>,\n    public params: TProps,\n  ) {}\n}\n\nexport function renderComponent<\n  T extends Component<any>,\n  Props extends ComponentProps<T>,\n>(component: T, props: Props = {} as Props) {\n  return new RenderComponentConfig(component, props)\n}\n\nexport function renderSnippet<TProps>(\n  snippet: Snippet<[TProps]>,\n  params: TProps = {} as TProps,\n) {\n  return new RenderSnippetConfig(snippet, params)\n}\n",
+			"type": "registry:ui",
+			"target": "data-table/render-helpers.ts"
+		}
+	]
+}

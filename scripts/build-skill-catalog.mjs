@@ -142,7 +142,7 @@ const lines = [
   '',
   '# Block catalog',
   '',
-  `${items.filter((i) => i.category !== 'theme').length} installable blocks plus an optional theme. Registry base, pinned to one commit: \`${REGISTRY}\`. Install: \`npx shadcn@latest add <base>/<name>.json\` (TanStack Table v8) or \`<base>/<name>-v9.json\` (v9). Every block has a v9 item. Vue and Svelte ports are source only: copy them from the \`vue\` / \`svelte\` links.`,
+  `${items.filter((i) => i.category !== 'theme').length} installable blocks plus an optional theme. Registry base, pinned to one commit: \`${REGISTRY}\`. Install: \`npx shadcn@latest add <base>/<name>.json\` (TanStack Table v8) or \`<base>/<name>-v9.json\` (v9). Every block has a v9 item. Svelte installs with \`npx shadcn-svelte@latest add <base>/<name>-svelte.json\` (or \`-v9-svelte\`). Vue ports are source only: copy them from the \`vue\` link.`,
   '',
   'Fields: **shape** = data shape · **src** = where rows come from (client = all rows in memory, server = fetched per page/filter, query = TanStack Query, live = pushed/polled updates) · **does** = interactions built in.',
   '',

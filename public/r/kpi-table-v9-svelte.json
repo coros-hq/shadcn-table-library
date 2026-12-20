@@ -1,0 +1,52 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "kpi-table-v9-svelte",
+	"title": "Summary / KPI Table (v9) (Svelte)",
+	"type": "registry:block",
+	"description": "Compact metrics table with period-over-period change and a hand-rolled SVG sparkline per row.",
+	"dependencies": [
+		"@lucide/svelte",
+		"@tanstack/svelte-table@^9.3.1"
+	],
+	"registryDependencies": [
+		"https://www.shad-table.dev/r/svelte-table-v9-features.json",
+		"table"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n  import Minus from '@lucide/svelte/icons/minus'\n  import TrendingDown from '@lucide/svelte/icons/trending-down'\n  import TrendingUp from '@lucide/svelte/icons/trending-up'\n  import { cn } from '$UTILS$.js'\n\n  let { change }: { change: number } = $props()\n\n  const isFlat = $derived(change === 0)\n  const isUp = $derived(change > 0)\n  const Icon = $derived(isFlat ? Minus : isUp ? TrendingUp : TrendingDown)\n</script>\n\n<span\n  class={cn(\n    'inline-flex items-center gap-1 text-sm font-medium',\n    isFlat\n      ? 'text-muted-foreground'\n      : isUp\n        ? 'text-success'\n        : 'text-destructive',\n  )}\n>\n  <Icon class=\"h-3.5 w-3.5\" />\n  {isUp ? '+' : ''}{change.toFixed(1)}%\n</span>\n",
+			"type": "registry:component",
+			"target": "tables/kpi-table/ChangeCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import {\n    FlexRender,\n    createTable,\n    type ColumnDef,\n  } from '@tanstack/svelte-table'\n  import { v9Features, type V9Features } from '$lib/table-v9-features'\n  import * as Table from '$lib/components/ui/table/index.js'\n  import type { Kpi } from './kpi'\n\n  let { columns, data }: { columns: ColumnDef<V9Features, Kpi, any>[]; data: Kpi[] } = $props()\n\n  const table = createTable({\n    features: v9Features,\n    get data() {\n      return data\n    },\n    get columns() {\n      return columns\n    },\n  })\n</script>\n\n<div class=\"overflow-hidden rounded-md border\">\n  <Table.Root>\n    <Table.Header>\n      {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}\n        <Table.Row>\n          {#each headerGroup.headers as header (header.id)}\n            <Table.Head class=\"h-8 text-xs\">\n              {#if !header.isPlaceholder}\n                <FlexRender {header} />\n              {/if}\n            </Table.Head>\n          {/each}\n        </Table.Row>\n      {/each}\n    </Table.Header>\n    <Table.Body>\n      {#each table.getRowModel().rows as row (row.id)}\n        <Table.Row>\n          {#each row.getVisibleCells() as cell (cell.id)}\n            <Table.Cell class=\"py-2\">\n              <FlexRender {cell} />\n            </Table.Cell>\n          {/each}\n        </Table.Row>\n      {/each}\n    </Table.Body>\n  </Table.Root>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/kpi-table/KpiTable.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { columns } from './columns'\n  import type { Kpi } from './kpi'\n  import KpiTable from './KpiTable.svelte'\n\n  const data: Kpi[] = [\n    {\n      id: 'revenue',\n      label: 'Revenue',\n      value: 128400,\n      unit: 'currency',\n      change: 8.2,\n      trend: [92000, 95500, 101000, 98200, 110500, 115000, 120800, 128400],\n    },\n    {\n      id: 'new-customers',\n      label: 'New Customers',\n      value: 482,\n      unit: 'number',\n      change: -3.4,\n      trend: [520, 505, 512, 498, 510, 495, 470, 482],\n    },\n    {\n      id: 'churn-rate',\n      label: 'Churn Rate',\n      value: 3.1,\n      unit: 'percent',\n      change: -0.4,\n      trend: [4.1, 3.9, 3.8, 3.9, 3.6, 3.4, 3.3, 3.1],\n    },\n    {\n      id: 'conversion-rate',\n      label: 'Conversion Rate',\n      value: 4.6,\n      unit: 'percent',\n      change: 0.3,\n      trend: [3.9, 4.0, 4.1, 4.0, 4.3, 4.2, 4.4, 4.6],\n    },\n    {\n      id: 'avg-order-value',\n      label: 'Avg Order Value',\n      value: 64.2,\n      unit: 'currency',\n      change: 1.1,\n      trend: [59.5, 60.1, 61.0, 60.4, 62.2, 61.8, 63.0, 64.2],\n    },\n  ]\n</script>\n\n<KpiTable {columns} {data} />\n",
+			"type": "registry:component",
+			"target": "tables/kpi-table/KpiTableDemo.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  let { label }: { label: string } = $props()\n</script>\n\n<span class=\"font-medium\">{label}</span>\n",
+			"type": "registry:component",
+			"target": "tables/kpi-table/MetricLabel.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  type Props = {\n    data: number[]\n    width?: number\n    height?: number\n    class?: string\n  }\n\n  let { data, width = 96, height = 28, class: className }: Props = $props()\n\n  const points = $derived.by(() => {\n    const min = Math.min(...data)\n    const max = Math.max(...data)\n    const range = max - min || 1\n    const stepX = width / (data.length - 1)\n\n    return data\n      .map((value, i) => {\n        const x = i * stepX\n        const y = height - ((value - min) / range) * height\n        return `${x.toFixed(1)},${y.toFixed(1)}`\n      })\n      .join(' ')\n  })\n</script>\n\n{#if data.length >= 2}\n  <svg\n    class={className}\n    {width}\n    {height}\n    viewBox=\"0 0 {width} {height}\"\n    aria-hidden=\"true\"\n  >\n    <polyline\n      {points}\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"1.5\"\n      stroke-linecap=\"round\"\n      stroke-linejoin=\"round\"\n    />\n  </svg>\n{/if}\n",
+			"type": "registry:component",
+			"target": "tables/kpi-table/Sparkline.svelte"
+		},
+		{
+			"content": "import { renderComponent, type ColumnDef } from '@tanstack/svelte-table'\nimport type { V9Features } from '$lib/table-v9-features'\nimport { cn } from '$UTILS$.js'\nimport type { Kpi } from './kpi'\nimport { formatKpiValue } from './kpi'\nimport ChangeCell from './ChangeCell.svelte'\nimport MetricLabel from './MetricLabel.svelte'\nimport Sparkline from './Sparkline.svelte'\n\nexport const columns: ColumnDef<V9Features, Kpi>[] = [\n  {\n    accessorKey: 'label',\n    header: 'Metric',\n    cell: ({ getValue }) =>\n      renderComponent(MetricLabel, { label: getValue() as string }),\n  },\n  {\n    accessorKey: 'value',\n    header: 'Value',\n    cell: ({ row }) => formatKpiValue(row.original.value, row.original.unit),\n  },\n  {\n    accessorKey: 'change',\n    header: 'Change',\n    cell: ({ getValue }) =>\n      renderComponent(ChangeCell, { change: getValue() as number }),\n  },\n  {\n    id: 'trend',\n    header: 'Trend',\n    cell: ({ row }) =>\n      renderComponent(Sparkline, {\n        data: row.original.trend,\n        class: cn(\n          'h-7 w-24',\n          row.original.change >= 0\n            ? 'text-success'\n            : 'text-destructive',\n        ),\n      }),\n  },\n]\n",
+			"type": "registry:component",
+			"target": "tables/kpi-table/columns.ts"
+		},
+		{
+			"content": "export type KpiUnit = 'currency' | 'percent' | 'number'\n\nexport type Kpi = {\n  id: string\n  label: string\n  value: number\n  unit: KpiUnit\n  change: number\n  trend: number[]\n}\n\nexport function formatKpiValue(value: number, unit: KpiUnit): string {\n  if (unit === 'currency') {\n    return value.toLocaleString('en-US', {\n      style: 'currency',\n      currency: 'USD',\n      maximumFractionDigits: 0,\n    })\n  }\n  if (unit === 'percent') {\n    return `${value.toFixed(1)}%`\n  }\n  return value.toLocaleString('en-US')\n}\n",
+			"type": "registry:component",
+			"target": "tables/kpi-table/kpi.ts"
+		}
+	]
+}

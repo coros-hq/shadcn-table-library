@@ -2,7 +2,7 @@
 
 # Block catalog
 
-55 installable blocks plus an optional theme. Registry base, pinned to one commit: `https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r`. Install: `npx shadcn@latest add <base>/<name>.json` (TanStack Table v8) or `<base>/<name>-v9.json` (v9). Every block has a v9 item. Vue and Svelte ports are source only: copy them from the `vue` / `svelte` links.
+55 installable blocks plus an optional theme. Registry base, pinned to one commit: `https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r`. Install: `npx shadcn@latest add <base>/<name>.json` (TanStack Table v8) or `<base>/<name>-v9.json` (v9). Every block has a v9 item. Svelte installs with `npx shadcn-svelte@latest add <base>/<name>-svelte.json` (or `-v9-svelte`). Vue ports are source only: copy them from the `vue` link.
 
 Fields: **shape** = data shape · **src** = where rows come from (client = all rows in memory, server = fetched per page/filter, query = TanStack Query, live = pushed/polled updates) · **does** = interactions built in.
 
@@ -199,7 +199,7 @@ Multiplayer editing: peer cursors and selections, live incoming edits highlighte
 - shape: flat · src: live · does: edit, presence, realtime
 - avoid when: Single user; presence.ts is a simulation to replace with the app's socket/CRDT layer.
 - files: data.ts, presence.ts, columns.tsx, cell-editor.tsx, peer-cursors.tsx, data-table.tsx, index.tsx
-- [react](https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/realtime-collab)
+- [react](https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/realtime-collab) · [svelte](https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/svelte/realtime-collab)
 
 ### `schedule-matrix-table`
 People × days (or resources × slots) matrix with editable cells, coverage counts, rule conflicts, draft/publish.

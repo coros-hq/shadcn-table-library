@@ -1,0 +1,17 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "svelte-table-v9-features",
+	"title": "TanStack Table v9 features (Svelte)",
+	"type": "registry:block",
+	"description": "The v9 table features the Svelte v9 ports share.",
+	"dependencies": [
+		"@tanstack/svelte-table@^9.3.1"
+	],
+	"files": [
+		{
+			"content": "// Shared TanStack Table v9 feature registration used by every /v9 Svelte port.\n// Same shape as src/lib/table-v9-features.ts, but imported from\n// @tanstack/svelte-table so the Svelte Code tab installs a single package.\n// A real app should trim this to only the features/row models it actually\n// uses (see the migrate-v8-to-v9 skill shipped in the package) for smaller\n// bundles — this file favors parity over tree-shaking.\nimport {\n  aggregationFns,\n  createExpandedRowModel,\n  createFacetedMinMaxValues,\n  createFacetedRowModel,\n  createFacetedUniqueValues,\n  createFilteredRowModel,\n  createGroupedRowModel,\n  createPaginatedRowModel,\n  createSortedRowModel,\n  filterFns,\n  sortFns,\n  stockFeatures,\n  tableFeatures,\n} from '@tanstack/svelte-table'\n\nexport const v9Features = tableFeatures({\n  ...stockFeatures,\n  filteredRowModel: createFilteredRowModel(),\n  sortedRowModel: createSortedRowModel(),\n  paginatedRowModel: createPaginatedRowModel(),\n  expandedRowModel: createExpandedRowModel(),\n  groupedRowModel: createGroupedRowModel(),\n  facetedRowModel: createFacetedRowModel(),\n  facetedUniqueValues: createFacetedUniqueValues(),\n  facetedMinMaxValues: createFacetedMinMaxValues(),\n  filterFns,\n  sortFns,\n  aggregationFns,\n})\n\nexport type V9Features = typeof v9Features\n",
+			"type": "registry:lib",
+			"target": "table-v9-features.ts"
+		}
+	]
+}

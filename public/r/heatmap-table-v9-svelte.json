@@ -1,0 +1,46 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "heatmap-table-v9-svelte",
+	"title": "Heatmap Table (v9) (Svelte)",
+	"type": "registry:block",
+	"description": "Matrix data with cell background intensity mapped to value, normalized globally across the whole table.",
+	"dependencies": [
+		"@tanstack/svelte-table@^9.3.1"
+	],
+	"registryDependencies": [
+		"https://www.shad-table.dev/r/svelte-table-v9-features.json",
+		"table"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n  import { cn } from '$UTILS$.js'\n\n  let {\n    text,\n    backgroundColor,\n    isDark,\n  }: { text: string; backgroundColor: string; isDark: boolean } = $props()\n</script>\n\n<div\n  style:background-color={backgroundColor}\n  class={cn(\n    'flex h-full w-full items-center justify-center px-3 py-2.5 text-sm tabular-nums',\n    isDark ? 'text-white' : 'text-foreground',\n  )}\n>\n  {text}\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/heatmap-table/HeatCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import {\n    FlexRender,\n    createTable,\n    renderComponent,\n    type ColumnDef,\n  } from '@tanstack/svelte-table'\n  import { v9Features, type V9Features } from '$lib/table-v9-features'\n  import * as Table from '$lib/components/ui/table/index.js'\n  import HeatCell from './HeatCell.svelte'\n  import RowLabel from './RowLabel.svelte'\n  import type { HeatmapRow } from './heatmap'\n  import { getHeatColor, getHeatmapRange } from './heatmap'\n\n  type Props = {\n    columns: string[]\n    data: HeatmapRow[]\n    formatValue?: (value: number) => string\n  }\n\n  let { columns, data, formatValue = (value) => String(value) }: Props = $props()\n\n  const range = $derived(getHeatmapRange(data, columns))\n\n  const tableColumns = $derived<ColumnDef<V9Features, HeatmapRow>[]>([\n    {\n      id: 'label',\n      header: '',\n      accessorKey: 'label',\n      cell: ({ getValue }) =>\n        renderComponent(RowLabel, { label: getValue() as string }),\n    },\n    ...columns.map(\n      (col): ColumnDef<V9Features, HeatmapRow> => ({\n        id: col,\n        header: col,\n        accessorFn: (row) => row.values[col],\n        cell: ({ getValue }) => {\n          const value = getValue() as number\n          const { backgroundColor, isDark } = getHeatColor(\n            value,\n            range.min,\n            range.max,\n          )\n          return renderComponent(HeatCell, {\n            text: formatValue(value),\n            backgroundColor,\n            isDark,\n          })\n        },\n      }),\n    ),\n  ])\n\n  const table = createTable({\n    features: v9Features,\n    get data() {\n      return data\n    },\n    get columns() {\n      return tableColumns\n    },\n  })\n\n  const legend = $derived({\n    low: getHeatColor(range.min, range.min, range.max).backgroundColor,\n    high: getHeatColor(range.max, range.min, range.max).backgroundColor,\n  })\n</script>\n\n<div>\n  <div class=\"overflow-hidden rounded-md border\">\n    <Table.Root>\n      <Table.Header>\n        {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}\n          <Table.Row>\n            {#each headerGroup.headers as header (header.id)}\n              <Table.Head class=\"text-center\">\n                {#if !header.isPlaceholder}\n                  <FlexRender {header} />\n                {/if}\n              </Table.Head>\n            {/each}\n          </Table.Row>\n        {/each}\n      </Table.Header>\n      <Table.Body>\n        {#each table.getRowModel().rows as row (row.id)}\n          <Table.Row>\n            {#each row.getVisibleCells() as cell (cell.id)}\n              <Table.Cell\n                class={cell.column.id === 'label' ? undefined : 'p-0 text-center'}\n              >\n                <FlexRender {cell} />\n              </Table.Cell>\n            {/each}\n          </Table.Row>\n        {/each}\n      </Table.Body>\n    </Table.Root>\n  </div>\n  <div class=\"mt-3 flex items-center gap-2 text-xs text-muted-foreground\">\n    <span>{formatValue(range.min)}</span>\n    <div\n      class=\"h-2 flex-1 rounded-full\"\n      style:background=\"linear-gradient(to right, {legend.low}, {legend.high})\"\n    ></div>\n    <span>{formatValue(range.max)}</span>\n  </div>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/heatmap-table/HeatmapTable.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { months, revenueByRegion } from './data'\n  import HeatmapTable from './HeatmapTable.svelte'\n</script>\n\n<HeatmapTable\n  columns={months}\n  data={revenueByRegion}\n  formatValue={(value) => `$${value}k`}\n/>\n",
+			"type": "registry:component",
+			"target": "tables/heatmap-table/HeatmapTableDemo.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  let { label }: { label: string } = $props()\n</script>\n\n<span class=\"font-medium\">{label}</span>\n",
+			"type": "registry:component",
+			"target": "tables/heatmap-table/RowLabel.svelte"
+		},
+		{
+			"content": "import type { HeatmapRow } from './heatmap'\n\nexport const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun']\n\nexport const revenueByRegion: HeatmapRow[] = [\n  {\n    label: 'North',\n    values: { Jan: 42, Feb: 45, Mar: 40, Apr: 51, May: 58, Jun: 63 },\n  },\n  {\n    label: 'South',\n    values: { Jan: 31, Feb: 33, Mar: 29, Apr: 38, May: 41, Jun: 44 },\n  },\n  {\n    label: 'East',\n    values: { Jan: 55, Feb: 59, Mar: 52, Apr: 67, May: 74, Jun: 81 },\n  },\n  {\n    label: 'West',\n    values: { Jan: 38, Feb: 41, Mar: 36, Apr: 46, May: 50, Jun: 55 },\n  },\n]\n",
+			"type": "registry:component",
+			"target": "tables/heatmap-table/data.ts"
+		},
+		{
+			"content": "export type HeatmapRow = {\n  label: string\n  values: Record<string, number>\n}\n\n// One hue, ramped by opacity: the theme's info token, so a consumer's theme recolors it\nconst HEAT_COLOR = 'var(--info)'\nconst MIN_ALPHA = 0.08\nconst MAX_ALPHA = 0.8\nconst DARK_TEXT_THRESHOLD = 0.5\n\nexport function getHeatmapRange(rows: HeatmapRow[], columns: string[]) {\n  let min = Infinity\n  let max = -Infinity\n  for (const row of rows) {\n    for (const col of columns) {\n      const value = row.values[col]\n      if (value < min) min = value\n      if (value > max) max = value\n    }\n  }\n  return { min, max }\n}\n\nexport function getHeatColor(value: number, min: number, max: number) {\n  const range = max - min || 1\n  const alpha = MIN_ALPHA + ((value - min) / range) * (MAX_ALPHA - MIN_ALPHA)\n  return {\n    backgroundColor: `color-mix(in oklch, ${HEAT_COLOR} ${Math.round(alpha * 100)}%, transparent)`,\n    isDark: alpha > DARK_TEXT_THRESHOLD,\n  }\n}\n",
+			"type": "registry:component",
+			"target": "tables/heatmap-table/heatmap.ts"
+		}
+	]
+}

@@ -1793,7 +1793,7 @@
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/realtime-collab",
       "ports": {
         "vue": null,
-        "svelte": null
+        "svelte": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/svelte/realtime-collab"
       },
       "files": [
         "data.ts",

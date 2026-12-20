@@ -14,6 +14,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { createInterface } from 'node:readline/promises'
 import { parseArgs } from 'node:util'
 import {
+  framework,
   globalCss,
   hasStorybook,
   installedTables,
@@ -51,6 +52,7 @@ Usage
 
 Options
   --v8 / --v9        TanStack Table major (default: what package.json has, else v8)
+                     Svelte projects (shadcn-svelte) are detected and use the Svelte items
   --stories          Add <table>.stories.tsx without asking
   --no-stories       Don't ask about Storybook
   -y, --yes          Skip prompts. Storybook is left alone unless --stories
@@ -123,9 +125,9 @@ function npx(pkgArgs) {
   }
 }
 
-function shadcnAdd(urls) {
+function shadcnAdd(urls, cli = 'shadcn@latest') {
   npx([
-    'shadcn@latest',
+    cli,
     'add',
     ...urls,
     ...(opts.yes ? ['--yes'] : []),
@@ -260,11 +262,22 @@ async function add(names) {
     fail('Name at least one table, e.g. `npx shad-table add data-table`.')
   if (!existsSync(join(cwd, 'components.json'))) {
     fail(
-      'No components.json here. Set up shadcn first: `npx shadcn@latest init`.',
+      'No components.json here. Set up shadcn first: `npx shadcn@latest init` (React) or `npx shadcn-svelte@latest init` (Svelte).',
     )
   }
 
   const major = opts.v9 ? 9 : opts.v8 ? 8 : (tableMajor(cwd) ?? 8)
+  const svelte = framework(cwd) === 'svelte'
+  if (svelte) {
+    // Svelte items install with shadcn-svelte. Storybook stories are React-only.
+    shadcnAdd(
+      names.map((name) => tableUrl(name, major, 'svelte')),
+      'shadcn-svelte@latest',
+    )
+    return log(
+      'Done. Tables go in $lib/components/tables. If shadcn-svelte skipped files that already exist, re-run with --overwrite. Storybook stories are React-only for now.',
+    )
+  }
   shadcnAdd(names.map((name) => tableUrl(name, major)))
 
   await offerStories(names)

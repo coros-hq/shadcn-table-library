@@ -1,0 +1,42 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "master-detail-table-v9-svelte",
+	"title": "Master-Detail Table (v9) (Svelte)",
+	"type": "registry:block",
+	"description": "Expand a row to reveal a nested sub-table detail panel, rendered as a full-width row beneath the row that owns it.",
+	"dependencies": [
+		"@lucide/svelte",
+		"@tanstack/svelte-table@^9.3.1"
+	],
+	"registryDependencies": [
+		"https://www.shad-table.dev/r/svelte-table-v9-features.json",
+		"table"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n  import ChevronRight from '@lucide/svelte/icons/chevron-right'\n  import { cn } from '$UTILS$.js'\n\n  let { expanded, ontoggle }: { expanded: boolean; ontoggle: () => void } = $props()\n</script>\n\n<button\n  type=\"button\"\n  onclick={ontoggle}\n  class=\"flex h-4 w-4 items-center justify-center text-muted-foreground\"\n  aria-label={expanded ? 'Collapse row' : 'Expand row'}\n  aria-expanded={expanded}\n>\n  <ChevronRight class={cn('h-3.5 w-3.5 transition-transform', expanded && 'rotate-90')} />\n</button>\n",
+			"type": "registry:component",
+			"target": "tables/master-detail-table/ExpanderCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { columns } from './columns'\n  import type { Order } from './columns'\n  import MasterDetailTable from './MasterDetailTable.svelte'\n\n  const data = $state<Order[]>([\n    {\n      id: 'ORD-1001',\n      customer: 'Ava Thompson',\n      date: '2026-06-02',\n      status: 'Delivered',\n      total: 154.97,\n      shippingAddress: '221 Baker St, Springfield, IL',\n      items: [\n        { product: 'Wireless Mouse', qty: 1, price: 29.99 },\n        { product: 'Mechanical Keyboard', qty: 1, price: 89.0 },\n        { product: 'USB-C Hub', qty: 2, price: 17.99 },\n      ],\n    },\n    {\n      id: 'ORD-1002',\n      customer: 'Liam Chen',\n      date: '2026-06-04',\n      status: 'Processing',\n      total: 42.5,\n      shippingAddress: '88 Market Ave, Austin, TX',\n      items: [{ product: 'Phone Case', qty: 2, price: 21.25 }],\n    },\n    {\n      id: 'ORD-1003',\n      customer: 'Sofia Patel',\n      date: '2026-06-05',\n      status: 'Delivered',\n      total: 310.0,\n      shippingAddress: '14 Harbor Rd, Seattle, WA',\n      items: [\n        { product: '27\" Monitor', qty: 1, price: 249.0 },\n        { product: 'Monitor Arm', qty: 1, price: 61.0 },\n      ],\n    },\n    {\n      id: 'ORD-1004',\n      customer: 'Noah Garcia',\n      date: '2026-06-06',\n      status: 'Cancelled',\n      total: 18.99,\n      shippingAddress: '5 Elm Court, Denver, CO',\n      items: [{ product: 'Cable Sleeve', qty: 1, price: 18.99 }],\n    },\n  ])\n</script>\n\n<MasterDetailTable {columns} {data} />\n",
+			"type": "registry:component",
+			"target": "tables/master-detail-table/MasterDetailDemo.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import {\n    FlexRender,\n    createTable,\n    renderComponent,\n    type ColumnDef,\n  } from '@tanstack/svelte-table'\n  import { v9Features, type V9Features } from '$lib/table-v9-features'\n  import * as Table from '$lib/components/ui/table/index.js'\n  import ExpanderCell from './ExpanderCell.svelte'\n  import OrderDetail from './OrderDetail.svelte'\n  import type { Order } from './columns'\n\n  type Props = {\n    columns: ColumnDef<V9Features, Order, any>[]\n    data: Order[]\n  }\n\n  let { columns, data }: Props = $props()\n\n  let expandedRows = $state<Set<string>>(new Set())\n\n  function toggleRow(id: string) {\n    const next = new Set(expandedRows)\n    if (next.has(id)) {\n      next.delete(id)\n    } else {\n      next.add(id)\n    }\n    expandedRows = next\n  }\n\n  // The expander cell reads `expandedRows` while rendering, so only the\n  // affected rows update when one is toggled.\n  const allColumns = $derived<ColumnDef<V9Features, Order, any>[]>([\n    {\n      id: 'expander',\n      header: () => null,\n      cell: ({ row }) =>\n        renderComponent(ExpanderCell, {\n          expanded: expandedRows.has(row.original.id),\n          ontoggle: () => toggleRow(row.original.id),\n        }),\n    },\n    ...columns,\n  ])\n\n  const table = createTable({\n    features: v9Features,\n    get data() {\n      return data\n    },\n    get columns() {\n      return allColumns\n    },\n  })\n</script>\n\n<div class=\"overflow-hidden rounded-md border\">\n  <Table.Root>\n    <Table.Header>\n      {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}\n        <Table.Row>\n          {#each headerGroup.headers as header (header.id)}\n            <Table.Head>\n              {#if !header.isPlaceholder}\n                <FlexRender {header} />\n              {/if}\n            </Table.Head>\n          {/each}\n        </Table.Row>\n      {/each}\n    </Table.Header>\n    <Table.Body>\n      {#each table.getRowModel().rows as row (row.id)}\n        <Table.Row\n          data-state={expandedRows.has(row.original.id) ? 'expanded' : undefined}\n        >\n          {#each row.getVisibleCells() as cell (cell.id)}\n            <Table.Cell>\n              <FlexRender {cell} />\n            </Table.Cell>\n          {/each}\n        </Table.Row>\n        {#if expandedRows.has(row.original.id)}\n          <Table.Row>\n            <Table.Cell colspan={allColumns.length} class=\"bg-muted/30 p-4\">\n              <OrderDetail order={row.original} />\n            </Table.Cell>\n          </Table.Row>\n        {/if}\n      {:else}\n        <Table.Row>\n          <Table.Cell colspan={allColumns.length} class=\"h-24 text-center\">\n            No results.\n          </Table.Cell>\n        </Table.Row>\n      {/each}\n    </Table.Body>\n  </Table.Root>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/master-detail-table/MasterDetailTable.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import * as Table from '$lib/components/ui/table/index.js'\n  import type { Order } from './columns'\n  import { currency } from './columns'\n\n  let { order }: { order: Order } = $props()\n</script>\n\n<div class=\"grid gap-4 py-1 md:grid-cols-[minmax(0,200px)_1fr]\">\n  <div class=\"space-y-1 text-sm\">\n    <p class=\"font-medium text-foreground\">Shipping address</p>\n    <p class=\"text-muted-foreground\">{order.shippingAddress}</p>\n  </div>\n  <div class=\"overflow-hidden rounded-md border bg-background\">\n    <Table.Root>\n      <Table.Header>\n        <Table.Row>\n          <Table.Head>Product</Table.Head>\n          <Table.Head>Qty</Table.Head>\n          <Table.Head>Price</Table.Head>\n          <Table.Head>Subtotal</Table.Head>\n        </Table.Row>\n      </Table.Header>\n      <Table.Body>\n        {#each order.items as item (item.product)}\n          <Table.Row>\n            <Table.Cell>{item.product}</Table.Cell>\n            <Table.Cell>{item.qty}</Table.Cell>\n            <Table.Cell>{currency(item.price)}</Table.Cell>\n            <Table.Cell>{currency(item.qty * item.price)}</Table.Cell>\n          </Table.Row>\n        {/each}\n      </Table.Body>\n    </Table.Root>\n  </div>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/master-detail-table/OrderDetail.svelte"
+		},
+		{
+			"content": "import type { ColumnDef } from '@tanstack/svelte-table'\nimport type { V9Features } from '$lib/table-v9-features'\n\nexport type OrderItem = {\n  product: string\n  qty: number\n  price: number\n}\n\nexport type Order = {\n  id: string\n  customer: string\n  date: string\n  status: string\n  total: number\n  shippingAddress: string\n  items: OrderItem[]\n}\n\nexport const currency = (value: number) =>\n  value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })\n\nexport const columns: ColumnDef<V9Features, Order>[] = [\n  {\n    accessorKey: 'id',\n    header: 'Order',\n  },\n  {\n    accessorKey: 'customer',\n    header: 'Customer',\n  },\n  {\n    accessorKey: 'date',\n    header: 'Date',\n  },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n  },\n  {\n    accessorKey: 'total',\n    header: 'Total',\n    cell: ({ getValue }) => currency(getValue() as number),\n  },\n]\n",
+			"type": "registry:component",
+			"target": "tables/master-detail-table/columns.ts"
+		}
+	]
+}

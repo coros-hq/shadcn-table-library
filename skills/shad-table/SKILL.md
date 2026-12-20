@@ -68,7 +68,8 @@ Add a **component plan**: every control the table needs, the shadcn component fo
 - Install every component the plan marks missing in one `npx shadcn@latest add <names>` call, and confirm the files exist. The app is built on shadcn: a missing component is installed, never replaced by a native control or a misused one (`<Input type="date">`). If the install fails, stop and report it.
 - The install pulls in shadcn components the block needs (`button`, `select`…). When the CLI asks to overwrite one the app already has, answer no: the app's copy may be customised (design-match.md step 2).
 - Storybook (`.storybook/` exists or `storybook` is a dependency): ask the user whether they want a story for the table; never add one, or set Storybook up, unasked. On yes, `npx shadcn@latest add <base>/stories/<name>-story.json` (same URL for v8 and v9, no `-v9`). The story lands as `components/tables/<name>/<name>.stories.tsx` with an autodocs page. The three `server-*` tables have no story.
-- Vue / Svelte: no registry items. Read the folder from the catalog's pinned `vue` / `svelte` link (`gh api` with that commit as `ref`), review it and copy it into the app's components folder, then add the shadcn-vue / shadcn-svelte primitives it imports.
+- Svelte: `npx shadcn-svelte@latest add <base>/<name>-svelte.json` (v9: `<name>-v9-svelte.json`); same base as the React items, installs into `$lib/components/tables/<name>/`.
+- Vue: no registry items. Read the folder from the catalog's pinned `vue` link (`gh api` with that commit as `ref`), review it and copy it into the app's components folder, then add the shadcn-vue / shadcn-svelte primitives it imports.
 - Add-ons: read their source from the pinned catalog link and lift only the borrowed piece (a hook, a toolbar, a cell); install the whole block only when most of it is used.
 - Skip `shadtable-theme` unless the user asks for the shad-table.dev look.
 

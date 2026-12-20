@@ -1,0 +1,43 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "animated-icons-table-v9-svelte",
+	"title": "Animated Icons Table (v9) (Svelte)",
+	"type": "registry:block",
+	"description": "Row actions built with Iconimate animated icons (favorite, notify, archive, delete) that animate on hover, focus, and click instead of static glyphs.",
+	"dependencies": [
+		"@tanstack/svelte-table@^9.3.1"
+	],
+	"registryDependencies": [
+		"button",
+		"https://www.shad-table.dev/r/svelte-icons.json",
+		"https://www.shad-table.dev/r/svelte-table-v9-features.json",
+		"table"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n  import {\n    FlexRender,\n    createTable,\n    renderComponent,\n    renderSnippet,\n    type ColumnDef,\n  } from '@tanstack/svelte-table'\n  import { v9Features, type V9Features } from '$lib/table-v9-features'\n  import { createRawSnippet } from 'svelte'\n  import * as Table from '$lib/components/ui/table/index.js'\n  import { Button } from '$lib/components/ui/button/index.js'\n  import ArrowsClockwiseIcon from '$lib/components/ui/icons/ArrowsClockwiseIcon.svelte'\n  import { cn } from '$UTILS$.js'\n  import NameCell from './NameCell.svelte'\n  import RowActions from './RowActions.svelte'\n  import type { TeamMember } from './columns'\n\n  type Props = {\n    // The parent owns the rows; this component pushes changes back through bind:data\n    data: TeamMember[]\n    onreset?: () => void\n  }\n\n  let { data = $bindable(), onreset }: Props = $props()\n\n  let refreshIcon: ArrowsClockwiseIcon | undefined\n\n  function toggle(id: string, key: 'favorite' | 'notify' | 'archived') {\n    data = data.map((row) => (row.id === id ? { ...row, [key]: !row[key] } : row))\n  }\n\n  function remove(id: string) {\n    data = data.filter((row) => row.id !== id)\n  }\n\n  function handleReset() {\n    refreshIcon?.startAnimation()\n    onreset?.()\n  }\n\n  const columns: ColumnDef<V9Features, TeamMember>[] = [\n    {\n      accessorKey: 'name',\n      header: 'Name',\n      cell: ({ row }) =>\n        renderComponent(NameCell, {\n          name: row.original.name,\n          archived: row.original.archived,\n        }),\n    },\n    { accessorKey: 'email', header: 'Email' },\n    { accessorKey: 'role', header: 'Role' },\n    {\n      id: 'actions',\n      header: () =>\n        renderSnippet(\n          createRawSnippet(() => ({\n            render: () => `<span class=\"sr-only\">Actions</span>`,\n          })),\n        ),\n      cell: ({ row }) =>\n        renderComponent(RowActions, {\n          member: row.original,\n          ontoggle: (key) => toggle(row.original.id, key),\n          onremove: () => remove(row.original.id),\n        }),\n    },\n  ]\n\n  const table = createTable({\n    features: v9Features,\n    get data() {\n      return data\n    },\n    columns,\n  })\n</script>\n\n<div>\n  <div class=\"mb-3 flex flex-wrap items-center justify-between gap-2\">\n    <p class=\"text-sm text-muted-foreground\">\n      Hover a row action to preview its motion; click to apply it.\n    </p>\n    <Button type=\"button\" variant=\"outline\" size=\"sm\" onclick={handleReset}>\n      <ArrowsClockwiseIcon bind:this={refreshIcon} size={16} />\n      Reset\n    </Button>\n  </div>\n  <div class=\"overflow-hidden rounded-md border\">\n    <Table.Root>\n      <Table.Header>\n        {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}\n          <Table.Row>\n            {#each headerGroup.headers as header (header.id)}\n              <Table.Head class={header.id === 'actions' ? 'text-right' : undefined}>\n                {#if !header.isPlaceholder}\n                  <FlexRender {header} />\n                {/if}\n              </Table.Head>\n            {/each}\n          </Table.Row>\n        {/each}\n      </Table.Header>\n      <Table.Body>\n        {#each table.getRowModel().rows as row (row.id)}\n          <Table.Row class={cn(row.original.archived && 'bg-muted/40')}>\n            {#each row.getVisibleCells() as cell (cell.id)}\n              <Table.Cell>\n                <FlexRender {cell} />\n              </Table.Cell>\n            {/each}\n          </Table.Row>\n        {:else}\n          <Table.Row>\n            <Table.Cell colspan={columns.length} class=\"h-24 text-center\">\n              No team members. Click Reset to restore the demo data.\n            </Table.Cell>\n          </Table.Row>\n        {/each}\n      </Table.Body>\n    </Table.Root>\n  </div>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/animated-icons-table/AnimatedIconsTable.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import AnimatedIconsTable from './AnimatedIconsTable.svelte'\n  import type { TeamMember } from './columns'\n\n  const initialData: TeamMember[] = [\n    { id: '1', name: 'Amelia Frost', email: 'amelia@acme.dev', role: 'Engineering', favorite: true, notify: true, archived: false },\n    { id: '2', name: 'Noah Park', email: 'noah@acme.dev', role: 'Design', favorite: false, notify: true, archived: false },\n    { id: '3', name: 'Sofia Reyes', email: 'sofia@acme.dev', role: 'Product', favorite: false, notify: false, archived: false },\n    { id: '4', name: 'Liam Chen', email: 'liam@acme.dev', role: 'Engineering', favorite: false, notify: false, archived: true },\n    { id: '5', name: 'Maya Okafor', email: 'maya@acme.dev', role: 'Support', favorite: true, notify: false, archived: false },\n  ]\n\n  let data = $state(initialData)\n</script>\n\n<AnimatedIconsTable bind:data onreset={() => (data = initialData)} />\n",
+			"type": "registry:component",
+			"target": "tables/animated-icons-table/AnimatedIconsTableDemo.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { cn } from '$UTILS$.js'\n\n  let { name, archived }: { name: string; archived: boolean } = $props()\n</script>\n\n<span class={cn(archived && 'text-muted-foreground line-through')}>{name}</span>\n",
+			"type": "registry:component",
+			"target": "tables/animated-icons-table/NameCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import ArchiveIcon from '$lib/components/ui/icons/ArchiveIcon.svelte'\n  import BellRingingIcon from '$lib/components/ui/icons/BellRingingIcon.svelte'\n  import StarIcon from '$lib/components/ui/icons/StarIcon.svelte'\n  import TrashIcon from '$lib/components/ui/icons/TrashIcon.svelte'\n  import { cn } from '$UTILS$.js'\n  import type { TeamMember } from './columns'\n\n  type Props = {\n    member: TeamMember\n    ontoggle: (key: 'favorite' | 'notify' | 'archived') => void\n    onremove: () => void\n  }\n\n  let { member, ontoggle, onremove }: Props = $props()\n\n  const iconButton =\n    'rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground'\n</script>\n\n<div class=\"flex items-center justify-end gap-1\">\n  <button\n    type=\"button\"\n    aria-label={member.favorite ? 'Unfavorite' : 'Favorite'}\n    aria-pressed={member.favorite}\n    title={member.favorite ? 'Unfavorite' : 'Favorite'}\n    onclick={() => ontoggle('favorite')}\n    class={cn(iconButton, member.favorite && 'text-warning hover:text-warning')}\n  >\n    <StarIcon size={18} filled={member.favorite} />\n  </button>\n  <button\n    type=\"button\"\n    aria-label={member.notify ? 'Mute notifications' : 'Notify'}\n    aria-pressed={member.notify}\n    title={member.notify ? 'Mute notifications' : 'Notify'}\n    onclick={() => ontoggle('notify')}\n    class={cn(iconButton, member.notify && 'text-info hover:text-info dark:hover:text-info')}\n  >\n    <BellRingingIcon size={18} />\n  </button>\n  <button\n    type=\"button\"\n    aria-label={member.archived ? 'Unarchive' : 'Archive'}\n    aria-pressed={member.archived}\n    title={member.archived ? 'Unarchive' : 'Archive'}\n    onclick={() => ontoggle('archived')}\n    class={cn(iconButton, member.archived && 'text-foreground')}\n  >\n    <ArchiveIcon size={18} />\n  </button>\n  <button\n    type=\"button\"\n    aria-label=\"Delete\"\n    title=\"Delete\"\n    onclick={onremove}\n    class=\"rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive\"\n  >\n    <TrashIcon size={18} />\n  </button>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/animated-icons-table/RowActions.svelte"
+		},
+		{
+			"content": "export type TeamMember = {\n  id: string\n  name: string\n  email: string\n  role: string\n  favorite: boolean\n  notify: boolean\n  archived: boolean\n}\n",
+			"type": "registry:component",
+			"target": "tables/animated-icons-table/columns.ts"
+		}
+	]
+}

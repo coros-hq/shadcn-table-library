@@ -1,0 +1,48 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "comparison-table-v9-svelte",
+	"title": "Comparison Table (v9) (Svelte)",
+	"type": "registry:block",
+	"description": "Pricing plans as columns in an ordinary bordered table, with dynamically generated columns and the recommended plan tinted.",
+	"dependencies": [
+		"@lucide/svelte",
+		"@tanstack/svelte-table@^9.3.1"
+	],
+	"registryDependencies": [
+		"button",
+		"https://www.shad-table.dev/r/svelte-table-v9-features.json",
+		"table"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n  import {\n    FlexRender,\n    createTable,\n    renderComponent,\n    type ColumnDef,\n  } from '@tanstack/svelte-table'\n  import { v9Features, type V9Features } from '$lib/table-v9-features'\n  import * as Table from '$lib/components/ui/table/index.js'\n  import { Button } from '$lib/components/ui/button/index.js'\n  import { cn } from '$UTILS$.js'\n  import FeatureLabel from './FeatureLabel.svelte'\n  import FeatureValueCell from './FeatureValueCell.svelte'\n  import type { Feature, FeatureValue, Plan } from './comparison'\n\n  let { plans, features }: { plans: Plan[]; features: Feature[] } = $props()\n\n  const columns = $derived<ColumnDef<V9Features, Feature>[]>([\n    {\n      id: 'feature',\n      header: '',\n      accessorKey: 'label',\n      cell: ({ getValue }) =>\n        renderComponent(FeatureLabel, { label: getValue() as string }),\n    },\n    ...plans.map(\n      (plan): ColumnDef<V9Features, Feature> => ({\n        id: plan.id,\n        header: plan.name,\n        accessorFn: (feature) => feature.values[plan.id],\n        cell: ({ getValue }) =>\n          renderComponent(FeatureValueCell, {\n            value: getValue() as FeatureValue,\n          }),\n      }),\n    ),\n  ])\n\n  const table = createTable({\n    features: v9Features,\n    get data() {\n      return features\n    },\n    get columns() {\n      return columns\n    },\n  })\n\n  const isHighlighted = (columnId: string) =>\n    plans.find((p) => p.id === columnId)?.highlighted\n</script>\n\n<div class=\"overflow-hidden rounded-md border\">\n  <Table.Root>\n    <Table.Header>\n      <Table.Row>\n        <Table.Head />\n        {#each plans as plan (plan.id)}\n          <Table.Head\n            class={cn(\n              'py-4 align-bottom text-center',\n              plan.highlighted && 'bg-primary/5',\n            )}\n          >\n            <div class=\"space-y-1\">\n              <p class=\"text-sm font-semibold text-foreground\">\n                {plan.name}\n              </p>\n              <p class=\"text-2xl font-semibold text-foreground\">\n                {plan.price}\n                <span class=\"text-sm font-normal text-muted-foreground\">\n                  {plan.period}\n                </span>\n              </p>\n              <Button\n                type=\"button\"\n                size=\"sm\"\n                variant={plan.highlighted ? 'default' : 'outline'}\n                class=\"mt-2 w-full\"\n              >\n                {plan.cta}\n              </Button>\n            </div>\n          </Table.Head>\n        {/each}\n      </Table.Row>\n    </Table.Header>\n    <Table.Body>\n      {#each table.getRowModel().rows as row (row.id)}\n        <Table.Row>\n          {#each row.getVisibleCells() as cell (cell.id)}\n            <Table.Cell class={cn(isHighlighted(cell.column.id) && 'bg-primary/5')}>\n              <FlexRender {cell} />\n            </Table.Cell>\n          {/each}\n        </Table.Row>\n      {/each}\n    </Table.Body>\n  </Table.Root>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/comparison-table/ComparisonTable.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { features, plans } from './data'\n  import ComparisonTable from './ComparisonTable.svelte'\n</script>\n\n<ComparisonTable {plans} {features} />\n",
+			"type": "registry:component",
+			"target": "tables/comparison-table/ComparisonTableDemo.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  let { label }: { label: string } = $props()\n</script>\n\n<span class=\"text-sm text-muted-foreground\">{label}</span>\n",
+			"type": "registry:component",
+			"target": "tables/comparison-table/FeatureLabel.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import Check from '@lucide/svelte/icons/check'\n  import X from '@lucide/svelte/icons/x'\n  import type { FeatureValue } from './comparison'\n\n  let { value }: { value: FeatureValue } = $props()\n</script>\n\n<div class=\"text-center\">\n  {#if typeof value === 'boolean'}\n    {#if value}\n      <Check class=\"mx-auto h-4 w-4 text-success\" />\n    {:else}\n      <X class=\"mx-auto h-4 w-4 text-muted-foreground/40\" />\n    {/if}\n  {:else}\n    {value}\n  {/if}\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/comparison-table/FeatureValueCell.svelte"
+		},
+		{
+			"content": "export type Plan = {\n  id: string\n  name: string\n  price: string\n  period: string\n  highlighted?: boolean\n  cta: string\n}\n\nexport type FeatureValue = boolean | string\n\nexport type Feature = {\n  id: string\n  label: string\n  values: Record<string, FeatureValue>\n}\n",
+			"type": "registry:component",
+			"target": "tables/comparison-table/comparison.ts"
+		},
+		{
+			"content": "import type { Feature, Plan } from './comparison'\n\nexport const plans: Plan[] = [\n  {\n    id: 'basic',\n    name: 'Basic',\n    price: '$9',\n    period: '/month',\n    cta: 'Get started',\n  },\n  {\n    id: 'pro',\n    name: 'Pro',\n    price: '$29',\n    period: '/month',\n    highlighted: true,\n    cta: 'Start free trial',\n  },\n  {\n    id: 'enterprise',\n    name: 'Enterprise',\n    price: '$99',\n    period: '/month',\n    cta: 'Contact sales',\n  },\n]\n\nexport const features: Feature[] = [\n  {\n    id: 'users',\n    label: 'Team members',\n    values: { basic: '5', pro: '20', enterprise: 'Unlimited' },\n  },\n  {\n    id: 'storage',\n    label: 'Storage',\n    values: { basic: '10 GB', pro: '100 GB', enterprise: '1 TB' },\n  },\n  {\n    id: 'api',\n    label: 'API access',\n    values: { basic: false, pro: true, enterprise: true },\n  },\n  {\n    id: 'support',\n    label: 'Priority support',\n    values: { basic: false, pro: true, enterprise: true },\n  },\n  {\n    id: 'domain',\n    label: 'Custom domain',\n    values: { basic: false, pro: true, enterprise: true },\n  },\n  {\n    id: 'sso',\n    label: 'Single sign-on',\n    values: { basic: false, pro: false, enterprise: true },\n  },\n]\n",
+			"type": "registry:component",
+			"target": "tables/comparison-table/data.ts"
+		}
+	]
+}

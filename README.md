@@ -84,7 +84,15 @@ Every docs page has a **React | Vue | Svelte** toggle on its preview. Picking Vu
 
 ## Svelte
 
-The same toggle also offers **Svelte**: Svelte 5 ports of the same examples (every page except Realtime Collaboration), written for [shadcn-svelte](https://www.shadcn-svelte.com), plus v9 ports on the pages that have a v9 version. The v8 ports use `@tanstack/table-core@^8`; `@tanstack/svelte-table` v8 only supports Svelte 3 and 4, so those ports drive table-core through a small runes adapter (`createSvelteTable`, `FlexRender`, `renderComponent`) that each Code tab shows next to the install commands. The v9 ports use the Svelte 5 native adapter (`@tanstack/svelte-table@^9`), so they install no helper files. The Svelte code is source only: there is no live Svelte preview and no Svelte registry items yet.
+The same toggle also offers **Svelte**: Svelte 5 ports of the same examples (every page except Realtime Collaboration), written for [shadcn-svelte](https://www.shadcn-svelte.com), plus v9 ports on the pages that have a v9 version. The v8 ports use `@tanstack/table-core@^8`; `@tanstack/svelte-table` v8 only supports Svelte 3 and 4, so those ports drive table-core through a small runes adapter (`createSvelteTable`, `FlexRender`, `renderComponent`) that each Code tab shows next to the install commands. The v9 ports use the Svelte 5 native adapter (`@tanstack/svelte-table@^9`), so they install no helper files. There is no live Svelte preview, but every port installs with shadcn-svelte:
+
+```bash
+npx shadcn-svelte@latest add https://www.shad-table.dev/r/data-table-svelte.json      # TanStack Table v8
+npx shadcn-svelte@latest add https://www.shad-table.dev/r/data-table-v9-svelte.json   # v9
+npx shad-table add data-table        # picks the Svelte item in a shadcn-svelte project
+```
+
+Files land in `$lib/components/tables/<name>/`. The v8 ports also install the small adapter in `$lib/components/ui/data-table`, the v9 ports `$lib/table-v9-features.ts`. The `-svelte` items are listed in the [published index](https://www.shad-table.dev/r/registry.json); `registry:build` generates them from `src/components/svelte`.
 
 ## What's included
 

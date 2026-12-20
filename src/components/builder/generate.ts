@@ -1,6 +1,7 @@
 import { columnCode, isEditable, str } from './column-types'
 import columnControlsSource from './column-controls.tsx?raw'
 import editableCellSource from './editable-cell.tsx?raw'
+import exportSource from './export.ts?raw'
 import exportMenuSource from './export-menu.tsx?raw'
 import filterBarSource from './filter-bar.tsx?raw'
 import filtersSource from './filters.ts?raw'
@@ -157,6 +158,7 @@ export function generate(
     })
   }
   if (exporting) {
+    files.push({ path: `${DIR}/export.ts`, code: exportSource })
     files.push({ path: `${DIR}/export-menu.tsx`, code: exportMenuSource })
   }
   return files

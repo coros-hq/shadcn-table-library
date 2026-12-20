@@ -1,0 +1,59 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "error-state-table-svelte",
+	"title": "Error State Table (Svelte)",
+	"type": "registry:block",
+	"description": "Reusable ErrorState component with a panel variant for empty tables and a banner variant over stale rows, both with a retry button and retrying state.",
+	"dependencies": [
+		"@lucide/svelte",
+		"@tanstack/table-core@^8.21.3"
+	],
+	"registryDependencies": [
+		"badge",
+		"button",
+		"https://www.shad-table.dev/r/svelte-data-table.json",
+		"table"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n  let { amount }: { amount: number } = $props()\n\n  const currency = new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n  })\n</script>\n\n<div class=\"text-right tabular-nums\">{currency.format(amount)}</div>\n",
+			"type": "registry:component",
+			"target": "tables/error-state-table/AmountCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  let { customer, email }: { customer: string; email: string } = $props()\n</script>\n\n<div class=\"flex flex-col\">\n  <span class=\"font-medium\">{customer}</span>\n  <span class=\"text-xs text-muted-foreground\">{email}</span>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/error-state-table/CustomerCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { getCoreRowModel } from '@tanstack/table-core'\n  import {\n    FlexRender,\n    createSvelteTable,\n  } from '$lib/components/ui/data-table/index.js'\n  import * as Table from '$lib/components/ui/table/index.js'\n  import ErrorState from './ErrorState.svelte'\n  import { columns } from './columns'\n  import type { Invoice } from './data'\n\n  type Props = {\n    data: Invoice[]\n    error?: Error | null\n    isRetrying?: boolean\n    onretry?: () => void\n  }\n\n  let { data, error = null, isRetrying = false, onretry }: Props = $props()\n\n  const table = createSvelteTable({\n    get data() {\n      return data\n    },\n    columns,\n    getCoreRowModel: getCoreRowModel(),\n  })\n\n  // With rows already on screen, keep them and show the error as a banner;\n  // with nothing to show, the error takes the place of the body.\n  const hasStaleData = $derived(table.getRowModel().rows.length > 0)\n</script>\n\n<div class=\"space-y-3\">\n  {#if error && hasStaleData}\n    <ErrorState\n      variant=\"banner\"\n      title=\"Couldn't refresh invoices\"\n      description=\"{error.message}. Showing the last loaded data.\"\n      {isRetrying}\n      {onretry}\n    />\n  {/if}\n  <div class=\"overflow-hidden rounded-md border\">\n    <Table.Root>\n      <Table.Header>\n        {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}\n          <Table.Row>\n            {#each headerGroup.headers as header (header.id)}\n              <Table.Head>\n                {#if !header.isPlaceholder}\n                  <FlexRender\n                    content={header.column.columnDef.header}\n                    context={header.getContext()}\n                  />\n                {/if}\n              </Table.Head>\n            {/each}\n          </Table.Row>\n        {/each}\n      </Table.Header>\n      <Table.Body>\n        {#if hasStaleData}\n          {#each table.getRowModel().rows as row (row.id)}\n            <Table.Row>\n              {#each row.getVisibleCells() as cell (cell.id)}\n                <Table.Cell>\n                  <FlexRender\n                    content={cell.column.columnDef.cell}\n                    context={cell.getContext()}\n                  />\n                </Table.Cell>\n              {/each}\n            </Table.Row>\n          {/each}\n        {:else}\n          <Table.Row class=\"hover:bg-transparent\">\n            <Table.Cell colspan={columns.length} class=\"p-0\">\n              {#if error}\n                <ErrorState\n                  title=\"Couldn't load invoices\"\n                  description=\"{error.message}. Check your connection and try again.\"\n                  {isRetrying}\n                  {onretry}\n                />\n              {/if}\n            </Table.Cell>\n          </Table.Row>\n        {/if}\n      </Table.Body>\n    </Table.Root>\n  </div>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/error-state-table/DataTable.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import RotateCw from '@lucide/svelte/icons/rotate-cw'\n  import TriangleAlert from '@lucide/svelte/icons/triangle-alert'\n  import { cn } from '$UTILS$.js'\n  import { Button } from '$lib/components/ui/button/index.js'\n\n  type Props = {\n    title: string\n    description: string\n    canRetry?: boolean\n    isRetrying?: boolean\n    /** `panel` fills an empty table body; `banner` sits above stale rows */\n    variant?: 'panel' | 'banner'\n    onretry?: () => void\n  }\n\n  let {\n    title,\n    description,\n    canRetry = true,\n    isRetrying = false,\n    variant = 'panel',\n    onretry,\n  }: Props = $props()\n</script>\n\n{#snippet retryButton()}\n  {#if canRetry}\n    <Button\n      variant=\"outline\"\n      size=\"sm\"\n      disabled={isRetrying}\n      onclick={() => onretry?.()}\n    >\n      <RotateCw class={cn(isRetrying && 'motion-safe:animate-spin')} />\n      {isRetrying ? 'Retrying…' : 'Retry'}\n    </Button>\n  {/if}\n{/snippet}\n\n{#if variant === 'banner'}\n  <div\n    role=\"alert\"\n    class=\"flex flex-wrap items-center gap-3 rounded-md border border-destructive/30 bg-destructive/5 px-4 py-3\"\n  >\n    <TriangleAlert class=\"size-4 shrink-0 text-destructive\" />\n    <div class=\"min-w-0 flex-1 text-sm\">\n      <p class=\"font-medium\">{title}</p>\n      <p class=\"text-muted-foreground\">{description}</p>\n    </div>\n    {@render retryButton()}\n  </div>\n{:else}\n  <div\n    role=\"alert\"\n    class=\"flex flex-col items-center justify-center gap-3 px-6 py-14 text-center\"\n  >\n    <div\n      class=\"flex size-11 items-center justify-center rounded-full bg-destructive/10 text-destructive\"\n    >\n      <TriangleAlert class=\"size-5\" />\n    </div>\n    <div class=\"space-y-1\">\n      <p class=\"text-sm font-medium\">{title}</p>\n      <p class=\"max-w-sm text-sm text-balance text-muted-foreground\">\n        {description}\n      </p>\n    </div>\n    {@render retryButton()}\n  </div>\n{/if}\n",
+			"type": "registry:component",
+			"target": "tables/error-state-table/ErrorState.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { onDestroy } from 'svelte'\n  import { Button } from '$lib/components/ui/button/index.js'\n  import DataTable from './DataTable.svelte'\n  import { invoices } from './data'\n  import type { Invoice } from './data'\n\n  let data = $state<Invoice[]>([])\n  let error = $state<Error | null>(new Error('Request failed with status 503'))\n  let isRetrying = $state(false)\n  let timer: ReturnType<typeof setTimeout> | undefined\n\n  onDestroy(() => clearTimeout(timer))\n\n  // Stand-in for refetching: succeeds after a short delay\n  function retry() {\n    isRetrying = true\n    timer = setTimeout(() => {\n      data = invoices\n      error = null\n      isRetrying = false\n    }, 1200)\n  }\n\n  function failWith(rows: Invoice[]) {\n    clearTimeout(timer)\n    isRetrying = false\n    data = rows\n    error = new Error('Request failed with status 503')\n  }\n</script>\n\n<div class=\"space-y-3\">\n  <div class=\"flex flex-wrap gap-2\">\n    <Button variant=\"outline\" size=\"sm\" onclick={() => failWith([])}>\n      Fail with no data\n    </Button>\n    <Button variant=\"outline\" size=\"sm\" onclick={() => failWith(invoices)}>\n      Fail with stale data\n    </Button>\n  </div>\n  <DataTable {data} {error} {isRetrying} onretry={retry} />\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/error-state-table/ErrorStateTableDemo.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { Badge } from '$lib/components/ui/badge/index.js'\n  import type { InvoiceStatus } from './data'\n\n  let { status }: { status: InvoiceStatus } = $props()\n</script>\n\n<Badge variant={status === 'Overdue' ? 'destructive' : 'secondary'}>\n  {status}\n</Badge>\n",
+			"type": "registry:component",
+			"target": "tables/error-state-table/StatusBadge.svelte"
+		},
+		{
+			"content": "import { createRawSnippet } from 'svelte'\nimport type { ColumnDef } from '@tanstack/table-core'\nimport {\n  renderComponent,\n  renderSnippet,\n} from '$lib/components/ui/data-table/index.js'\nimport AmountCell from './AmountCell.svelte'\nimport CustomerCell from './CustomerCell.svelte'\nimport StatusBadge from './StatusBadge.svelte'\nimport type { Invoice } from './data'\n\nexport const columns: ColumnDef<Invoice>[] = [\n  {\n    accessorKey: 'customer',\n    header: 'Customer',\n    cell: ({ row }) =>\n      renderComponent(CustomerCell, {\n        customer: row.original.customer,\n        email: row.original.email,\n      }),\n  },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n    cell: ({ row }) =>\n      renderComponent(StatusBadge, { status: row.original.status }),\n  },\n  {\n    accessorKey: 'amount',\n    header: () =>\n      renderSnippet(\n        createRawSnippet(() => ({\n          render: () => `<div class=\"text-right\">Amount</div>`,\n        })),\n      ),\n    cell: ({ row }) =>\n      renderComponent(AmountCell, { amount: row.original.amount }),\n  },\n  { accessorKey: 'dueDate', header: 'Due' },\n]\n",
+			"type": "registry:component",
+			"target": "tables/error-state-table/columns.ts"
+		},
+		{
+			"content": "export type InvoiceStatus = 'Paid' | 'Pending' | 'Overdue'\n\nexport type Invoice = {\n  id: string\n  customer: string\n  email: string\n  status: InvoiceStatus\n  amount: number\n  /** ISO date (YYYY-MM-DD) */\n  dueDate: string\n}\n\nexport const statuses: InvoiceStatus[] = ['Paid', 'Pending', 'Overdue']\n\nexport const invoices: Invoice[] = [\n  {\n    id: 'INV-1042',\n    customer: 'Acme Corp',\n    email: 'billing@acme.com',\n    status: 'Paid',\n    amount: 4200,\n    dueDate: '2026-09-28',\n  },\n  {\n    id: 'INV-1043',\n    customer: 'Globex',\n    email: 'ap@globex.io',\n    status: 'Pending',\n    amount: 1850,\n    dueDate: '2026-10-20',\n  },\n  {\n    id: 'INV-1044',\n    customer: 'Initech',\n    email: 'finance@initech.com',\n    status: 'Overdue',\n    amount: 9300,\n    dueDate: '2026-09-02',\n  },\n  {\n    id: 'INV-1045',\n    customer: 'Umbrella Labs',\n    email: 'accounts@umbrella.dev',\n    status: 'Paid',\n    amount: 640,\n    dueDate: '2026-09-30',\n  },\n  {\n    id: 'INV-1046',\n    customer: 'Hooli',\n    email: 'pay@hooli.com',\n    status: 'Pending',\n    amount: 12750,\n    dueDate: '2026-10-25',\n  },\n  {\n    id: 'INV-1047',\n    customer: 'Stark Industries',\n    email: 'ap@stark.co',\n    status: 'Paid',\n    amount: 28000,\n    dueDate: '2026-10-01',\n  },\n  {\n    id: 'INV-1048',\n    customer: 'Wayne Enterprises',\n    email: 'billing@wayne.com',\n    status: 'Overdue',\n    amount: 3150,\n    dueDate: '2026-08-29',\n  },\n  {\n    id: 'INV-1049',\n    customer: 'Soylent',\n    email: 'ar@soylent.net',\n    status: 'Pending',\n    amount: 920,\n    dueDate: '2026-11-03',\n  },\n]\n\n/** Stand-in for a network request; swap for your real fetch. */\nexport function fetchInvoices(delay = 1500): Promise<Invoice[]> {\n  return new Promise((resolve) => setTimeout(() => resolve(invoices), delay))\n}\n",
+			"type": "registry:component",
+			"target": "tables/error-state-table/data.ts"
+		}
+	]
+}

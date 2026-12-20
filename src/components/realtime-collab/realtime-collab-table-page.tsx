@@ -11,6 +11,15 @@ import dataTableSource from './data-table.tsx?raw'
 import indexSource from './index.tsx?raw'
 import { RealtimeCollabDemo } from './index'
 
+import demoSource from '../svelte/realtime-collab/RealtimeCollabDemo.svelte?raw'
+
+const dir = 'src/lib/components/realtime-collab'
+const svelteFiles = [
+  { path: `${dir}/RealtimeCollabDemo.svelte`, code: demoSource },
+  { path: `${dir}/data.ts`, code: dataSource },
+  { path: `${dir}/presence.ts`, code: presenceSource },
+]
+
 const files = [
   { path: 'src/components/realtime-collab/data.ts', code: dataSource },
   { path: 'src/components/realtime-collab/presence.ts', code: presenceSource },
@@ -83,6 +92,17 @@ next[peer.id] = {
   },
 ]
 
+export function RealtimeCollabPreview() {
+  return (
+    <ComponentPreview
+      preview={<RealtimeCollabDemo />}
+      files={files}
+      svelteFiles={svelteFiles}
+      svelteDeps={{ npm: [], shadcn: [], adapter: true }}
+    />
+  )
+}
+
 export function RealtimeCollabTablePage() {
   return (
     <DocsLayout>
@@ -101,7 +121,7 @@ export function RealtimeCollabTablePage() {
 
         <InstallCommand name="realtime-collab-table" />
 
-        <ComponentPreview preview={<RealtimeCollabDemo />} files={files} />
+        <RealtimeCollabPreview />
 
         <div className="space-y-4">
           <h2 className="text-xl font-medium tracking-tight">How it works</h2>

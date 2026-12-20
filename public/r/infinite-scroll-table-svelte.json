@@ -1,0 +1,69 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "infinite-scroll-table-svelte",
+	"title": "Infinite Scroll Table (Svelte)",
+	"type": "registry:block",
+	"description": "A table that loads the next page as you scroll: an IntersectionObserver sentinel, a reusable cursor-based useInfiniteRows hook, skeleton loading rows, inline retry on errors, and a sticky header.",
+	"dependencies": [
+		"@tanstack/table-core@^8.21.3"
+	],
+	"registryDependencies": [
+		"badge",
+		"button",
+		"https://www.shad-table.dev/r/svelte-data-table.json",
+		"skeleton",
+		"table"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n  let { customer, email }: { customer: string; email: string } = $props()\n</script>\n\n<div>\n  <div class=\"font-medium\">{customer}</div>\n  <div class=\"text-xs text-muted-foreground\">{email}</div>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/CustomerCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  let { createdAt }: { createdAt: string | number | Date } = $props()\n\n  const date = new Intl.DateTimeFormat('en-US', {\n    dateStyle: 'medium',\n    timeStyle: 'short',\n    timeZone: 'UTC',\n  })\n</script>\n\n<span class=\"text-muted-foreground\">{date.format(new Date(createdAt))}</span>\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/DateCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import InfiniteScrollTable from './InfiniteScrollTable.svelte'\n  import { TOTAL, fetchTransactions } from './data'\n</script>\n\n<InfiniteScrollTable fetchPage={fetchTransactions} total={TOTAL} />\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/InfiniteScrollDemo.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { getCoreRowModel } from '@tanstack/table-core'\n  import { Button } from '$lib/components/ui/button/index.js'\n  import { Skeleton } from '$lib/components/ui/skeleton/index.js'\n  import {\n    FlexRender,\n    createSvelteTable,\n  } from '$lib/components/ui/data-table/index.js'\n  import * as Table from '$lib/components/ui/table/index.js'\n  import { columns } from './columns'\n  import { useInfiniteRows } from './use-infinite-rows.svelte'\n  import type { InfinitePage } from './use-infinite-rows.svelte'\n  import type { Transaction } from './data'\n\n  const SKELETON_ROWS = 4\n\n  type Props = {\n    fetchPage: (cursor: number) => Promise<InfinitePage<Transaction>>\n    total: number\n  }\n\n  let { fetchPage, total }: Props = $props()\n\n  // svelte-ignore state_referenced_locally\n  const infinite = useInfiniteRows(fetchPage)\n  let scrollRef = $state<HTMLDivElement | null>(null)\n  let sentinelRef = $state<HTMLDivElement | null>(null)\n\n  const table = createSvelteTable({\n    get data() {\n      return infinite.rows\n    },\n    columns,\n    getCoreRowModel: getCoreRowModel(),\n  })\n\n  // Reads rows.length so a fresh observer is created after every page: it\n  // reports the sentinel's current position straight away, which keeps loading\n  // when a page was too short to push the sentinel out of view.\n  $effect(() => {\n    void infinite.rows.length\n    const sentinel = sentinelRef\n    if (!infinite.canAutoLoad || !sentinel) return\n\n    const observer = new IntersectionObserver(\n      (entries) => {\n        if (entries.some((entry) => entry.isIntersecting)) void infinite.loadMore()\n      },\n      { root: scrollRef, rootMargin: '0px 0px 160px 0px' },\n    )\n    observer.observe(sentinel)\n    return () => observer.disconnect()\n  })\n</script>\n\n<div>\n  <div\n    bind:this={scrollRef}\n    class=\"max-h-96 overflow-auto rounded-md border [&_[data-slot=table-container]]:overflow-visible\"\n  >\n    <Table.Root>\n      <Table.Header\n        class=\"sticky top-0 z-10 bg-background shadow-[0_1px_0_var(--border)] [&_tr]:border-b-0\"\n      >\n        {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}\n          <Table.Row>\n            {#each headerGroup.headers as header (header.id)}\n              <Table.Head>\n                {#if !header.isPlaceholder}\n                  <FlexRender\n                    content={header.column.columnDef.header}\n                    context={header.getContext()}\n                  />\n                {/if}\n              </Table.Head>\n            {/each}\n          </Table.Row>\n        {/each}\n      </Table.Header>\n      <Table.Body>\n        {#each table.getRowModel().rows as row (row.id)}\n          <Table.Row>\n            {#each row.getVisibleCells() as cell (cell.id)}\n              <Table.Cell>\n                <FlexRender\n                  content={cell.column.columnDef.cell}\n                  context={cell.getContext()}\n                />\n              </Table.Cell>\n            {/each}\n          </Table.Row>\n        {/each}\n        {#if infinite.status === 'loading'}\n          {#each { length: SKELETON_ROWS } as _, i (i)}\n            <Table.Row aria-hidden=\"true\">\n              {#each columns as _column, j (j)}\n                <Table.Cell>\n                  <Skeleton class=\"h-4 w-full max-w-28\" />\n                </Table.Cell>\n              {/each}\n            </Table.Row>\n          {/each}\n        {/if}\n      </Table.Body>\n    </Table.Root>\n    <div bind:this={sentinelRef} class=\"h-px\" aria-hidden=\"true\"></div>\n    {#if infinite.status === 'error'}\n      <div\n        role=\"alert\"\n        class=\"flex items-center justify-center gap-3 border-t p-3 text-sm\"\n      >\n        <span class=\"text-muted-foreground\">Couldn't load more transactions.</span>\n        <Button size=\"sm\" variant=\"outline\" onclick={infinite.loadMore}>Retry</Button>\n      </div>\n    {/if}\n  </div>\n  <p class=\"mt-3 text-xs text-muted-foreground tabular-nums\" aria-live=\"polite\">\n    {infinite.hasMore\n      ? `Showing ${infinite.rows.length} of ${total} — scroll for more`\n      : `All ${total} transactions loaded`}\n  </p>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/InfiniteScrollTable.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  let { amount }: { amount: number } = $props()\n\n  const money = new Intl.NumberFormat('en-US', {\n    style: 'currency',\n    currency: 'USD',\n  })\n</script>\n\n<div class=\"text-right tabular-nums\">{money.format(amount)}</div>\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/MoneyCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { Badge } from '$lib/components/ui/badge/index.js'\n  import { cn } from '$UTILS$.js'\n  import type { TransactionStatus } from './data'\n\n  const statusStyle: Record<TransactionStatus, string> = {\n    paid: 'bg-success/10 text-success',\n    pending: 'bg-warning/10 text-warning',\n    refunded: 'bg-info/10 text-info',\n    failed: 'bg-destructive/10 text-destructive',\n  }\n\n  let { status }: { status: TransactionStatus } = $props()\n</script>\n\n<Badge variant=\"secondary\" class={cn('capitalize', statusStyle[status])}>\n  {status}\n</Badge>\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/StatusBadge.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  let { id }: { id: string } = $props()\n</script>\n\n<span class=\"font-mono text-xs\">{id}</span>\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/TransactionId.svelte"
+		},
+		{
+			"content": "import type { ColumnDef } from '@tanstack/table-core'\nimport {\n  renderComponent,\n  renderSnippet,\n} from '$lib/components/ui/data-table/index.js'\nimport { createRawSnippet } from 'svelte'\nimport CustomerCell from './CustomerCell.svelte'\nimport DateCell from './DateCell.svelte'\nimport MoneyCell from './MoneyCell.svelte'\nimport StatusBadge from './StatusBadge.svelte'\nimport TransactionId from './TransactionId.svelte'\nimport type { Transaction } from './data'\n\nexport const columns: ColumnDef<Transaction>[] = [\n  {\n    accessorKey: 'id',\n    header: 'Transaction',\n    cell: ({ row }) => renderComponent(TransactionId, { id: row.original.id }),\n  },\n  {\n    accessorKey: 'customer',\n    header: 'Customer',\n    cell: ({ row }) =>\n      renderComponent(CustomerCell, {\n        customer: row.original.customer,\n        email: row.original.email,\n      }),\n  },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n    cell: ({ row }) =>\n      renderComponent(StatusBadge, { status: row.original.status }),\n  },\n  {\n    accessorKey: 'amount',\n    header: () =>\n      renderSnippet(\n        createRawSnippet(() => ({\n          render: () => `<div class=\"text-right\">Amount</div>`,\n        })),\n      ),\n    cell: ({ row }) =>\n      renderComponent(MoneyCell, { amount: row.original.amount }),\n  },\n  {\n    accessorKey: 'createdAt',\n    header: 'Date',\n    cell: ({ row }) =>\n      renderComponent(DateCell, { createdAt: row.original.createdAt }),\n  },\n]\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/columns.ts"
+		},
+		{
+			"content": "export type TransactionStatus = 'paid' | 'pending' | 'refunded' | 'failed'\n\nexport type Transaction = {\n  id: string\n  customer: string\n  email: string\n  amount: number\n  status: TransactionStatus\n  createdAt: string\n}\n\nexport type Page = {\n  rows: Transaction[]\n  /** Offset of the next page, or null once the last page has been served */\n  nextCursor: number | null\n}\n\nexport const TOTAL = 240\nexport const PAGE_SIZE = 25\n\nconst FIRST = ['Ava', 'Liam', 'Noor', 'Mateo', 'Yuki', 'Sofia', 'Omar', 'Ines']\nconst LAST = ['Rivera', 'Chen', 'Haddad', 'Novak', 'Okafor', 'Silva', 'Berg']\nconst STATUSES: TransactionStatus[] = ['paid', 'paid', 'paid', 'pending', 'refunded', 'failed']\n\nfunction makeTransaction(index: number): Transaction {\n  const first = FIRST[index % FIRST.length]\n  const last = LAST[(index * 3) % LAST.length]\n  const minutesAgo = index * 47 + (index % 5) * 9\n  return {\n    id: `TX-${String(10_000 + TOTAL - index)}`,\n    customer: `${first} ${last}`,\n    email: `${first}.${last}@example.com`.toLowerCase(),\n    amount: ((index * 3731) % 48_000) / 100 + 9.5,\n    status: STATUSES[(index * 5) % STATUSES.length],\n    createdAt: new Date(Date.UTC(2026, 9, 6, 12) - minutesAgo * 60_000).toISOString(),\n  }\n}\n\n// Demo only: the first request for this offset fails, so the retry state is\n// visible. Reloading the page resets it.\nconst FAILING_CURSOR = 100\nlet hasFailed = false\n\n/** Stands in for `GET /transactions?cursor=…` against a real API */\nexport async function fetchTransactions(cursor: number): Promise<Page> {\n  await new Promise((resolve) => setTimeout(resolve, 700))\n\n  if (cursor === FAILING_CURSOR && !hasFailed) {\n    hasFailed = true\n    throw new Error('Request failed')\n  }\n\n  const end = Math.min(cursor + PAGE_SIZE, TOTAL)\n  const rows = Array.from({ length: end - cursor }, (_, i) =>\n    makeTransaction(cursor + i),\n  )\n  return { rows, nextCursor: end < TOTAL ? end : null }\n}\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/data.ts"
+		},
+		{
+			"content": "import { onMount } from 'svelte'\n\nexport type InfinitePage<T> = {\n  rows: T[]\n  nextCursor: number | null\n}\n\nexport type InfiniteStatus = 'idle' | 'loading' | 'error'\n\n// Accumulates pages from a cursor-based fetcher\nexport function useInfiniteRows<T>(\n  fetchPage: (cursor: number) => Promise<InfinitePage<T>>,\n) {\n  let rows = $state<T[]>([])\n  let status = $state<InfiniteStatus>('idle')\n  let hasMore = $state(true)\n  let cursor: number | null = 0\n  // Plain flag, not state: two observer callbacks can fire before a re-render\n  let inFlight = false\n\n  async function loadMore() {\n    if (inFlight || cursor === null) return\n    inFlight = true\n    status = 'loading'\n    try {\n      const page = await fetchPage(cursor)\n      cursor = page.nextCursor\n      rows = [...rows, ...page.rows]\n      hasMore = page.nextCursor !== null\n      status = 'idle'\n    } catch {\n      status = 'error'\n    } finally {\n      inFlight = false\n    }\n  }\n\n  onMount(loadMore)\n\n  return {\n    get rows() {\n      return rows\n    },\n    get status() {\n      return status\n    },\n    get hasMore() {\n      return hasMore\n    },\n    get canAutoLoad() {\n      return hasMore && status === 'idle'\n    },\n    loadMore,\n  }\n}\n",
+			"type": "registry:component",
+			"target": "tables/infinite-scroll-table/use-infinite-rows.svelte.ts"
+		}
+	]
+}

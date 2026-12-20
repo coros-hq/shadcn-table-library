@@ -1,0 +1,51 @@
+{
+	"$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+	"name": "live-status-table-svelte",
+	"title": "Live Status Indicators (Svelte)",
+	"type": "registry:block",
+	"description": "A service-health table whose status and latency columns update on their own on a timer, with a pulsing indicator for actively-monitored states and a Live/Paused toggle.",
+	"dependencies": [
+		"@tanstack/table-core@^8.21.3"
+	],
+	"registryDependencies": [
+		"https://www.shad-table.dev/r/svelte-data-table.json",
+		"table"
+	],
+	"files": [
+		{
+			"content": "<script lang=\"ts\">\n  let { latencyMs, isDown }: { latencyMs: number; isDown: boolean } = $props()\n</script>\n\n{#if isDown}\n  <span class=\"text-muted-foreground\">—</span>\n{:else}\n  <span class=\"tabular-nums\">{latencyMs}ms</span>\n{/if}\n",
+			"type": "registry:component",
+			"target": "tables/live-status-table/LatencyCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { getCoreRowModel } from '@tanstack/table-core'\n  import {\n    FlexRender,\n    createSvelteTable,\n  } from '$lib/components/ui/data-table/index.js'\n  import * as Table from '$lib/components/ui/table/index.js'\n  import { cn } from '$UTILS$.js'\n  import { columns } from './columns'\n  import type { Service, ServiceStatus } from './columns'\n\n  const TRANSITIONS: Record<ServiceStatus, ServiceStatus[]> = {\n    operational: ['operational', 'operational', 'operational', 'degraded'],\n    degraded: ['operational', 'operational', 'degraded', 'down'],\n    down: ['degraded', 'down', 'down'],\n  }\n\n  function nextStatus(status: ServiceStatus): ServiceStatus {\n    const options = TRANSITIONS[status]\n    return options[Math.floor(Math.random() * options.length)]\n  }\n\n  function jitterLatency(latencyMs: number, status: ServiceStatus) {\n    if (status === 'down') return 0\n    const drift = status === 'degraded' ? 40 : 12\n    const next = latencyMs + Math.round((Math.random() - 0.5) * drift)\n    return Math.max(1, next)\n  }\n\n  // The parent owns the rows; this component only pushes updates back through bind:data\n  let { data = $bindable() }: { data: Service[] } = $props()\n\n  let isLive = $state(true)\n  let cursor = 0\n\n  function tick() {\n    const index = cursor % data.length\n    cursor += 1\n    data = data.map((service, i) => {\n      if (i !== index) return service\n      const status = nextStatus(service.status)\n      return {\n        ...service,\n        status,\n        latencyMs: jitterLatency(service.latencyMs, status),\n      }\n    })\n  }\n\n  // Re-runs whenever isLive flips: the cleanup stops the old timer, then a new one starts if live\n  $effect(() => {\n    if (!isLive) return\n    const interval = window.setInterval(tick, 1800)\n    return () => window.clearInterval(interval)\n  })\n\n  const table = createSvelteTable({\n    get data() {\n      return data\n    },\n    columns,\n    getCoreRowModel: getCoreRowModel(),\n  })\n</script>\n\n<div>\n  <div class=\"mb-3 flex items-center justify-between\">\n    <button\n      type=\"button\"\n      class=\"inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground\"\n      onclick={() => (isLive = !isLive)}\n    >\n      <span class=\"relative flex size-2\">\n        {#if isLive}\n          <span\n            class=\"absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75\"\n          ></span>\n        {/if}\n        <span\n          class={cn(\n            'relative inline-flex size-2 rounded-full',\n            isLive ? 'bg-success' : 'bg-muted-foreground',\n          )}\n        ></span>\n      </span>\n      {isLive ? 'Live' : 'Paused'}\n    </button>\n  </div>\n\n  <div class=\"overflow-hidden rounded-md border\">\n    <Table.Root>\n      <Table.Header>\n        {#each table.getHeaderGroups() as headerGroup (headerGroup.id)}\n          <Table.Row>\n            {#each headerGroup.headers as header (header.id)}\n              <Table.Head>\n                {#if !header.isPlaceholder}\n                  <FlexRender\n                    content={header.column.columnDef.header}\n                    context={header.getContext()}\n                  />\n                {/if}\n              </Table.Head>\n            {/each}\n          </Table.Row>\n        {/each}\n      </Table.Header>\n      <Table.Body>\n        {#each table.getRowModel().rows as row (row.id)}\n          <Table.Row>\n            {#each row.getVisibleCells() as cell (cell.id)}\n              <Table.Cell>\n                <FlexRender\n                  content={cell.column.columnDef.cell}\n                  context={cell.getContext()}\n                />\n              </Table.Cell>\n            {/each}\n          </Table.Row>\n        {/each}\n      </Table.Body>\n    </Table.Root>\n  </div>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/live-status-table/LiveStatusTable.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import LiveStatusTable from './LiveStatusTable.svelte'\n  import type { Service } from './columns'\n\n  const initialData: Service[] = [\n    { id: '1', name: 'api-gateway', region: 'us-east-1', status: 'operational', latencyMs: 42, uptime: 99.98 },\n    { id: '2', name: 'auth-service', region: 'us-east-1', status: 'operational', latencyMs: 61, uptime: 99.95 },\n    { id: '3', name: 'payments-service', region: 'eu-west-1', status: 'degraded', latencyMs: 180, uptime: 99.72 },\n    { id: '4', name: 'search-index', region: 'us-west-2', status: 'operational', latencyMs: 35, uptime: 99.99 },\n    { id: '5', name: 'notifications-worker', region: 'ap-southeast-1', status: 'operational', latencyMs: 88, uptime: 99.9 },\n    { id: '6', name: 'billing-cron', region: 'eu-west-1', status: 'down', latencyMs: 0, uptime: 98.41 },\n  ]\n\n  let data = $state(initialData)\n</script>\n\n<LiveStatusTable bind:data />\n",
+			"type": "registry:component",
+			"target": "tables/live-status-table/LiveStatusTableDemo.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  let { name, region }: { name: string; region: string } = $props()\n</script>\n\n<div>\n  <div class=\"font-medium\">{name}</div>\n  <div class=\"text-xs text-muted-foreground\">{region}</div>\n</div>\n",
+			"type": "registry:component",
+			"target": "tables/live-status-table/ServiceCell.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  import { cn } from '$UTILS$.js'\n  import type { ServiceStatus } from './columns'\n\n  const STATUS_CONFIG: Record<\n    ServiceStatus,\n    { label: string; dot: string; pulse: boolean }\n  > = {\n    operational: { label: 'Operational', dot: 'bg-success', pulse: true },\n    degraded: { label: 'Degraded', dot: 'bg-warning', pulse: true },\n    down: { label: 'Down', dot: 'bg-destructive', pulse: false },\n  }\n\n  let { status }: { status: ServiceStatus } = $props()\n  const config = $derived(STATUS_CONFIG[status])\n</script>\n\n<span class=\"inline-flex items-center gap-2 text-sm\">\n  <span class=\"relative flex size-2.5\">\n    {#if config.pulse}\n      <span\n        class={cn(\n          'absolute inline-flex h-full w-full animate-ping rounded-full opacity-75',\n          config.dot,\n        )}\n      ></span>\n    {/if}\n    <span class={cn('relative inline-flex size-2.5 rounded-full', config.dot)}></span>\n  </span>\n  {config.label}\n</span>\n",
+			"type": "registry:component",
+			"target": "tables/live-status-table/StatusIndicator.svelte"
+		},
+		{
+			"content": "<script lang=\"ts\">\n  let { uptime }: { uptime: number } = $props()\n</script>\n\n<span class=\"tabular-nums\">{uptime.toFixed(2)}%</span>\n",
+			"type": "registry:component",
+			"target": "tables/live-status-table/UptimeCell.svelte"
+		},
+		{
+			"content": "import type { ColumnDef } from '@tanstack/table-core'\nimport { renderComponent } from '$lib/components/ui/data-table/index.js'\nimport LatencyCell from './LatencyCell.svelte'\nimport ServiceCell from './ServiceCell.svelte'\nimport StatusIndicator from './StatusIndicator.svelte'\nimport UptimeCell from './UptimeCell.svelte'\n\nexport type ServiceStatus = 'operational' | 'degraded' | 'down'\n\nexport type Service = {\n  id: string\n  name: string\n  region: string\n  status: ServiceStatus\n  latencyMs: number\n  uptime: number\n}\n\nexport const columns: ColumnDef<Service>[] = [\n  {\n    accessorKey: 'name',\n    header: 'Service',\n    cell: ({ row }) =>\n      renderComponent(ServiceCell, {\n        name: row.original.name,\n        region: row.original.region,\n      }),\n  },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n    cell: ({ row }) =>\n      renderComponent(StatusIndicator, { status: row.original.status }),\n  },\n  {\n    accessorKey: 'latencyMs',\n    header: 'Latency',\n    cell: ({ row }) =>\n      renderComponent(LatencyCell, {\n        latencyMs: row.original.latencyMs,\n        isDown: row.original.status === 'down',\n      }),\n  },\n  {\n    accessorKey: 'uptime',\n    header: 'Uptime (30d)',\n    cell: ({ row }) =>\n      renderComponent(UptimeCell, { uptime: row.original.uptime }),\n  },\n]\n",
+			"type": "registry:component",
+			"target": "tables/live-status-table/columns.ts"
+		}
+	]
+}
