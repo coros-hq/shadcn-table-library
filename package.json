@@ -19,7 +19,7 @@
   "scripts": {
     "dev": "vite dev --port 3000",
     "generate-routes": "tsr generate",
-    "registry:build": "node scripts/build-registry.mjs && npx shadcn@latest build registry.json && npx shadcn@latest build registry-v9.json -o registry-v9/dist && node scripts/build-registry.mjs publish && npm run registry:svelte && npm run skill:catalog && npm run stories:build",
+    "registry:build": "node scripts/build-registry.mjs && npx shadcn@latest build registry.json && npx shadcn@latest build registry-v9.json -o registry-v9/dist && node scripts/build-registry.mjs publish && npm run registry:svelte && npm run registry:vue && npm run skill:catalog && npm run stories:build",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -28,6 +28,7 @@
     "skill:catalog": "node scripts/build-skill-catalog.mjs",
     "skill:pin": "node scripts/pin-skill.mjs",
     "registry:svelte": "node scripts/build-registry-svelte.mjs && npx shadcn-svelte@latest registry build registry-svelte.json -o registry-svelte/dist && node scripts/build-registry-svelte.mjs publish",
+    "registry:vue": "node scripts/build-registry-vue.mjs && npx shadcn-vue@latest build registry-vue.json -o registry-vue/dist && node scripts/build-registry-vue.mjs publish",
     "registry:check": "node scripts/check-registry-install.mjs",
     "seo:build": "node scripts/build-seo.mjs",
     "lint": "eslint",

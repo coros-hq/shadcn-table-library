@@ -37,6 +37,7 @@ export default [
       'registry-stories/**',
       'registry-stories-svelte/**',
       'registry-svelte/**',
+      'registry-vue/**',
       // outside tsconfig: framework ports, storybook config and skill scripts
       '.storybook/**',
       'skills/**',

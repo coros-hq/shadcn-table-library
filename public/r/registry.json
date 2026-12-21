@@ -8075,6 +8075,2755 @@
         "tabs"
       ],
       "relativeUrl": "mobile-cards-table-v9-svelte.json"
+    },
+    {
+      "name": "vue-icons",
+      "type": "registry:block",
+      "title": "Vue animated icons",
+      "description": "Shared Vue helper used by the shad-table.dev Vue ports.",
+      "registryDependencies": [],
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/components/vue/shared/icons/ArchiveIcon.vue",
+          "type": "registry:ui",
+          "target": "components/ui/icons/ArchiveIcon.vue"
+        },
+        {
+          "path": "src/components/vue/shared/icons/ArrowsClockwiseIcon.vue",
+          "type": "registry:ui",
+          "target": "components/ui/icons/ArrowsClockwiseIcon.vue"
+        },
+        {
+          "path": "src/components/vue/shared/icons/BellRingingIcon.vue",
+          "type": "registry:ui",
+          "target": "components/ui/icons/BellRingingIcon.vue"
+        },
+        {
+          "path": "src/components/vue/shared/icons/StarIcon.vue",
+          "type": "registry:ui",
+          "target": "components/ui/icons/StarIcon.vue"
+        },
+        {
+          "path": "src/components/vue/shared/icons/TrashIcon.vue",
+          "type": "registry:ui",
+          "target": "components/ui/icons/TrashIcon.vue"
+        },
+        {
+          "path": "src/components/vue/shared/icons/useIconAnimation.ts",
+          "type": "registry:ui",
+          "target": "components/ui/icons/useIconAnimation.ts"
+        }
+      ]
+    },
+    {
+      "name": "vue-multi-select-filter",
+      "type": "registry:block",
+      "title": "Vue multi-select filter",
+      "description": "Shared Vue helper used by the shad-table.dev Vue ports.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "command",
+        "popover"
+      ],
+      "dependencies": [
+        "@lucide/vue"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/shared/multi-select-filter/MultiSelectFilter.vue",
+          "type": "registry:ui",
+          "target": "components/ui/multi-select-filter/MultiSelectFilter.vue"
+        }
+      ]
+    },
+    {
+      "name": "vue-value-updater",
+      "type": "registry:block",
+      "title": "TanStack Table value updater (Vue)",
+      "description": "valueUpdater: applies a TanStack Table updater to a Vue ref. Lives in its own file so installing never touches your lib/utils.ts.",
+      "registryDependencies": [],
+      "dependencies": [
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/lib/value-updater.ts",
+          "type": "registry:lib",
+          "target": "lib/value-updater.ts"
+        }
+      ]
+    },
+    {
+      "name": "data-table-vue",
+      "type": "registry:block",
+      "title": "Data Table (Vue)",
+      "description": "Sortable, filterable, paginated client-side table with a composable filter toolbar.",
+      "registryDependencies": [
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "input",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/basic/BasicTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/data-table/BasicTable.vue"
+        },
+        {
+          "path": "src/components/vue/basic/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/data-table/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/basic/DataTableFilter.vue",
+          "type": "registry:component",
+          "target": "components/tables/data-table/DataTableFilter.vue"
+        },
+        {
+          "path": "src/components/vue/basic/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/data-table/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "server-pagination-table-vue",
+      "type": "registry:block",
+      "title": "SSR Pagination Table (Vue)",
+      "description": "Only the current page's rows are sent to the browser; the URL is the source of truth and a route loader resolves the page server-side.",
+      "registryDependencies": [
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/ssr/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-pagination-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/pagination-example/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/server-pagination-table/pagination-example/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/ssr/pagination-example/ServerPaginationDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/server-pagination-table/pagination-example/ServerPaginationDemo.vue"
+        },
+        {
+          "path": "src/components/vue/ssr/pagination-example/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-pagination-table/pagination-example/columns.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/useServerQuery.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-pagination-table/useServerQuery.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/useUrlSearch.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-pagination-table/useUrlSearch.ts"
+        }
+      ]
+    },
+    {
+      "name": "server-filter-table-vue",
+      "type": "registry:block",
+      "title": "SSR Filter Table (Vue)",
+      "description": "Column filtering resolved on the server the same way SSR pagination resolves pages, with manualFiltering and a URL-driven filter state.",
+      "registryDependencies": [
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/ssr/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-filter-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/filter-example/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/server-filter-table/filter-example/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/ssr/filter-example/ServerFilterDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/server-filter-table/filter-example/ServerFilterDemo.vue"
+        },
+        {
+          "path": "src/components/vue/ssr/filter-example/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-filter-table/filter-example/columns.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/pagination-example/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-filter-table/pagination-example/columns.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/useServerQuery.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-filter-table/useServerQuery.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/useUrlSearch.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-filter-table/useUrlSearch.ts"
+        }
+      ]
+    },
+    {
+      "name": "server-combined-table-vue",
+      "type": "registry:block",
+      "title": "SSR Sort + Filter + Pagination (Vue)",
+      "description": "Sorting, filtering, and pagination all resolved together on the server from one URL and one request, in that order — the way real dashboards actually work.",
+      "registryDependencies": [
+        "button",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/ssr/combined-example/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/server-combined-table/combined-example/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/ssr/combined-example/ServerCombinedDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/server-combined-table/combined-example/ServerCombinedDemo.vue"
+        },
+        {
+          "path": "src/components/vue/ssr/combined-example/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-combined-table/combined-example/columns.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-combined-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/pagination-example/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-combined-table/pagination-example/columns.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/useServerQuery.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-combined-table/useServerQuery.ts"
+        },
+        {
+          "path": "src/components/vue/ssr/useUrlSearch.ts",
+          "type": "registry:component",
+          "target": "components/tables/server-combined-table/useUrlSearch.ts"
+        }
+      ]
+    },
+    {
+      "name": "deployments-table-vue",
+      "type": "registry:block",
+      "title": "Deployments Table (Vue)",
+      "description": "Hosting-platform style deployment history with status and build time, branch and commit, search, and environment, status, branch, and date filters with faceted counts.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "command",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "input",
+        "popover",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/deployments/DeploymentsDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/deployments-table/DeploymentsDemo.vue"
+        },
+        {
+          "path": "src/components/vue/deployments/DeploymentsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/deployments-table/DeploymentsTable.vue"
+        },
+        {
+          "path": "src/components/vue/deployments/FacetedFilter.vue",
+          "type": "registry:component",
+          "target": "components/tables/deployments-table/FacetedFilter.vue"
+        },
+        {
+          "path": "src/components/vue/deployments/StatusIcon.vue",
+          "type": "registry:component",
+          "target": "components/tables/deployments-table/StatusIcon.vue"
+        },
+        {
+          "path": "src/components/vue/deployments/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/deployments-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/deployments/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/deployments-table/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "logs-table-vue",
+      "type": "registry:block",
+      "title": "Logs Table (Vue)",
+      "description": "Observability-style log explorer with a date range picker, multi-select level, service, and status filters with live counts, highlighted search, and rows that expand into the full event.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "command",
+        "input",
+        "popover",
+        "range-calendar",
+        "table"
+      ],
+      "dependencies": [
+        "@internationalized/date",
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/logs/DateRangeFilter.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/DateRangeFilter.vue"
+        },
+        {
+          "path": "src/components/vue/logs/FacetedFilter.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/FacetedFilter.vue"
+        },
+        {
+          "path": "src/components/vue/logs/Highlight.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/Highlight.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LevelDot.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/LevelDot.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LevelLabel.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/LevelLabel.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LoadOlderEvents.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/LoadOlderEvents.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogFields.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/LogFields.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogPanel.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/LogPanel.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogsDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/LogsDemo.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogsSidePanelDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/LogsSidePanelDemo.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogsSidePanelTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/LogsSidePanelTable.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/LogsTable.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogsToolbar.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/LogsToolbar.vue"
+        },
+        {
+          "path": "src/components/vue/logs/NoResults.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/NoResults.vue"
+        },
+        {
+          "path": "src/components/vue/logs/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/logs/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/logs/date-range.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/date-range.ts"
+        },
+        {
+          "path": "src/components/vue/logs/level-styles.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/level-styles.ts"
+        },
+        {
+          "path": "src/components/vue/logs/toolbar.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/toolbar.ts"
+        },
+        {
+          "path": "src/components/vue/logs/use-logs-table.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/use-logs-table.ts"
+        }
+      ]
+    },
+    {
+      "name": "logs-table-side-panel-vue",
+      "type": "registry:block",
+      "title": "Logs Table — Side Panel (Vue)",
+      "description": "The logs explorer with a details panel on the right: click or arrow through events while the table hides columns to make room.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "command",
+        "input",
+        "popover",
+        "range-calendar",
+        "table"
+      ],
+      "dependencies": [
+        "@internationalized/date",
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/logs/DateRangeFilter.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/DateRangeFilter.vue"
+        },
+        {
+          "path": "src/components/vue/logs/FacetedFilter.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/FacetedFilter.vue"
+        },
+        {
+          "path": "src/components/vue/logs/Highlight.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/Highlight.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LevelDot.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/LevelDot.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LevelLabel.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/LevelLabel.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LoadOlderEvents.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/LoadOlderEvents.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogFields.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/LogFields.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogPanel.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/LogPanel.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogsDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/LogsDemo.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogsSidePanelDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/LogsSidePanelDemo.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogsSidePanelTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/LogsSidePanelTable.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/LogsTable.vue"
+        },
+        {
+          "path": "src/components/vue/logs/LogsToolbar.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/LogsToolbar.vue"
+        },
+        {
+          "path": "src/components/vue/logs/NoResults.vue",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/NoResults.vue"
+        },
+        {
+          "path": "src/components/vue/logs/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/columns.ts"
+        },
+        {
+          "path": "src/components/vue/logs/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/data.ts"
+        },
+        {
+          "path": "src/components/vue/logs/date-range.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/date-range.ts"
+        },
+        {
+          "path": "src/components/vue/logs/level-styles.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/level-styles.ts"
+        },
+        {
+          "path": "src/components/vue/logs/toolbar.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/toolbar.ts"
+        },
+        {
+          "path": "src/components/vue/logs/use-logs-table.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/use-logs-table.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-vue",
+      "type": "registry:block",
+      "title": "Tree Table (Vue)",
+      "description": "Hierarchical rows with expand/collapse, sorting, and search that keeps a matching row's ancestors visible.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "input",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/tree/TreeDataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/TreeDataTable.vue"
+        },
+        {
+          "path": "src/components/vue/tree/TreeTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/TreeTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/tree/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/tree/detail/DetailPanelTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/detail/DetailPanelTable.vue"
+        },
+        {
+          "path": "src/components/vue/tree/detail/DetailPanelTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/detail/DetailPanelTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/tree/detail/ShipmentCard.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/detail/ShipmentCard.vue"
+        },
+        {
+          "path": "src/components/vue/tree/detail/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/detail/columns.ts"
+        },
+        {
+          "path": "src/components/vue/tree/detail/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/detail/data.ts"
+        },
+        {
+          "path": "src/components/vue/tree/variants/ProductActions.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/variants/ProductActions.vue"
+        },
+        {
+          "path": "src/components/vue/tree/variants/VariantsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/variants/VariantsTable.vue"
+        },
+        {
+          "path": "src/components/vue/tree/variants/VariantsTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/variants/VariantsTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/tree/variants/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/variants/columns.ts"
+        },
+        {
+          "path": "src/components/vue/tree/variants/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/variants/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-variants-vue",
+      "type": "registry:block",
+      "title": "Tree Table — Product Variants (Vue)",
+      "description": "A product catalog table where a Show variants link opens a bracketed group of variant rows, with selectable products and row actions.",
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/tree/variants/ProductActions.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-variants/ProductActions.vue"
+        },
+        {
+          "path": "src/components/vue/tree/variants/VariantsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-variants/VariantsTable.vue"
+        },
+        {
+          "path": "src/components/vue/tree/variants/VariantsTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-variants/VariantsTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/tree/variants/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-variants/columns.ts"
+        },
+        {
+          "path": "src/components/vue/tree/variants/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-variants/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-detail-card-vue",
+      "type": "registry:block",
+      "title": "Tree Table — Detail Card (Vue)",
+      "description": "Orders with one shipment each: clicking the child row opens a details card beside the table, which makes room for it.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/tree/detail/DetailPanelTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-detail-card/DetailPanelTable.vue"
+        },
+        {
+          "path": "src/components/vue/tree/detail/DetailPanelTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-detail-card/DetailPanelTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/tree/detail/ShipmentCard.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-detail-card/ShipmentCard.vue"
+        },
+        {
+          "path": "src/components/vue/tree/detail/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-detail-card/columns.ts"
+        },
+        {
+          "path": "src/components/vue/tree/detail/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-detail-card/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-selection-vue",
+      "type": "registry:block",
+      "title": "Tree Table — Selection (Vue)",
+      "description": "Tree table with cascading checkbox selection and indeterminate state for partially-selected branches.",
+      "registryDependencies": [
+        "checkbox",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/tree-select/TreeSelectDataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-selection/TreeSelectDataTable.vue"
+        },
+        {
+          "path": "src/components/vue/tree-select/TreeSelectDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-selection/TreeSelectDemo.vue"
+        },
+        {
+          "path": "src/components/vue/tree-select/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-selection/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-reorder-vue",
+      "type": "registry:block",
+      "title": "Tree Table — Reorder (Vue)",
+      "description": "Drag-handle row reordering scoped to siblings within the same parent, built on @dnd-kit/sortable.",
+      "registryDependencies": [
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3",
+        "vue-draggable-plus"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/tree-reorder/TreeReorderDataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-reorder/TreeReorderDataTable.vue"
+        },
+        {
+          "path": "src/components/vue/tree-reorder/TreeReorderDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-reorder/TreeReorderDemo.vue"
+        },
+        {
+          "path": "src/components/vue/tree-reorder/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-reorder/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "reorderable-table-vue",
+      "type": "registry:block",
+      "title": "Reorderable Table (Vue)",
+      "description": "Drag rows to reorder them, built on @dnd-kit/sortable.",
+      "registryDependencies": [
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3",
+        "vue-draggable-plus"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/reorder/ReorderableTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/reorderable-table/ReorderableTable.vue"
+        },
+        {
+          "path": "src/components/vue/reorder/ReorderableTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/reorderable-table/ReorderableTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/reorder/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/reorderable-table/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "resizable-reorderable-columns-table-vue",
+      "type": "registry:block",
+      "title": "Resizable / Reorderable Columns (Vue)",
+      "description": "Drag a header's grip to reorder columns, drag its edge to resize, with the resulting layout persisted to localStorage.",
+      "registryDependencies": [
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3",
+        "vue-draggable-plus"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/resizable-reorder/ResizableTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/resizable-reorderable-columns-table/ResizableTable.vue"
+        },
+        {
+          "path": "src/components/vue/resizable-reorder/ResizableTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/resizable-reorderable-columns-table/ResizableTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/resizable-reorder/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/resizable-reorderable-columns-table/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "column-pinning-table-vue",
+      "type": "registry:block",
+      "title": "Column Pinning Table (Vue)",
+      "description": "Excel/AG Grid-style column pinning — freeze columns to the left or right edge from a hover control in the header while the rest of the table scrolls underneath.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/column-pinning/ColumnPinningTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/column-pinning-table/ColumnPinningTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/column-pinning/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/column-pinning-table/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/column-pinning/PinControls.vue",
+          "type": "registry:component",
+          "target": "components/tables/column-pinning-table/PinControls.vue"
+        },
+        {
+          "path": "src/components/vue/column-pinning/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/column-pinning-table/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "grouped-table-vue",
+      "type": "registry:block",
+      "title": "Grouped Table (Vue)",
+      "description": "Rows grouped by a column value with collapsible group headers and live subtotals via aggregationFn.",
+      "registryDependencies": [
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/grouped/GroupedDataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/grouped-table/GroupedDataTable.vue"
+        },
+        {
+          "path": "src/components/vue/grouped/GroupedTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/grouped-table/GroupedTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/grouped/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/grouped-table/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "pivot-table-vue",
+      "type": "registry:block",
+      "title": "Pivot Table (Vue)",
+      "description": "Dashboard-style analytics: pick which dimension becomes rows, which becomes columns, and how to aggregate (sum, average, count).",
+      "registryDependencies": [
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/pivot/PivotTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/pivot-table/PivotTable.vue"
+        },
+        {
+          "path": "src/components/vue/pivot/PivotTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/pivot-table/PivotTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/pivot/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/pivot-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/pivot/pivot.ts",
+          "type": "registry:component",
+          "target": "components/tables/pivot-table/pivot.ts"
+        }
+      ]
+    },
+    {
+      "name": "master-detail-table-vue",
+      "type": "registry:block",
+      "title": "Master-Detail Table (Vue)",
+      "description": "Expand a row to reveal a nested sub-table detail panel, rendered as a full-width row beneath the row that owns it.",
+      "registryDependencies": [
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/master-detail/MasterDetailDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/master-detail-table/MasterDetailDemo.vue"
+        },
+        {
+          "path": "src/components/vue/master-detail/MasterDetailTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/master-detail-table/MasterDetailTable.vue"
+        },
+        {
+          "path": "src/components/vue/master-detail/OrderDetail.vue",
+          "type": "registry:component",
+          "target": "components/tables/master-detail-table/OrderDetail.vue"
+        },
+        {
+          "path": "src/components/vue/master-detail/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/master-detail-table/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "editable-table-vue",
+      "type": "registry:block",
+      "title": "Editable Table (Vue)",
+      "description": "Inline cell editing with per-cell validation, optimistic updates against a simulated save, and single-step undo.",
+      "registryDependencies": [
+        "button",
+        "input",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/editable/EditableTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/editable-table/EditableTable.vue"
+        },
+        {
+          "path": "src/components/vue/editable/EditableTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/editable-table/EditableTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/editable/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/editable-table/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "animated-icons-table-vue",
+      "type": "registry:block",
+      "title": "Animated Icons Table (Vue)",
+      "description": "Row actions built with Iconimate animated icons (favorite, notify, archive, delete) that animate on hover, focus, and click instead of static glyphs.",
+      "registryDependencies": [
+        "button",
+        "https://www.shad-table.dev/r/vue-icons.json",
+        "table"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/animated-icons/AnimatedIconsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/animated-icons-table/AnimatedIconsTable.vue"
+        },
+        {
+          "path": "src/components/vue/animated-icons/AnimatedIconsTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/animated-icons-table/AnimatedIconsTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/animated-icons/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/animated-icons-table/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "async-actions-table-vue",
+      "type": "registry:block",
+      "title": "Async Row Actions (Vue)",
+      "description": "Row actions with animated icons that reflect request state: sync spins while pending and becomes Retry on failure, archive offers Undo, and delete needs a confirming second click.",
+      "registryDependencies": [
+        "button",
+        "https://www.shad-table.dev/r/vue-icons.json",
+        "table"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/async-actions/ArchiveButton.vue",
+          "type": "registry:component",
+          "target": "components/tables/async-actions-table/ArchiveButton.vue"
+        },
+        {
+          "path": "src/components/vue/async-actions/AsyncActionsDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/async-actions-table/AsyncActionsDemo.vue"
+        },
+        {
+          "path": "src/components/vue/async-actions/AsyncActionsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/async-actions-table/AsyncActionsTable.vue"
+        },
+        {
+          "path": "src/components/vue/async-actions/DeleteButton.vue",
+          "type": "registry:component",
+          "target": "components/tables/async-actions-table/DeleteButton.vue"
+        },
+        {
+          "path": "src/components/vue/async-actions/SyncButton.vue",
+          "type": "registry:component",
+          "target": "components/tables/async-actions-table/SyncButton.vue"
+        },
+        {
+          "path": "src/components/vue/async-actions/actionButtonStyles.ts",
+          "type": "registry:component",
+          "target": "components/tables/async-actions-table/actionButtonStyles.ts"
+        },
+        {
+          "path": "src/components/vue/async-actions/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/async-actions-table/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "infinite-scroll-table-vue",
+      "type": "registry:block",
+      "title": "Infinite Scroll Table (Vue)",
+      "description": "A table that loads the next page as you scroll: an IntersectionObserver sentinel, a reusable cursor-based useInfiniteRows hook, skeleton loading rows, inline retry on errors, and a sticky header.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "table"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/infinite-scroll/InfiniteScrollDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/infinite-scroll-table/InfiniteScrollDemo.vue"
+        },
+        {
+          "path": "src/components/vue/infinite-scroll/InfiniteScrollTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/infinite-scroll-table/InfiniteScrollTable.vue"
+        },
+        {
+          "path": "src/components/vue/infinite-scroll/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/infinite-scroll-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/infinite-scroll/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/infinite-scroll-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/infinite-scroll/use-infinite-rows.ts",
+          "type": "registry:component",
+          "target": "components/tables/infinite-scroll-table/use-infinite-rows.ts"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet-table-vue",
+      "type": "registry:block",
+      "title": "Excel-like Table (Vue)",
+      "description": "A spreadsheet grid: A1 headers, keyboard navigation, range selection, type-to-edit, copy and paste, and a small formula engine (cell references, ranges, SUM, AVERAGE, MIN, MAX, COUNT).",
+      "registryDependencies": [
+        "table"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/spreadsheet/SpreadsheetDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/spreadsheet-table/SpreadsheetDemo.vue"
+        },
+        {
+          "path": "src/components/vue/spreadsheet/SpreadsheetTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/spreadsheet-table/SpreadsheetTable.vue"
+        },
+        {
+          "path": "src/components/vue/spreadsheet/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/spreadsheet-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/spreadsheet/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/spreadsheet-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/spreadsheet/formula.ts",
+          "type": "registry:component",
+          "target": "components/tables/spreadsheet-table/formula.ts"
+        }
+      ]
+    },
+    {
+      "name": "live-status-table-vue",
+      "type": "registry:block",
+      "title": "Live Status Indicators (Vue)",
+      "description": "A service-health table whose status and latency columns update on their own on a timer, with a pulsing indicator for actively-monitored states and a Live/Paused toggle.",
+      "registryDependencies": [
+        "table"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/live-status/LiveStatusTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/live-status-table/LiveStatusTable.vue"
+        },
+        {
+          "path": "src/components/vue/live-status/LiveStatusTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/live-status-table/LiveStatusTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/live-status/StatusIndicator.vue",
+          "type": "registry:component",
+          "target": "components/tables/live-status-table/StatusIndicator.vue"
+        },
+        {
+          "path": "src/components/vue/live-status/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/live-status-table/columns.ts"
+        }
+      ]
+    },
+    {
+      "name": "kpi-table-vue",
+      "type": "registry:block",
+      "title": "Summary / KPI Table (Vue)",
+      "description": "Compact metrics table with period-over-period change and a hand-rolled SVG sparkline per row.",
+      "registryDependencies": [
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/kpi/KpiTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/kpi-table/KpiTable.vue"
+        },
+        {
+          "path": "src/components/vue/kpi/KpiTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/kpi-table/KpiTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/kpi/Sparkline.vue",
+          "type": "registry:component",
+          "target": "components/tables/kpi-table/Sparkline.vue"
+        },
+        {
+          "path": "src/components/vue/kpi/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/kpi-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/kpi/kpi.ts",
+          "type": "registry:component",
+          "target": "components/tables/kpi-table/kpi.ts"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table-vue",
+      "type": "registry:block",
+      "title": "Comparison Table (Vue)",
+      "description": "Pricing plans as columns in an ordinary bordered table, with dynamically generated columns and the recommended plan tinted.",
+      "registryDependencies": [
+        "button",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/comparison/ComparisonTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/comparison-table/ComparisonTable.vue"
+        },
+        {
+          "path": "src/components/vue/comparison/ComparisonTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/comparison-table/ComparisonTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/comparison/comparison.ts",
+          "type": "registry:component",
+          "target": "components/tables/comparison-table/comparison.ts"
+        },
+        {
+          "path": "src/components/vue/comparison/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/comparison-table/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "heatmap-table-vue",
+      "type": "registry:block",
+      "title": "Heatmap Table (Vue)",
+      "description": "Matrix data with cell background intensity mapped to value, normalized globally across the whole table.",
+      "registryDependencies": [
+        "table"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/heatmap/HeatmapTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/heatmap-table/HeatmapTable.vue"
+        },
+        {
+          "path": "src/components/vue/heatmap/HeatmapTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/heatmap-table/HeatmapTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/heatmap/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/heatmap-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/heatmap/heatmap.ts",
+          "type": "registry:component",
+          "target": "components/tables/heatmap-table/heatmap.ts"
+        }
+      ]
+    },
+    {
+      "name": "conditional-formatting-table-vue",
+      "type": "registry:block",
+      "title": "Conditional Formatting Table (Vue)",
+      "description": "Excel-style conditional formatting — a small rule engine highlights cells, colors text, and re-colors badges based on the whole row, not just one value.",
+      "registryDependencies": [
+        "badge",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/conditional-formatting/ConditionalFormattingTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/conditional-formatting-table/ConditionalFormattingTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/conditional-formatting/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/conditional-formatting-table/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/conditional-formatting/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/conditional-formatting-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/conditional-formatting/rules.ts",
+          "type": "registry:component",
+          "target": "components/tables/conditional-formatting-table/rules.ts"
+        }
+      ]
+    },
+    {
+      "name": "production-dashboard-table-vue",
+      "type": "registry:block",
+      "title": "Production Dashboard Table (Vue)",
+      "description": "A production-line status table combining conditional formatting, output/utilization progress bars, and 7-day trend sparklines on one realistic dataset.",
+      "registryDependencies": [
+        "badge",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/production-dashboard/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/production-dashboard-table/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/production-dashboard/ProductionDashboardTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/production-dashboard-table/ProductionDashboardTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/production-dashboard/ProgressBar.vue",
+          "type": "registry:component",
+          "target": "components/tables/production-dashboard-table/ProgressBar.vue"
+        },
+        {
+          "path": "src/components/vue/production-dashboard/Sparkline.vue",
+          "type": "registry:component",
+          "target": "components/tables/production-dashboard-table/Sparkline.vue"
+        },
+        {
+          "path": "src/components/vue/production-dashboard/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/production-dashboard-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/production-dashboard/rules.ts",
+          "type": "registry:component",
+          "target": "components/tables/production-dashboard-table/rules.ts"
+        }
+      ]
+    },
+    {
+      "name": "crm-employees-table-vue",
+      "type": "registry:block",
+      "title": "CRM Employees Table (Vue)",
+      "description": "A data-dense employee directory with stacked cells, status badges, performance bars, salary formatting, search, department and status filters, sorting, row selection and pagination.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "input",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/crm-employees/CrmEmployeesTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-table/CrmEmployeesTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/crm-employees/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-table/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/crm-employees/ToolbarSelect.vue",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-table/ToolbarSelect.vue"
+        },
+        {
+          "path": "src/components/vue/crm-employees/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/crm-employees/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-table/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "crm-employees-multi-select-table-vue",
+      "type": "registry:block",
+      "title": "CRM Employees Table (Multi-select Filters) (Vue)",
+      "description": "The CRM employees table with multi-select department and status filters, live option counts from the faceted model, a reset button, density toggle, search, sorting and pagination.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "command",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "input",
+        "popover",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/crm-employees-multi/ColumnMultiSelect.vue",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-multi-select-table/ColumnMultiSelect.vue"
+        },
+        {
+          "path": "src/components/vue/crm-employees-multi/CrmEmployeesMultiTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-multi-select-table/CrmEmployeesMultiTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/crm-employees-multi/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-multi-select-table/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/crm-employees-multi/MultiSelectFilter.vue",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-multi-select-table/MultiSelectFilter.vue"
+        },
+        {
+          "path": "src/components/vue/crm-employees-multi/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-multi-select-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/crm-employees-multi/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-multi-select-table/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "loading-state-table-vue",
+      "type": "registry:block",
+      "title": "Loading State Table (Vue)",
+      "description": "Skeleton placeholder rows that match the column layout for first loads, plus a dimmed refetch state that keeps existing rows on screen.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "skeleton",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/loading-state/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/loading-state-table/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/loading-state/LoadingStateTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/loading-state-table/LoadingStateTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/loading-state/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/loading-state-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/loading-state/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/loading-state-table/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "empty-state-table-vue",
+      "type": "registry:block",
+      "title": "Empty State Table (Vue)",
+      "description": "Reusable EmptyState component with a first-use state (call to action) and a no-results state (clear search) rendered inside the table body.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "input",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/empty-state/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/empty-state-table/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/empty-state/EmptyState.vue",
+          "type": "registry:component",
+          "target": "components/tables/empty-state-table/EmptyState.vue"
+        },
+        {
+          "path": "src/components/vue/empty-state/EmptyStateTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/empty-state-table/EmptyStateTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/empty-state/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/empty-state-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/empty-state/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/empty-state-table/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "error-state-table-vue",
+      "type": "registry:block",
+      "title": "Error State Table (Vue)",
+      "description": "Reusable ErrorState component with a panel variant for empty tables and a banner variant over stale rows, both with a retry button and retrying state.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/error-state/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/error-state-table/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/error-state/ErrorState.vue",
+          "type": "registry:component",
+          "target": "components/tables/error-state-table/ErrorState.vue"
+        },
+        {
+          "path": "src/components/vue/error-state/ErrorStateTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/error-state-table/ErrorStateTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/error-state/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/error-state-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/error-state/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/error-state-table/data.ts"
+        }
+      ]
+    },
+    {
+      "name": "inventory-allocation-table-vue",
+      "type": "registry:block",
+      "title": "Inventory Allocation Table (Vue)",
+      "description": "Editable inventory grid with expandable batch allocation and live formula columns — reorder point, days of cover, and suggested PO recalculate on every edit, with FEFO auto-allocation.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "input",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/inventory-allocation/BatchDetail.vue",
+          "type": "registry:component",
+          "target": "components/tables/inventory-allocation-table/BatchDetail.vue"
+        },
+        {
+          "path": "src/components/vue/inventory-allocation/EditableNumberCell.vue",
+          "type": "registry:component",
+          "target": "components/tables/inventory-allocation-table/EditableNumberCell.vue"
+        },
+        {
+          "path": "src/components/vue/inventory-allocation/InventoryAllocationDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/inventory-allocation-table/InventoryAllocationDemo.vue"
+        },
+        {
+          "path": "src/components/vue/inventory-allocation/InventoryTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/inventory-allocation-table/InventoryTable.vue"
+        },
+        {
+          "path": "src/components/vue/inventory-allocation/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/inventory-allocation-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/inventory-allocation/formulas.ts",
+          "type": "registry:component",
+          "target": "components/tables/inventory-allocation-table/formulas.ts"
+        }
+      ]
+    },
+    {
+      "name": "permissions-matrix-table-vue",
+      "type": "registry:block",
+      "title": "Permissions Matrix Table (Vue)",
+      "description": "Roles and access management grid: resources as rows, actions as columns, with inherited, required and unavailable checkbox states, tri-state group and column toggles, and unsaved-change tracking.",
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table",
+        "tooltip"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/permissions-matrix/PermissionCheckbox.vue",
+          "type": "registry:component",
+          "target": "components/tables/permissions-matrix-table/PermissionCheckbox.vue"
+        },
+        {
+          "path": "src/components/vue/permissions-matrix/PermissionsMatrixDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/permissions-matrix-table/PermissionsMatrixDemo.vue"
+        },
+        {
+          "path": "src/components/vue/permissions-matrix/PermissionsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/permissions-matrix-table/PermissionsTable.vue"
+        },
+        {
+          "path": "src/components/vue/permissions-matrix/SummaryCheckbox.vue",
+          "type": "registry:component",
+          "target": "components/tables/permissions-matrix-table/SummaryCheckbox.vue"
+        },
+        {
+          "path": "src/components/vue/permissions-matrix/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/permissions-matrix-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/permissions-matrix/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/permissions-matrix-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/permissions-matrix/permissions.ts",
+          "type": "registry:component",
+          "target": "components/tables/permissions-matrix-table/permissions.ts"
+        }
+      ]
+    },
+    {
+      "name": "csv-import-table-vue",
+      "type": "registry:block",
+      "title": "CSV Import Review Table (Vue)",
+      "description": "Review a CSV before importing: map its columns to fields in the table header, highlight invalid cells, flag duplicate emails, fix rows inline or skip them, and import only the rows that are ready.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "input",
+        "select",
+        "table",
+        "tooltip"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/csv-import/CsvImportDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/csv-import-table/CsvImportDemo.vue"
+        },
+        {
+          "path": "src/components/vue/csv-import/MappingSelect.vue",
+          "type": "registry:component",
+          "target": "components/tables/csv-import-table/MappingSelect.vue"
+        },
+        {
+          "path": "src/components/vue/csv-import/ReviewCell.vue",
+          "type": "registry:component",
+          "target": "components/tables/csv-import-table/ReviewCell.vue"
+        },
+        {
+          "path": "src/components/vue/csv-import/ReviewTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/csv-import-table/ReviewTable.vue"
+        },
+        {
+          "path": "src/components/vue/csv-import/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/csv-import-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/csv-import/csv.ts",
+          "type": "registry:component",
+          "target": "components/tables/csv-import-table/csv.ts"
+        },
+        {
+          "path": "src/components/vue/csv-import/review.ts",
+          "type": "registry:component",
+          "target": "components/tables/csv-import-table/review.ts"
+        },
+        {
+          "path": "src/components/vue/csv-import/sample.ts",
+          "type": "registry:component",
+          "target": "components/tables/csv-import-table/sample.ts"
+        },
+        {
+          "path": "src/components/vue/csv-import/schema.ts",
+          "type": "registry:component",
+          "target": "components/tables/csv-import-table/schema.ts"
+        }
+      ]
+    },
+    {
+      "name": "change-review-table-vue",
+      "type": "registry:block",
+      "title": "Diff / Change Review Table (Vue)",
+      "description": "Review a bulk update: products with changes are highlighted in the catalog, and each opens in a panel that slides into the table as a git-style diff to accept or reject, field by field or all at once.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/change-review/ChangeReviewDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/change-review-table/ChangeReviewDemo.vue"
+        },
+        {
+          "path": "src/components/vue/change-review/ChangeReviewTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/change-review-table/ChangeReviewTable.vue"
+        },
+        {
+          "path": "src/components/vue/change-review/DiffPanel.vue",
+          "type": "registry:component",
+          "target": "components/tables/change-review-table/DiffPanel.vue"
+        },
+        {
+          "path": "src/components/vue/change-review/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/change-review-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/change-review/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/change-review-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/change-review/diff.ts",
+          "type": "registry:component",
+          "target": "components/tables/change-review-table/diff.ts"
+        }
+      ]
+    },
+    {
+      "name": "job-queue-table-vue",
+      "type": "registry:block",
+      "title": "Job Queue Table (Vue)",
+      "description": "Background job queue with live progress, attempts and duration, automatic retries with backoff, expandable error history with stack traces, and retry or cancel per job.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/job-queue/JobErrors.vue",
+          "type": "registry:component",
+          "target": "components/tables/job-queue-table/JobErrors.vue"
+        },
+        {
+          "path": "src/components/vue/job-queue/JobQueueDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/job-queue-table/JobQueueDemo.vue"
+        },
+        {
+          "path": "src/components/vue/job-queue/JobQueueTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/job-queue-table/JobQueueTable.vue"
+        },
+        {
+          "path": "src/components/vue/job-queue/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/job-queue-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/job-queue/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/job-queue-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/job-queue/queue.ts",
+          "type": "registry:component",
+          "target": "components/tables/job-queue-table/queue.ts"
+        }
+      ]
+    },
+    {
+      "name": "schedule-matrix-table-vue",
+      "type": "registry:block",
+      "title": "Schedule Matrix Table (Vue)",
+      "description": "Staff schedule with people as rows and days as columns: editable shift cells by click or keyboard, coverage per shift, rest-rule conflicts and hours against contract, with draft and publish.",
+      "registryDependencies": [
+        "button",
+        "popover",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/schedule-matrix/ScheduleMatrixDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/schedule-matrix-table/ScheduleMatrixDemo.vue"
+        },
+        {
+          "path": "src/components/vue/schedule-matrix/ScheduleTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/schedule-matrix-table/ScheduleTable.vue"
+        },
+        {
+          "path": "src/components/vue/schedule-matrix/ShiftCell.vue",
+          "type": "registry:component",
+          "target": "components/tables/schedule-matrix-table/ShiftCell.vue"
+        },
+        {
+          "path": "src/components/vue/schedule-matrix/ShiftChip.vue",
+          "type": "registry:component",
+          "target": "components/tables/schedule-matrix-table/ShiftChip.vue"
+        },
+        {
+          "path": "src/components/vue/schedule-matrix/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/schedule-matrix-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/schedule-matrix/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/schedule-matrix-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/schedule-matrix/schedule.ts",
+          "type": "registry:component",
+          "target": "components/tables/schedule-matrix-table/schedule.ts"
+        },
+        {
+          "path": "src/components/vue/schedule-matrix/tone.ts",
+          "type": "registry:component",
+          "target": "components/tables/schedule-matrix-table/tone.ts"
+        }
+      ]
+    },
+    {
+      "name": "draft-rows-table-vue",
+      "type": "registry:block",
+      "title": "Table with Draft Rows (Vue)",
+      "description": "Add several rows inline as drafts, validate them as you type with errors shown once a field is left, flag likely duplicates, then save or discard the whole batch.",
+      "registryDependencies": [
+        "button",
+        "calendar",
+        "input",
+        "popover",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@internationalized/date",
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/draft-rows/DraftField.vue",
+          "type": "registry:component",
+          "target": "components/tables/draft-rows-table/DraftField.vue"
+        },
+        {
+          "path": "src/components/vue/draft-rows/DraftRowsDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/draft-rows-table/DraftRowsDemo.vue"
+        },
+        {
+          "path": "src/components/vue/draft-rows/DraftRowsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/draft-rows-table/DraftRowsTable.vue"
+        },
+        {
+          "path": "src/components/vue/draft-rows/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/draft-rows-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/draft-rows/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/draft-rows-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/draft-rows/drafts.ts",
+          "type": "registry:component",
+          "target": "components/tables/draft-rows-table/drafts.ts"
+        },
+        {
+          "path": "src/components/vue/draft-rows/types.ts",
+          "type": "registry:component",
+          "target": "components/tables/draft-rows-table/types.ts"
+        }
+      ]
+    },
+    {
+      "name": "file-browser-table-vue",
+      "type": "registry:block",
+      "title": "File Browser Table (Vue)",
+      "description": "Folders and files in a table: breadcrumb navigation with focus kept in place, folders sorted first, file selection with total size and bulk download or delete, and expandable file details.",
+      "registryDependencies": [
+        "button",
+        "checkbox",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/file-browser/FileBrowserDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/file-browser-table/FileBrowserDemo.vue"
+        },
+        {
+          "path": "src/components/vue/file-browser/FileDetails.vue",
+          "type": "registry:component",
+          "target": "components/tables/file-browser-table/FileDetails.vue"
+        },
+        {
+          "path": "src/components/vue/file-browser/FileIcon.vue",
+          "type": "registry:component",
+          "target": "components/tables/file-browser-table/FileIcon.vue"
+        },
+        {
+          "path": "src/components/vue/file-browser/FileTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/file-browser-table/FileTable.vue"
+        },
+        {
+          "path": "src/components/vue/file-browser/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/file-browser-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/file-browser/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/file-browser-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/file-browser/files.ts",
+          "type": "registry:component",
+          "target": "components/tables/file-browser-table/files.ts"
+        }
+      ]
+    },
+    {
+      "name": "split-detail-table-vue",
+      "type": "registry:block",
+      "title": "Table with Split Detail Panel (Vue)",
+      "description": "Support ticket queue where a ticket opens in a side panel that pushes the table aside: edit status, priority and assignee, reply, and step to the previous or next ticket while the table keeps its filter, sort, page and scroll.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "label",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/split-detail/PriorityLabel.vue",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/PriorityLabel.vue"
+        },
+        {
+          "path": "src/components/vue/split-detail/SplitDetailDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/SplitDetailDemo.vue"
+        },
+        {
+          "path": "src/components/vue/split-detail/StatusBadge.vue",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/StatusBadge.vue"
+        },
+        {
+          "path": "src/components/vue/split-detail/TicketPanel.vue",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/TicketPanel.vue"
+        },
+        {
+          "path": "src/components/vue/split-detail/TicketTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/TicketTable.vue"
+        },
+        {
+          "path": "src/components/vue/split-detail/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/split-detail/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/split-detail/styles.ts",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/styles.ts"
+        },
+        {
+          "path": "src/components/vue/split-detail/table.ts",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/table.ts"
+        },
+        {
+          "path": "src/components/vue/split-detail/tickets.ts",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/tickets.ts"
+        }
+      ]
+    },
+    {
+      "name": "saved-views-table-vue",
+      "type": "registry:block",
+      "title": "Table with Saved Views (Vue)",
+      "description": "View tabs that each store filters, sort, visible columns and density, with unsaved-change markers, reset, save, and Save as view persisted to localStorage.",
+      "registryDependencies": [
+        "button",
+        "dropdown-menu",
+        "input",
+        "popover",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/saved-views/SaveAsViewButton.vue",
+          "type": "registry:component",
+          "target": "components/tables/saved-views-table/SaveAsViewButton.vue"
+        },
+        {
+          "path": "src/components/vue/saved-views/SavedViewsDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/saved-views-table/SavedViewsDemo.vue"
+        },
+        {
+          "path": "src/components/vue/saved-views/SavedViewsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/saved-views-table/SavedViewsTable.vue"
+        },
+        {
+          "path": "src/components/vue/saved-views/ViewTabs.vue",
+          "type": "registry:component",
+          "target": "components/tables/saved-views-table/ViewTabs.vue"
+        },
+        {
+          "path": "src/components/vue/saved-views/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/saved-views-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/saved-views/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/saved-views-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/saved-views/views.ts",
+          "type": "registry:component",
+          "target": "components/tables/saved-views-table/views.ts"
+        }
+      ]
+    },
+    {
+      "name": "query-mutations-table-vue",
+      "type": "registry:block",
+      "title": "Table with TanStack Query Mutations (Vue)",
+      "description": "Inline edits saved with TanStack Query: optimistic updates, per-row Saving… and error states, rollback with retry on failure, and cache invalidation once saves settle.",
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "select",
+        "skeleton",
+        "switch",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-query@^5.0.0",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/query-mutations/EditableText.vue",
+          "type": "registry:component",
+          "target": "components/tables/query-mutations-table/EditableText.vue"
+        },
+        {
+          "path": "src/components/vue/query-mutations/ProjectsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/query-mutations-table/ProjectsTable.vue"
+        },
+        {
+          "path": "src/components/vue/query-mutations/QueryMutationsDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/query-mutations-table/QueryMutationsDemo.vue"
+        },
+        {
+          "path": "src/components/vue/query-mutations/SaveStatus.vue",
+          "type": "registry:component",
+          "target": "components/tables/query-mutations-table/SaveStatus.vue"
+        },
+        {
+          "path": "src/components/vue/query-mutations/StatusSelect.vue",
+          "type": "registry:component",
+          "target": "components/tables/query-mutations-table/StatusSelect.vue"
+        },
+        {
+          "path": "src/components/vue/query-mutations/api.ts",
+          "type": "registry:component",
+          "target": "components/tables/query-mutations-table/api.ts"
+        },
+        {
+          "path": "src/components/vue/query-mutations/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/query-mutations-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/query-mutations/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/query-mutations-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/query-mutations/use-projects.ts",
+          "type": "registry:component",
+          "target": "components/tables/query-mutations-table/use-projects.ts"
+        }
+      ]
+    },
+    {
+      "name": "bulk-actions-table-vue",
+      "type": "registry:block",
+      "title": "Table with Bulk Actions Bar (Vue)",
+      "description": "Select rows and a floating toolbar appears to assign, change status or delete them with undo, or to select every row matching the filter across pages.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "dropdown-menu",
+        "input",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/bulk-actions/BulkActionsBar.vue",
+          "type": "registry:component",
+          "target": "components/tables/bulk-actions-table/BulkActionsBar.vue"
+        },
+        {
+          "path": "src/components/vue/bulk-actions/BulkActionsDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/bulk-actions-table/BulkActionsDemo.vue"
+        },
+        {
+          "path": "src/components/vue/bulk-actions/BulkActionsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/bulk-actions-table/BulkActionsTable.vue"
+        },
+        {
+          "path": "src/components/vue/bulk-actions/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/bulk-actions-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/bulk-actions/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/bulk-actions-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/bulk-actions/selection.ts",
+          "type": "registry:component",
+          "target": "components/tables/bulk-actions-table/selection.ts"
+        }
+      ]
+    },
+    {
+      "name": "transactions-table-vue",
+      "type": "registry:block",
+      "title": "Bank Transactions Table (Vue)",
+      "description": "A bank statement: transactions grouped by day with debit and credit columns, a running balance computed before filtering, and pending transactions kept out of the balance until they clear.",
+      "registryDependencies": [
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "input",
+        "label",
+        "switch",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/transactions/TransactionsDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/transactions-table/TransactionsDemo.vue"
+        },
+        {
+          "path": "src/components/vue/transactions/TransactionsTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/transactions-table/TransactionsTable.vue"
+        },
+        {
+          "path": "src/components/vue/transactions/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/transactions-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/transactions/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/transactions-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/transactions/ledger.ts",
+          "type": "registry:component",
+          "target": "components/tables/transactions-table/ledger.ts"
+        }
+      ]
+    },
+    {
+      "name": "cohort-retention-table-vue",
+      "type": "registry:block",
+      "title": "Cohort Retention Table (Vue)",
+      "description": "Users grouped by signup month with retention for each month since: a one-hue heatmap, counts or percentages, a weighted average row, cohort highlighting, and months not reached yet kept distinct from real zeros.",
+      "registryDependencies": [
+        "button",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/cohort-retention/CohortRetentionDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/cohort-retention-table/CohortRetentionDemo.vue"
+        },
+        {
+          "path": "src/components/vue/cohort-retention/CohortTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/cohort-retention-table/CohortTable.vue"
+        },
+        {
+          "path": "src/components/vue/cohort-retention/RetentionCell.vue",
+          "type": "registry:component",
+          "target": "components/tables/cohort-retention-table/RetentionCell.vue"
+        },
+        {
+          "path": "src/components/vue/cohort-retention/cohorts.ts",
+          "type": "registry:component",
+          "target": "components/tables/cohort-retention-table/cohorts.ts"
+        },
+        {
+          "path": "src/components/vue/cohort-retention/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/cohort-retention-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/cohort-retention/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/cohort-retention-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/cohort-retention/styles.ts",
+          "type": "registry:component",
+          "target": "components/tables/cohort-retention-table/styles.ts"
+        }
+      ]
+    },
+    {
+      "name": "anomaly-investigation-table-vue",
+      "type": "registry:block",
+      "title": "Anomaly Investigation Table (Vue)",
+      "description": "Metrics against their expected ranges with spikes and drops flagged by severity, a range bar per row, two weeks of history with a band chart on expand, spike/drop filters and a review queue.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "label",
+        "switch",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/anomaly-investigation/AnomalyInvestigationDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/AnomalyInvestigationDemo.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/AnomalyTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/AnomalyTable.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/FinanceAnomalyDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/FinanceAnomalyDemo.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/HistoryChart.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/HistoryChart.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/MetricDetails.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/MetricDetails.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/RangeBar.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/RangeBar.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/anomalies.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/anomalies.ts"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/finance.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/finance.ts"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/styles.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/styles.ts"
+        }
+      ]
+    },
+    {
+      "name": "anomaly-investigation-finance-table-vue",
+      "type": "registry:block",
+      "title": "Anomaly Investigation Table (Finance) (Vue)",
+      "description": "The anomaly investigation table over a company's daily money in and out: spend, refunds, chargebacks, fees, collections, revenue and cash against expected ranges, read as better or worse per line, with history on expand and a review queue.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "label",
+        "switch",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/anomaly-investigation/AnomalyInvestigationDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/AnomalyInvestigationDemo.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/AnomalyTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/AnomalyTable.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/FinanceAnomalyDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/FinanceAnomalyDemo.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/HistoryChart.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/HistoryChart.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/MetricDetails.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/MetricDetails.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/RangeBar.vue",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/RangeBar.vue"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/anomalies.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/anomalies.ts"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/finance.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/finance.ts"
+        },
+        {
+          "path": "src/components/vue/anomaly-investigation/styles.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/styles.ts"
+        }
+      ]
+    },
+    {
+      "name": "density-export-table-vue",
+      "type": "registry:block",
+      "title": "Density & Export (Vue)",
+      "description": "Compact/comfortable/spacious density toggle, CSV/Excel export, and a print-optimized PDF view via window.print().",
+      "registryDependencies": [
+        "button",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/utility/UtilityTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/density-export-table/UtilityTable.vue"
+        },
+        {
+          "path": "src/components/vue/utility/UtilityTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/density-export-table/UtilityTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/utility/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/density-export-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/utility/export.ts",
+          "type": "registry:component",
+          "target": "components/tables/density-export-table/export.ts"
+        }
+      ]
+    },
+    {
+      "name": "export-config-table-vue",
+      "type": "registry:block",
+      "title": "Export Configuration (Vue)",
+      "description": "Export button opens a dialog to filter by status, region, and date, pick columns and CSV or Excel, with a live count of matching rows before download.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "dialog",
+        "label",
+        "select",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/export-config/CheckboxGroup.vue",
+          "type": "registry:component",
+          "target": "components/tables/export-config-table/CheckboxGroup.vue"
+        },
+        {
+          "path": "src/components/vue/export-config/ExportConfigDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/export-config-table/ExportConfigDemo.vue"
+        },
+        {
+          "path": "src/components/vue/export-config/ExportConfigTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/export-config-table/ExportConfigTable.vue"
+        },
+        {
+          "path": "src/components/vue/export-config/ExportDialog.vue",
+          "type": "registry:component",
+          "target": "components/tables/export-config-table/ExportDialog.vue"
+        },
+        {
+          "path": "src/components/vue/export-config/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/export-config-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/export-config/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/export-config-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/export-config/export-config.ts",
+          "type": "registry:component",
+          "target": "components/tables/export-config-table/export-config.ts"
+        },
+        {
+          "path": "src/components/vue/export-config/export.ts",
+          "type": "registry:component",
+          "target": "components/tables/export-config-table/export.ts"
+        }
+      ]
+    },
+    {
+      "name": "export-selected-table-vue",
+      "type": "registry:block",
+      "title": "Export Selected Rows (Vue)",
+      "description": "Row checkboxes with selection that persists across pages, a page-level select-all plus a Select all shortcut, and CSV or Excel export of only the selected rows.",
+      "registryDependencies": [
+        "badge",
+        "button",
+        "checkbox",
+        "https://www.shad-table.dev/r/vue-value-updater.json",
+        "table"
+      ],
+      "dependencies": [
+        "@lucide/vue",
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/export-selected/ExportSelectedDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/export-selected-table/ExportSelectedDemo.vue"
+        },
+        {
+          "path": "src/components/vue/export-selected/ExportSelectedTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/export-selected-table/ExportSelectedTable.vue"
+        },
+        {
+          "path": "src/components/vue/export-selected/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/export-selected-table/columns.ts"
+        },
+        {
+          "path": "src/components/vue/export-selected/data.ts",
+          "type": "registry:component",
+          "target": "components/tables/export-selected-table/data.ts"
+        },
+        {
+          "path": "src/components/vue/export-selected/export.ts",
+          "type": "registry:component",
+          "target": "components/tables/export-selected-table/export.ts"
+        }
+      ]
+    },
+    {
+      "name": "mobile-cards-table-vue",
+      "type": "registry:block",
+      "title": "Mobile Cards Table (Vue)",
+      "description": "Transforms into stacked, labeled cards below a container-query breakpoint using pure CSS display overrides on the same markup — no separate mobile component, no JS media query, no viewport dependency.",
+      "registryDependencies": [
+        "badge",
+        "table",
+        "tabs"
+      ],
+      "dependencies": [
+        "@tanstack/vue-table@^8.21.3"
+      ],
+      "files": [
+        {
+          "path": "src/components/vue/mobile-cards/DataTable.vue",
+          "type": "registry:component",
+          "target": "components/tables/mobile-cards-table/DataTable.vue"
+        },
+        {
+          "path": "src/components/vue/mobile-cards/MobileCardsTableDemo.vue",
+          "type": "registry:component",
+          "target": "components/tables/mobile-cards-table/MobileCardsTableDemo.vue"
+        },
+        {
+          "path": "src/components/vue/mobile-cards/ViewportToggle.vue",
+          "type": "registry:component",
+          "target": "components/tables/mobile-cards-table/ViewportToggle.vue"
+        },
+        {
+          "path": "src/components/vue/mobile-cards/columns.ts",
+          "type": "registry:component",
+          "target": "components/tables/mobile-cards-table/columns.ts"
+        }
+      ]
     }
   ]
 }

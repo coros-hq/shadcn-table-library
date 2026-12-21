@@ -1,0 +1,36 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "reorderable-table-vue",
+  "title": "Reorderable Table (Vue)",
+  "description": "Drag rows to reorder them, built on @dnd-kit/sortable.",
+  "dependencies": [
+    "@lucide/vue",
+    "@tanstack/vue-table@^8.21.3",
+    "vue-draggable-plus"
+  ],
+  "registryDependencies": [
+    "https://www.shad-table.dev/r/vue-value-updater.json",
+    "table"
+  ],
+  "files": [
+    {
+      "path": "registry-vue/src/components/vue/reorder/ReorderableTable.vue",
+      "content": "<script setup lang=\"ts\" generic=\"TData extends { id: string }\">\nimport { computed, ref } from 'vue'\nimport { useDraggable } from 'vue-draggable-plus'\nimport {\n  FlexRender,\n  getCoreRowModel,\n  getSortedRowModel,\n  useVueTable,\n} from '@tanstack/vue-table'\nimport type { ColumnDef, SortingState } from '@tanstack/vue-table'\nimport { ArrowDown, ArrowUp, ArrowUpDown, GripVertical } from '@lucide/vue'\nimport { valueUpdater } from '@/lib/value-updater'\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from '@/components/ui/table'\n\nconst props = defineProps<{\n  columns: ColumnDef<TData, any>[]\n}>()\n\n// The parent owns the row order; dragging pushes the new order back through v-model\nconst data = defineModel<TData[]>('data', { required: true })\n\nconst sorting = ref<SortingState>([])\nconst dataIds = computed(() => data.value.map((row) => row.id))\n\nconst table = useVueTable({\n  get data() {\n    return data.value\n  },\n  get columns() {\n    return props.columns\n  },\n  getRowId: (row) => row.id,\n  getCoreRowModel: getCoreRowModel(),\n  getSortedRowModel: getSortedRowModel(),\n  onSortingChange: (updater) => valueUpdater(updater, sorting),\n  state: {\n    get sorting() {\n      return sorting.value\n    },\n  },\n})\n\nfunction arrayMove<T>(list: T[], from: number, to: number) {\n  const next = [...list]\n  next.splice(to, 0, next.splice(from, 1)[0])\n  return next\n}\n\n// SortableJS moves the DOM node itself. `customUpdate` skips the library's own\n// list handling, so we put the node back (keeping Vue's keyed diff in sync) and\n// reorder by row id — the same way whether or not a sort is active.\n// (a selector is resolved inside this component's root element)\nuseDraggable('tbody', {\n  handle: '[data-drag-handle]',\n  animation: 150,\n  customUpdate(evt) {\n    evt.item.remove()\n    evt.from.insertBefore(evt.item, evt.from.children[evt.oldIndex!] ?? null)\n\n    const rows = table.getRowModel().rows\n    const oldIndex = dataIds.value.indexOf(rows[evt.oldIndex!].original.id)\n    const newIndex = dataIds.value.indexOf(rows[evt.newIndex!].original.id)\n    if (oldIndex === newIndex) return\n    data.value = arrayMove(data.value, oldIndex, newIndex)\n  },\n})\n</script>\n\n<template>\n  <div class=\"overflow-hidden rounded-md border\">\n    <Table>\n      <TableHeader>\n        <TableRow\n          v-for=\"headerGroup in table.getHeaderGroups()\"\n          :key=\"headerGroup.id\"\n        >\n          <TableHead class=\"w-8\" />\n          <TableHead v-for=\"header in headerGroup.headers\" :key=\"header.id\">\n            <span\n              :class=\"\n                header.column.getCanSort()\n                  ? 'flex cursor-pointer select-none items-center gap-2'\n                  : 'flex items-center gap-2'\n              \"\n              @click=\"header.column.getToggleSortingHandler()?.($event)\"\n            >\n              <FlexRender\n                v-if=\"!header.isPlaceholder\"\n                :render=\"header.column.columnDef.header\"\n                :props=\"header.getContext()\"\n              />\n              <template v-if=\"header.column.getCanSort()\">\n                <ArrowUp\n                  v-if=\"header.column.getIsSorted() === 'asc'\"\n                  class=\"h-3 w-3\"\n                />\n                <ArrowDown\n                  v-else-if=\"header.column.getIsSorted() === 'desc'\"\n                  class=\"h-3 w-3\"\n                />\n                <ArrowUpDown v-else class=\"h-3 w-3 opacity-50\" />\n              </template>\n            </span>\n          </TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <template v-if=\"table.getRowModel().rows.length\">\n          <TableRow v-for=\"row in table.getRowModel().rows\" :key=\"row.id\">\n            <TableCell class=\"w-8\">\n              <button\n                type=\"button\"\n                data-drag-handle\n                class=\"cursor-grab text-muted-foreground active:cursor-grabbing\"\n                aria-label=\"Reorder row\"\n              >\n                <GripVertical class=\"h-3.5 w-3.5\" />\n              </button>\n            </TableCell>\n            <TableCell v-for=\"cell in row.getVisibleCells()\" :key=\"cell.id\">\n              <FlexRender\n                :render=\"cell.column.columnDef.cell\"\n                :props=\"cell.getContext()\"\n              />\n            </TableCell>\n          </TableRow>\n        </template>\n        <TableRow v-else>\n          <TableCell :colspan=\"columns.length + 1\" class=\"h-24 text-center\">\n            No results.\n          </TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  </div>\n</template>\n",
+      "type": "registry:component",
+      "target": "components/tables/reorderable-table/ReorderableTable.vue"
+    },
+    {
+      "path": "registry-vue/src/components/vue/reorder/ReorderableTableDemo.vue",
+      "content": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { columns } from './columns'\nimport type { Task } from './columns'\nimport ReorderableTable from './ReorderableTable.vue'\n\nconst initialData: Task[] = [\n  { id: 'task-1', title: 'Design landing page', priority: 'High', status: 'In progress' },\n  { id: 'task-2', title: 'Set up CI pipeline', priority: 'Medium', status: 'Todo' },\n  { id: 'task-3', title: 'Write onboarding docs', priority: 'Low', status: 'Todo' },\n  { id: 'task-4', title: 'Fix pagination bug', priority: 'High', status: 'In progress' },\n  { id: 'task-5', title: 'Add dark mode toggle', priority: 'Medium', status: 'Done' },\n  { id: 'task-6', title: 'Audit accessibility', priority: 'Low', status: 'Todo' },\n]\n\nconst data = ref(initialData)\n</script>\n\n<template>\n  <ReorderableTable v-model:data=\"data\" :columns=\"columns\" />\n</template>\n",
+      "type": "registry:component",
+      "target": "components/tables/reorderable-table/ReorderableTableDemo.vue"
+    },
+    {
+      "path": "registry-vue/src/components/vue/reorder/columns.ts",
+      "content": "import type { ColumnDef } from '@tanstack/vue-table'\n\nexport type Task = {\n  id: string\n  title: string\n  priority: string\n  status: string\n}\n\nexport const columns: ColumnDef<Task>[] = [\n  {\n    id: 'title',\n    accessorKey: 'title',\n    header: 'Title',\n  },\n  {\n    id: 'priority',\n    accessorKey: 'priority',\n    header: 'Priority',\n    sortingFn: 'basic',\n  },\n  {\n    id: 'status',\n    accessorKey: 'status',\n    header: 'Status',\n    sortingFn: 'basic',\n  },\n]\n",
+      "type": "registry:component",
+      "target": "components/tables/reorderable-table/columns.ts"
+    }
+  ],
+  "type": "registry:block"
+}

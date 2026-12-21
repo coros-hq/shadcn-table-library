@@ -3,11 +3,11 @@ export const REGISTRY_BASE = (
   process.env.SHAD_TABLE_REGISTRY_URL ?? 'https://www.shad-table.dev'
 ).replace(/\/+$/, '')
 
-/** "logs-table-v9" / "logs-table-svelte" -> "logs-table" */
-export const baseName = (name) => name.replace(/(-v9)?(-svelte)?$/, '')
+/** "logs-table-v9" / "logs-table-svelte" / "logs-table-vue" -> "logs-table" */
+export const baseName = (name) => name.replace(/(-v9)?(-svelte|-vue)?$/, '')
 
 export const tableUrl = (name, major, framework = 'react') =>
-  `${REGISTRY_BASE}/r/${baseName(name)}${major === 9 ? '-v9' : ''}${framework === 'svelte' ? '-svelte' : ''}.json`
+  `${REGISTRY_BASE}/r/${baseName(name)}${major === 9 ? '-v9' : ''}${framework === 'svelte' ? '-svelte' : framework === 'vue' ? '-vue' : ''}.json`
 
 export const storyUrl = (name, framework = 'react') =>
   `${REGISTRY_BASE}/r/stories/${baseName(name)}-story${framework === 'svelte' ? '-svelte' : ''}.json`

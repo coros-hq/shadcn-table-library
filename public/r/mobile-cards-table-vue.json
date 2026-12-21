@@ -1,0 +1,41 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "mobile-cards-table-vue",
+  "title": "Mobile Cards Table (Vue)",
+  "description": "Transforms into stacked, labeled cards below a container-query breakpoint using pure CSS display overrides on the same markup — no separate mobile component, no JS media query, no viewport dependency.",
+  "dependencies": [
+    "@tanstack/vue-table@^8.21.3"
+  ],
+  "registryDependencies": [
+    "badge",
+    "table",
+    "tabs"
+  ],
+  "files": [
+    {
+      "path": "registry-vue/src/components/vue/mobile-cards/DataTable.vue",
+      "content": "<script setup lang=\"ts\" generic=\"TData, TValue\">\nimport {\n  FlexRender,\n  getCoreRowModel,\n  useVueTable,\n} from '@tanstack/vue-table'\nimport type { ColumnDef } from '@tanstack/vue-table'\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from '@/components/ui/table'\nimport { cn } from '@/lib/utils'\n\nconst props = defineProps<{\n  columns: ColumnDef<TData, TValue>[]\n  data: TData[]\n}>()\n\nconst table = useVueTable({\n  get data() {\n    return props.data\n  },\n  get columns() {\n    return props.columns\n  },\n  getCoreRowModel: getCoreRowModel(),\n})\n</script>\n\n<template>\n  <!--\n    Below the @[48rem] (768px) container breakpoint, every table element is\n    forced to `block`/`flex` and each <tr> becomes its own bordered card.\n    Above it, the variant puts everything back to its normal table display —\n    no JS media query, no separate mobile component. Tailwind's @[...]\n    variants key off this container's own width via `@container`, not the\n    viewport, so the same table card-ifies inside a narrow sidebar even on a\n    wide desktop screen.\n  -->\n  <div class=\"@container rounded-md border\">\n    <Table class=\"block @[48rem]:table\">\n      <TableHeader class=\"hidden @[48rem]:table-header-group\">\n        <TableRow\n          v-for=\"headerGroup in table.getHeaderGroups()\"\n          :key=\"headerGroup.id\"\n        >\n          <TableHead v-for=\"header in headerGroup.headers\" :key=\"header.id\">\n            <FlexRender\n              v-if=\"!header.isPlaceholder\"\n              :render=\"header.column.columnDef.header\"\n              :props=\"header.getContext()\"\n            />\n          </TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody\n        class=\"block space-y-3 @[48rem]:table-row-group @[48rem]:space-y-0\"\n      >\n        <template v-if=\"table.getRowModel().rows.length\">\n          <TableRow\n            v-for=\"row in table.getRowModel().rows\"\n            :key=\"row.id\"\n            class=\"block rounded-lg border p-3 @[48rem]:table-row @[48rem]:rounded-none @[48rem]:border-0 @[48rem]:border-b @[48rem]:p-0 @[48rem]:last:border-b-0\"\n          >\n            <TableCell\n              v-for=\"(cell, cellIndex) in row.getVisibleCells()\"\n              :key=\"cell.id\"\n              :data-label=\"\n                typeof cell.column.columnDef.header === 'string'\n                  ? cell.column.columnDef.header\n                  : undefined\n              \"\n              :class=\"\n                cn(\n                  'flex items-center justify-between gap-4 py-1 @[48rem]:table-cell @[48rem]:py-3',\n                  cellIndex === 0\n                    ? 'mb-1 text-sm font-medium @[48rem]:mb-0 @[48rem]:font-normal'\n                    : 'border-t py-1.5 first:border-t-0 @[48rem]:border-t-0 @[48rem]:py-3 before:content-[attr(data-label)] before:text-xs before:font-medium before:text-muted-foreground @[48rem]:before:content-none',\n                )\n              \"\n            >\n              <FlexRender\n                :render=\"cell.column.columnDef.cell\"\n                :props=\"cell.getContext()\"\n              />\n            </TableCell>\n          </TableRow>\n        </template>\n        <TableRow v-else class=\"block @[48rem]:table-row\">\n          <TableCell\n            :colspan=\"columns.length\"\n            class=\"block h-24 text-center @[48rem]:table-cell\"\n          >\n            No results.\n          </TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  </div>\n</template>\n",
+      "type": "registry:component",
+      "target": "components/tables/mobile-cards-table/DataTable.vue"
+    },
+    {
+      "path": "registry-vue/src/components/vue/mobile-cards/MobileCardsTableDemo.vue",
+      "content": "<script setup lang=\"ts\">\nimport { columns } from './columns'\nimport type { Order } from './columns'\nimport DataTable from './DataTable.vue'\nimport ViewportToggle from './ViewportToggle.vue'\n\nconst data: Order[] = [\n  { id: '#1042', customer: 'Ava Thompson', date: 'Aug 12, 2026', status: 'Paid', total: '$284.00' },\n  { id: '#1041', customer: 'Liam Chen', date: 'Aug 11, 2026', status: 'Pending', total: '$96.50' },\n  { id: '#1040', customer: 'Sofia Patel', date: 'Aug 11, 2026', status: 'Paid', total: '$412.20' },\n  { id: '#1039', customer: 'Noah Garcia', date: 'Aug 10, 2026', status: 'Refunded', total: '$58.00' },\n  { id: '#1038', customer: 'Mia Johnson', date: 'Aug 09, 2026', status: 'Paid', total: '$129.99' },\n  { id: '#1037', customer: 'Ethan Kim', date: 'Aug 08, 2026', status: 'Pending', total: '$74.30' },\n]\n</script>\n\n<template>\n  <ViewportToggle>\n    <DataTable :columns=\"columns\" :data=\"data\" />\n  </ViewportToggle>\n</template>\n",
+      "type": "registry:component",
+      "target": "components/tables/mobile-cards-table/MobileCardsTableDemo.vue"
+    },
+    {
+      "path": "registry-vue/src/components/vue/mobile-cards/ViewportToggle.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, ref } from 'vue'\nimport { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'\n\ntype View = 'mobile' | 'desktop'\n\nconst MOBILE_WIDTH = 375\n// Comfortably past the table's 768px container-query threshold. This is a\n// min-width, not a width — the preview pane itself is often narrower than\n// 768px once the docs sidebar is accounted for, so \"Desktop\" has to force\n// the simulated width (with horizontal scroll if needed) rather than just\n// taking whatever room happens to be available, the same way a browser's\n// device toolbar forces its simulated viewport.\nconst DESKTOP_MIN_WIDTH = 900\n\nconst view = ref<View>('desktop')\n\nconst frameStyle = computed(() =>\n  view.value === 'mobile'\n    ? { width: `${MOBILE_WIDTH}px`, maxWidth: '100%' }\n    : { minWidth: `${DESKTOP_MIN_WIDTH}px` },\n)\n</script>\n\n<template>\n  <div>\n    <Tabs v-model=\"view\" class=\"mb-3\">\n      <TabsList>\n        <TabsTrigger value=\"mobile\">Mobile</TabsTrigger>\n        <TabsTrigger value=\"desktop\">Desktop</TabsTrigger>\n      </TabsList>\n    </Tabs>\n    <div class=\"overflow-x-auto\">\n      <div class=\"mx-auto\" :style=\"frameStyle\">\n        <slot />\n      </div>\n    </div>\n  </div>\n</template>\n",
+      "type": "registry:component",
+      "target": "components/tables/mobile-cards-table/ViewportToggle.vue"
+    },
+    {
+      "path": "registry-vue/src/components/vue/mobile-cards/columns.ts",
+      "content": "import { h } from 'vue'\nimport type { ColumnDef } from '@tanstack/vue-table'\nimport { Badge } from '@/components/ui/badge'\n\nexport type Order = {\n  id: string\n  customer: string\n  date: string\n  status: 'Paid' | 'Pending' | 'Refunded'\n  total: string\n}\n\nconst statusVariant: Record<Order['status'], 'default' | 'secondary' | 'outline'> = {\n  Paid: 'default',\n  Pending: 'secondary',\n  Refunded: 'outline',\n}\n\nexport const columns: ColumnDef<Order>[] = [\n  { accessorKey: 'id', header: 'Order' },\n  { accessorKey: 'customer', header: 'Customer' },\n  { accessorKey: 'date', header: 'Date' },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n    cell: ({ row }) =>\n      h(\n        Badge,\n        { variant: statusVariant[row.original.status] },\n        () => row.original.status,\n      ),\n  },\n  { accessorKey: 'total', header: 'Total' },\n]\n",
+      "type": "registry:component",
+      "target": "components/tables/mobile-cards-table/columns.ts"
+    }
+  ],
+  "type": "registry:block"
+}

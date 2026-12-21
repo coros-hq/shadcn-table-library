@@ -53,7 +53,8 @@ Usage
 
 Options
   --v8 / --v9        TanStack Table major (default: what package.json has, else v8)
-                     Svelte projects (shadcn-svelte) are detected: Svelte tables and stories
+                     Svelte (shadcn-svelte) and Vue (shadcn-vue, v8 only, no stories)
+                     projects are detected: their tables are installed instead
   --stories          Add <table>.stories.tsx (.ts in Svelte) without asking
   --no-stories       Don't ask about Storybook
   -y, --yes          Skip prompts. Storybook is left alone unless --stories
@@ -78,9 +79,15 @@ const { values: opts, positionals } = parseArgs({
 })
 
 const cwd = resolve(opts.cwd ?? process.cwd())
-const svelte = framework(cwd) === 'svelte'
-// shadcn-svelte installs the Svelte items; React items and stories go through shadcn.
-const installer = svelte ? 'shadcn-svelte@latest' : 'shadcn@latest'
+const projectFramework = framework(cwd)
+const svelte = projectFramework === 'svelte'
+const vue = projectFramework === 'vue'
+// shadcn-svelte / shadcn-vue install their own items; React items and stories go through shadcn.
+const installer = svelte
+  ? 'shadcn-svelte@latest'
+  : vue
+    ? 'shadcn-vue@latest'
+    : 'shadcn@latest'
 const storyFile = (name) => `${name}.stories.${svelte ? 'ts' : 'tsx'}`
 const [command, ...args] = positionals
 
@@ -267,7 +274,11 @@ function importCssInPreview() {
  * missing, a Svelte project gets the v8 port, which installs on its own.
  */
 async function tableUrls(names, major) {
-  const framework = svelte ? 'svelte' : 'react'
+  const framework = svelte ? 'svelte' : vue ? 'vue' : 'react'
+  if (vue && major === 9) {
+    log('The Vue tables use TanStack Table v8: installing those.')
+    return names.map((name) => tableUrl(name, 8, framework))
+  }
   if (!svelte || major !== 9) {
     return names.map((name) => tableUrl(name, major, framework))
   }
@@ -285,13 +296,16 @@ async function add(names) {
     fail('Name at least one table, e.g. `npx shad-table add data-table`.')
   if (!existsSync(join(cwd, 'components.json'))) {
     fail(
-      'No components.json here. Set up shadcn first: `npx shadcn@latest init` (React) or `npx shadcn-svelte@latest init` (Svelte).',
+      'No components.json here. Set up shadcn first: `npx shadcn@latest init` (React) or `npx shadcn-svelte@latest init` (Svelte) or `npx shadcn-vue@latest init` (Vue).',
     )
   }
 
   const major = opts.v9 ? 9 : opts.v8 ? 8 : (tableMajor(cwd) ?? 8)
   shadcnAdd(await tableUrls(names, major))
 
+  if (vue) {
+    return log('Storybook stories are not available for the Vue tables yet.')
+  }
   await offerStories(names)
 }
 
@@ -370,6 +384,8 @@ if (opts.help || !command) {
   console.log(HELP)
 } else if (command === 'add') {
   await add(args)
+} else if (vue && (command === 'stories' || command === 'storybook')) {
+  fail('Storybook stories are not available for the Vue tables yet.')
 } else if (command === 'stories') {
   await stories(args)
 } else if (command === 'storybook' && args[0] === 'init') {

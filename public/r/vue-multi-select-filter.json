@@ -1,0 +1,25 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "vue-multi-select-filter",
+  "title": "Vue multi-select filter",
+  "description": "Shared Vue helper used by the shad-table.dev Vue ports.",
+  "dependencies": [
+    "@lucide/vue"
+  ],
+  "registryDependencies": [
+    "badge",
+    "button",
+    "checkbox",
+    "command",
+    "popover"
+  ],
+  "files": [
+    {
+      "path": "registry-vue/src/components/vue/shared/multi-select-filter/MultiSelectFilter.vue",
+      "content": "<script setup lang=\"ts\">\nimport { PlusCircle } from '@lucide/vue'\nimport { Badge } from '@/components/ui/badge'\nimport { Button } from '@/components/ui/button'\nimport { Checkbox } from '@/components/ui/checkbox'\nimport {\n  Command,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n} from '@/components/ui/command'\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from '@/components/ui/popover'\n\ndefineProps<{\n  title: string\n  options: { label: string; value: string; count?: number }[]\n}>()\n\nconst selected = defineModel<string[]>('selected', { required: true })\n\nfunction toggle(value: string) {\n  selected.value = selected.value.includes(value)\n    ? selected.value.filter((v) => v !== value)\n    : [...selected.value, value]\n}\n</script>\n\n<template>\n  <Popover>\n    <PopoverTrigger as-child>\n      <Button variant=\"outline\" size=\"sm\">\n        <PlusCircle class=\"mr-2 h-4 w-4\" />\n        {{ title }}\n        <Badge v-if=\"selected.length > 0\" variant=\"secondary\" class=\"ml-2\">\n          {{ selected.length }}\n        </Badge>\n      </Button>\n    </PopoverTrigger>\n    <PopoverContent class=\"w-[200px] p-0\" align=\"start\">\n      <Command>\n        <CommandInput :placeholder=\"title\" />\n        <CommandList>\n          <CommandGroup>\n            <!-- The label is the searchable value; the option's own value is what gets toggled -->\n            <CommandItem\n              v-for=\"option in options\"\n              :key=\"option.value\"\n              :value=\"option.label\"\n              @select=\"toggle(option.value)\"\n            >\n              <Checkbox\n                :model-value=\"selected.includes(option.value)\"\n                class=\"pointer-events-none mr-2 [&_svg]:text-primary-foreground!\"\n                tabindex=\"-1\"\n              />\n              <span>{{ option.label }}</span>\n              <span\n                v-if=\"option.count !== undefined\"\n                class=\"ml-auto text-xs text-muted-foreground\"\n              >\n                {{ option.count }}\n              </span>\n            </CommandItem>\n          </CommandGroup>\n        </CommandList>\n      </Command>\n    </PopoverContent>\n  </Popover>\n</template>\n",
+      "type": "registry:ui",
+      "target": "components/ui/multi-select-filter/MultiSelectFilter.vue"
+    }
+  ],
+  "type": "registry:block"
+}

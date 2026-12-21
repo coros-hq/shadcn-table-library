@@ -1,0 +1,35 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "grouped-table-vue",
+  "title": "Grouped Table (Vue)",
+  "description": "Rows grouped by a column value with collapsible group headers and live subtotals via aggregationFn.",
+  "dependencies": [
+    "@lucide/vue",
+    "@tanstack/vue-table@^8.21.3"
+  ],
+  "registryDependencies": [
+    "https://www.shad-table.dev/r/vue-value-updater.json",
+    "table"
+  ],
+  "files": [
+    {
+      "path": "registry-vue/src/components/vue/grouped/GroupedDataTable.vue",
+      "content": "<script setup lang=\"ts\" generic=\"TData\">\nimport { ref } from 'vue'\nimport {\n  FlexRender,\n  getCoreRowModel,\n  getExpandedRowModel,\n  getGroupedRowModel,\n  useVueTable,\n} from '@tanstack/vue-table'\nimport type {\n  ColumnDef,\n  ExpandedState,\n  GroupingState,\n} from '@tanstack/vue-table'\nimport { cn } from '@/lib/utils'\nimport { valueUpdater } from '@/lib/value-updater'\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from '@/components/ui/table'\n\nconst props = defineProps<{\n  columns: ColumnDef<TData, any>[]\n  data: TData[]\n  groupBy: string\n}>()\n\nconst grouping = ref<GroupingState>([props.groupBy])\nconst expanded = ref<ExpandedState>(true)\n\nconst table = useVueTable({\n  get data() {\n    return props.data\n  },\n  get columns() {\n    return props.columns\n  },\n  getCoreRowModel: getCoreRowModel(),\n  getGroupedRowModel: getGroupedRowModel(),\n  getExpandedRowModel: getExpandedRowModel(),\n  onGroupingChange: (updater) => valueUpdater(updater, grouping),\n  onExpandedChange: (updater) => valueUpdater(updater, expanded),\n  state: {\n    get grouping() {\n      return grouping.value\n    },\n    get expanded() {\n      return expanded.value\n    },\n  },\n})\n</script>\n\n<template>\n  <div class=\"overflow-hidden rounded-md border\">\n    <Table>\n      <TableHeader>\n        <TableRow\n          v-for=\"headerGroup in table.getHeaderGroups()\"\n          :key=\"headerGroup.id\"\n        >\n          <TableHead v-for=\"header in headerGroup.headers\" :key=\"header.id\">\n            <FlexRender\n              v-if=\"!header.isPlaceholder\"\n              :render=\"header.column.columnDef.header\"\n              :props=\"header.getContext()\"\n            />\n          </TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <template v-if=\"table.getRowModel().rows.length\">\n          <TableRow\n            v-for=\"row in table.getRowModel().rows\"\n            :key=\"row.id\"\n            :class=\"cn(row.getIsGrouped() && 'bg-muted/50')\"\n          >\n            <TableCell v-for=\"cell in row.getVisibleCells()\" :key=\"cell.id\">\n              <FlexRender\n                :render=\"cell.column.columnDef.cell\"\n                :props=\"cell.getContext()\"\n              />\n            </TableCell>\n          </TableRow>\n        </template>\n        <TableRow v-else>\n          <TableCell :colspan=\"columns.length\" class=\"h-24 text-center\">\n            No results.\n          </TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  </div>\n</template>\n",
+      "type": "registry:component",
+      "target": "components/tables/grouped-table/GroupedDataTable.vue"
+    },
+    {
+      "path": "registry-vue/src/components/vue/grouped/GroupedTableDemo.vue",
+      "content": "<script setup lang=\"ts\">\nimport { columns } from './columns'\nimport type { Order } from './columns'\nimport GroupedDataTable from './GroupedDataTable.vue'\n\nconst data: Order[] = [\n  { id: 'ord-1', customer: 'Ava Thompson', category: 'Electronics', amount: 249.99, status: 'Paid' },\n  { id: 'ord-2', customer: 'Liam Chen', category: 'Electronics', amount: 79.5, status: 'Paid' },\n  { id: 'ord-3', customer: 'Sofia Patel', category: 'Electronics', amount: 1099.0, status: 'Pending' },\n  { id: 'ord-4', customer: 'Noah Garcia', category: 'Clothing', amount: 45.0, status: 'Paid' },\n  { id: 'ord-5', customer: 'Mia Johnson', category: 'Clothing', amount: 120.75, status: 'Refunded' },\n  { id: 'ord-6', customer: 'Ethan Kim', category: 'Clothing', amount: 32.2, status: 'Paid' },\n  { id: 'ord-7', customer: 'Isabella Rossi', category: 'Clothing', amount: 58.0, status: 'Pending' },\n  { id: 'ord-8', customer: 'Lucas Martin', category: 'Home', amount: 310.4, status: 'Paid' },\n  { id: 'ord-9', customer: 'Amelia Novak', category: 'Home', amount: 89.99, status: 'Paid' },\n]\n</script>\n\n<template>\n  <GroupedDataTable :columns=\"columns\" :data=\"data\" group-by=\"category\" />\n</template>\n",
+      "type": "registry:component",
+      "target": "components/tables/grouped-table/GroupedTableDemo.vue"
+    },
+    {
+      "path": "registry-vue/src/components/vue/grouped/columns.ts",
+      "content": "import { h } from 'vue'\nimport type { ColumnDef } from '@tanstack/vue-table'\nimport { ChevronRight } from '@lucide/vue'\n\nexport type Order = {\n  id: string\n  customer: string\n  category: string\n  amount: number\n  status: string\n}\n\nconst currency = (value: number) =>\n  value.toLocaleString('en-US', { style: 'currency', currency: 'USD' })\n\nexport const columns: ColumnDef<Order>[] = [\n  {\n    accessorKey: 'category',\n    header: 'Category',\n    cell: ({ row, cell, getValue }) => {\n      if (cell.getIsGrouped()) {\n        return h(\n          'button',\n          {\n            type: 'button',\n            onClick: row.getToggleExpandedHandler(),\n            class: 'flex items-center gap-1.5 font-medium',\n          },\n          [\n            h(ChevronRight, {\n              class: [\n                'h-3.5 w-3.5 transition-transform',\n                row.getIsExpanded() && 'rotate-90',\n              ],\n            }),\n            getValue() as string,\n            h(\n              'span',\n              { class: 'font-normal text-muted-foreground' },\n              `(${row.subRows.length})`,\n            ),\n          ],\n        )\n      }\n      if (cell.getIsPlaceholder()) return null\n      return h('span', { class: 'pl-5' }, getValue() as string)\n    },\n  },\n  {\n    accessorKey: 'customer',\n    header: 'Customer',\n    cell: ({ cell, getValue }) =>\n      cell.getIsAggregated() ? null : (getValue() as string),\n  },\n  {\n    accessorKey: 'status',\n    header: 'Status',\n    cell: ({ cell, getValue }) =>\n      cell.getIsAggregated() ? null : (getValue() as string),\n  },\n  {\n    accessorKey: 'amount',\n    header: 'Amount',\n    aggregationFn: 'sum',\n    cell: ({ cell, getValue }) =>\n      h(\n        'span',\n        { class: cell.getIsAggregated() ? 'font-medium' : undefined },\n        currency(getValue() as number),\n      ),\n  },\n]\n",
+      "type": "registry:component",
+      "target": "components/tables/grouped-table/columns.ts"
+    }
+  ],
+  "type": "registry:block"
+}

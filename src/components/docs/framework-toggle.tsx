@@ -51,6 +51,31 @@ export function useSnippetFramework() {
   return [framework, changeFramework] as const
 }
 
+/**
+ * The raw React/Vue/Svelte choice from the example previews. The prose toggles
+ * only know React and Svelte (useSnippetFramework folds Vue into React); the
+ * install command also needs to know about Vue.
+ */
+export function useStoredFramework(): 'react' | 'vue' | 'svelte' {
+  const [framework, setFramework] = useState<'react' | 'vue' | 'svelte'>(
+    'react',
+  )
+  useEffect(() => {
+    const read = (value: unknown) =>
+      value === 'vue' || value === 'svelte' ? value : 'react'
+    try {
+      setFramework(read(localStorage.getItem(FRAMEWORK_KEY)))
+    } catch {
+      // storage unavailable; stay on React
+    }
+    const sync = (event: Event) =>
+      setFramework(read((event as CustomEvent<string>).detail))
+    window.addEventListener(FRAMEWORK_EVENT, sync)
+    return () => window.removeEventListener(FRAMEWORK_EVENT, sync)
+  }, [])
+  return framework
+}
+
 export function FrameworkToggle({
   value,
   onChange,

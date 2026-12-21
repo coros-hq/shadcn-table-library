@@ -1,0 +1,19 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "vue-value-updater",
+  "title": "TanStack Table value updater (Vue)",
+  "description": "valueUpdater: applies a TanStack Table updater to a Vue ref. Lives in its own file so installing never touches your lib/utils.ts.",
+  "dependencies": [
+    "@tanstack/vue-table@^8.21.3"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-vue/src/lib/value-updater.ts",
+      "content": "import type { Updater } from '@tanstack/vue-table'\nimport type { Ref } from 'vue'\n\n// Bridges TanStack's updater callbacks to Vue refs\n// (the same helper shadcn-vue's Data Table guide uses).\nexport function valueUpdater<T extends Updater<any>>(\n  updaterOrValue: T,\n  ref: Ref,\n) {\n  ref.value =\n    typeof updaterOrValue === 'function'\n      ? updaterOrValue(ref.value)\n      : updaterOrValue\n}\n",
+      "type": "registry:lib",
+      "target": "lib/value-updater.ts"
+    }
+  ],
+  "type": "registry:block"
+}

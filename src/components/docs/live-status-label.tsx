@@ -22,7 +22,10 @@ export function LiveStatusLabel() {
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
         <span className="relative inline-flex size-1.5 rounded-full bg-success" />
       </span>
-      <span key={index} className="animate-in fade-in duration-300 motion-reduce:animate-none">
+      <span
+        key={index}
+        className="animate-in fade-in duration-300 motion-reduce:animate-none"
+      >
         {LABELS[index]}
       </span>
     </span>

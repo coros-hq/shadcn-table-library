@@ -125,9 +125,7 @@ export function PaletteMenu({ className }: { className?: string }) {
                 {p.description}
               </span>
             </span>
-            {p.id === palette ? (
-              <Check aria-hidden className="size-4" />
-            ) : null}
+            {p.id === palette ? <Check aria-hidden className="size-4" /> : null}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

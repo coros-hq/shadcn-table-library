@@ -1,0 +1,41 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "comparison-table-vue",
+  "title": "Comparison Table (Vue)",
+  "description": "Pricing plans as columns in an ordinary bordered table, with dynamically generated columns and the recommended plan tinted.",
+  "dependencies": [
+    "@lucide/vue",
+    "@tanstack/vue-table@^8.21.3"
+  ],
+  "registryDependencies": [
+    "button",
+    "table"
+  ],
+  "files": [
+    {
+      "path": "registry-vue/src/components/vue/comparison/ComparisonTable.vue",
+      "content": "<script setup lang=\"ts\">\nimport { computed, h } from 'vue'\nimport {\n  FlexRender,\n  getCoreRowModel,\n  useVueTable,\n} from '@tanstack/vue-table'\nimport type { ColumnDef } from '@tanstack/vue-table'\nimport { Check, X } from '@lucide/vue'\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from '@/components/ui/table'\nimport { Button } from '@/components/ui/button'\nimport { cn } from '@/lib/utils'\nimport type { Feature, FeatureValue, Plan } from './comparison'\n\nconst props = defineProps<{\n  plans: Plan[]\n  features: Feature[]\n}>()\n\nfunction renderValue(value: FeatureValue) {\n  if (typeof value === 'boolean') {\n    return value\n      ? h(Check, {\n          class: 'mx-auto h-4 w-4 text-success',\n        })\n      : h(X, { class: 'mx-auto h-4 w-4 text-muted-foreground/40' })\n  }\n  return value\n}\n\nconst columns = computed<ColumnDef<Feature>[]>(() => [\n  {\n    id: 'feature',\n    header: '',\n    accessorKey: 'label',\n    cell: ({ getValue }) =>\n      h('span', { class: 'text-sm text-muted-foreground' }, getValue() as string),\n  },\n  ...props.plans.map(\n    (plan): ColumnDef<Feature> => ({\n      id: plan.id,\n      header: plan.name,\n      accessorFn: (feature) => feature.values[plan.id],\n      cell: ({ getValue }) =>\n        h('div', { class: 'text-center' }, [\n          renderValue(getValue() as FeatureValue),\n        ]),\n    }),\n  ),\n])\n\nconst table = useVueTable({\n  get data() {\n    return props.features\n  },\n  get columns() {\n    return columns.value\n  },\n  getCoreRowModel: getCoreRowModel(),\n})\n\nconst isHighlighted = (columnId: string) =>\n  props.plans.find((p) => p.id === columnId)?.highlighted\n</script>\n\n<template>\n  <div class=\"overflow-hidden rounded-md border\">\n    <Table>\n      <TableHeader>\n        <TableRow>\n          <TableHead />\n          <TableHead\n            v-for=\"plan in plans\"\n            :key=\"plan.id\"\n            :class=\"\n              cn(\n                'py-4 align-bottom text-center',\n                plan.highlighted && 'bg-primary/5',\n              )\n            \"\n          >\n            <div class=\"space-y-1\">\n              <p class=\"text-sm font-semibold text-foreground\">\n                {{ plan.name }}\n              </p>\n              <p class=\"text-2xl font-semibold text-foreground\">\n                {{ plan.price }}\n                <span class=\"text-sm font-normal text-muted-foreground\">\n                  {{ plan.period }}\n                </span>\n              </p>\n              <Button\n                type=\"button\"\n                size=\"sm\"\n                :variant=\"plan.highlighted ? 'default' : 'outline'\"\n                class=\"mt-2 w-full\"\n              >\n                {{ plan.cta }}\n              </Button>\n            </div>\n          </TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow v-for=\"row in table.getRowModel().rows\" :key=\"row.id\">\n          <TableCell\n            v-for=\"cell in row.getVisibleCells()\"\n            :key=\"cell.id\"\n            :class=\"cn(isHighlighted(cell.column.id) && 'bg-primary/5')\"\n          >\n            <FlexRender\n              :render=\"cell.column.columnDef.cell\"\n              :props=\"cell.getContext()\"\n            />\n          </TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  </div>\n</template>\n",
+      "type": "registry:component",
+      "target": "components/tables/comparison-table/ComparisonTable.vue"
+    },
+    {
+      "path": "registry-vue/src/components/vue/comparison/ComparisonTableDemo.vue",
+      "content": "<script setup lang=\"ts\">\nimport { features, plans } from './data'\nimport ComparisonTable from './ComparisonTable.vue'\n</script>\n\n<template>\n  <ComparisonTable :plans=\"plans\" :features=\"features\" />\n</template>\n",
+      "type": "registry:component",
+      "target": "components/tables/comparison-table/ComparisonTableDemo.vue"
+    },
+    {
+      "path": "registry-vue/src/components/vue/comparison/comparison.ts",
+      "content": "export type Plan = {\n  id: string\n  name: string\n  price: string\n  period: string\n  highlighted?: boolean\n  cta: string\n}\n\nexport type FeatureValue = boolean | string\n\nexport type Feature = {\n  id: string\n  label: string\n  values: Record<string, FeatureValue>\n}\n",
+      "type": "registry:component",
+      "target": "components/tables/comparison-table/comparison.ts"
+    },
+    {
+      "path": "registry-vue/src/components/vue/comparison/data.ts",
+      "content": "import type { Feature, Plan } from './comparison'\n\nexport const plans: Plan[] = [\n  { id: 'basic', name: 'Basic', price: '$9', period: '/month', cta: 'Get started' },\n  {\n    id: 'pro',\n    name: 'Pro',\n    price: '$29',\n    period: '/month',\n    highlighted: true,\n    cta: 'Start free trial',\n  },\n  { id: 'enterprise', name: 'Enterprise', price: '$99', period: '/month', cta: 'Contact sales' },\n]\n\nexport const features: Feature[] = [\n  {\n    id: 'users',\n    label: 'Team members',\n    values: { basic: '5', pro: '20', enterprise: 'Unlimited' },\n  },\n  {\n    id: 'storage',\n    label: 'Storage',\n    values: { basic: '10 GB', pro: '100 GB', enterprise: '1 TB' },\n  },\n  {\n    id: 'api',\n    label: 'API access',\n    values: { basic: false, pro: true, enterprise: true },\n  },\n  {\n    id: 'support',\n    label: 'Priority support',\n    values: { basic: false, pro: true, enterprise: true },\n  },\n  {\n    id: 'domain',\n    label: 'Custom domain',\n    values: { basic: false, pro: true, enterprise: true },\n  },\n  {\n    id: 'sso',\n    label: 'Single sign-on',\n    values: { basic: false, pro: false, enterprise: true },\n  },\n]\n",
+      "type": "registry:component",
+      "target": "components/tables/comparison-table/data.ts"
+    }
+  ],
+  "type": "registry:block"
+}
