@@ -1323,7 +1323,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/crm-employees-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/crm-employees-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/crm-employees",
       "ports": {
@@ -1372,7 +1372,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/crm-employees-multi-select-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/crm-employees-multi-select-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/crm-employees-multi",
       "ports": {
@@ -1421,7 +1421,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/loading-state-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/loading-state-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/loading-state",
       "ports": {
@@ -1464,7 +1464,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/empty-state-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/empty-state-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/empty-state",
       "ports": {
@@ -1509,7 +1509,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/error-state-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/error-state-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/error-state",
       "ports": {
@@ -1598,7 +1598,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/permissions-matrix-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/permissions-matrix-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/permissions-matrix",
       "ports": {
@@ -1644,7 +1644,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/csv-import-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/csv-import-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/csv-import",
       "ports": {
@@ -1696,7 +1696,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/change-review-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/change-review-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/change-review",
       "ports": {
@@ -1744,7 +1744,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/job-queue-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/job-queue-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/job-queue",
       "ports": {
@@ -1788,7 +1788,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/realtime-collab-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/realtime-collab-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/realtime-collab",
       "ports": {
@@ -1837,7 +1837,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/schedule-matrix-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/schedule-matrix-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/schedule-matrix",
       "ports": {
@@ -1883,7 +1883,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/draft-rows-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/draft-rows-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/draft-rows",
       "ports": {
@@ -1931,7 +1931,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/file-browser-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/file-browser-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/file-browser",
       "ports": {
@@ -1981,7 +1981,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/split-detail-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/split-detail-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/split-detail",
       "ports": {
@@ -2031,7 +2031,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/saved-views-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/saved-views-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/saved-views",
       "ports": {
@@ -2080,7 +2080,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/query-mutations-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/query-mutations-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/query-mutations",
       "ports": {
@@ -2132,7 +2132,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/bulk-actions-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/bulk-actions-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/bulk-actions",
       "ports": {
@@ -2181,7 +2181,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/transactions-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/transactions-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/transactions",
       "ports": {
@@ -2226,7 +2226,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/cohort-retention-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/cohort-retention-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/cohort-retention",
       "ports": {
@@ -2271,7 +2271,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/anomaly-investigation-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/anomaly-investigation-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/anomaly-investigation",
       "ports": {
@@ -2320,7 +2320,7 @@
       "docsV9": null,
       "install": {
         "v8": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/anomaly-investigation-finance-table.json",
-        "v9": "npx shadcn@latest add https://raw.githubusercontent.com/coros-hq/shadcn-table-library/269be1d1414b38fcf82b3f3febc613f422803354/public/r/anomaly-investigation-finance-table-v9.json"
+        "v9": null
       },
       "source": "https://github.com/coros-hq/shadcn-table-library/tree/269be1d1414b38fcf82b3f3febc613f422803354/src/components/anomaly-investigation",
       "ports": {

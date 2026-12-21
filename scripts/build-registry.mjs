@@ -91,8 +91,23 @@ function rewriteImports(source, { isRoute, siblings }) {
 rmSync(STAGING, { recursive: true, force: true })
 
 // The theme item is CSS variables only, so it has no v9 twin
+// A twin is only published when some of the item's own files have a v9 port.
+// Without one it would ship the v8 sources (getCoreRowModel, 1-arg ColumnDef)
+// against @tanstack/react-table v9, which cannot compile.
+const hasV9Port = (item) => {
+  const own = item.files.filter((f) => /^src\/(components|routes)\//.test(f.path))
+  return own.length === 0 || own.some((f) => toV9Path(f.path) !== f.path)
+}
+const unported = registry.items.filter(
+  (item) => item.type !== 'registry:theme' && !hasV9Port(item),
+)
+if (unported.length)
+  console.log(
+    `No v9 port, no -v9 twin: ${unported.map((i) => i.name).join(', ')}`,
+  )
+
 const v9Items = registry.items
-  .filter((item) => item.type !== 'registry:theme')
+  .filter((item) => item.type !== 'registry:theme' && hasV9Port(item))
   .map((item) => {
   const name = `${item.name}-v9`
   const dir = join(STAGING, item.name)
