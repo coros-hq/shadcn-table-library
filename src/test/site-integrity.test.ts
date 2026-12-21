@@ -141,13 +141,33 @@ const KNOWN_UNINSTALLABLE_IMPORTS = new Set([
   'server-combined-table',
 ])
 
-const rootRegistry = JSON.parse(read('registry.json')) as { items: RegistryItem[] }
+const rootRegistry = JSON.parse(read('registry.json')) as {
+  items: RegistryItem[]
+}
 // registry.json also lists the generated `-v9` twins; the checks below are about the v8 sources
 const registry = {
   items: rootRegistry.items.filter((item) => !item.name.endsWith('-v9')),
 }
 // The optional theme is CSS variables only: no files, no v9 twin
 const tables = registry.items.filter((item) => item.type !== 'registry:theme')
+// Same rule as scripts/build-registry.mjs: a -v9 twin exists only when some of
+// the item's own files have a port under src/components/v9 or src/routes/v9.
+const hasV9Twin = (item: RegistryItem) => {
+  const own = item.files.filter((file) =>
+    /^src\/(components|routes)\//.test(file.path),
+  )
+  return (
+    own.length === 0 ||
+    own.some((file) =>
+      existsSync(
+        file.path
+          .replace(/^src\/components\//, 'src/components/v9/')
+          .replace(/^src\/routes\//, 'src/routes/v9/'),
+      ),
+    )
+  )
+}
+const v9Tables = tables.filter(hasV9Twin)
 const builtIndex = JSON.parse(read('public/r/registry.json')) as {
   items: Array<{ name: string }>
 }
@@ -167,7 +187,9 @@ describe('registry', () => {
   it('lists a v9 twin in registry.json for every table, so GitHub installs find it', () => {
     const listed = new Set(rootRegistry.items.map((item) => item.name))
     expect(
-      tables.map((item) => `${item.name}-v9`).filter((name) => !listed.has(name)),
+      v9Tables
+        .map((item) => `${item.name}-v9`)
+        .filter((name) => !listed.has(name)),
     ).toEqual([])
   })
 
@@ -176,7 +198,9 @@ describe('registry', () => {
     const missing = registry.items.flatMap((item) =>
       (item.type === 'registry:theme'
         ? [item.name]
-        : [item.name, `${item.name}-v9`]
+        : hasV9Twin(item)
+          ? [item.name, `${item.name}-v9`]
+          : [item.name]
       ).filter(
         (name) => !built.has(name) || !existsSync(`public/r/${name}.json`),
       ),
@@ -198,6 +222,7 @@ describe('registry', () => {
         dep.startsWith('@tanstack/react-table'),
       )
       expect(table).toMatch(/^@tanstack\/react-table@\^8\./)
+      if (!hasV9Twin(item)) return
       const built = JSON.parse(read(`public/r/${item.name}-v9.json`)) as {
         dependencies?: string[]
       }
@@ -208,7 +233,9 @@ describe('registry', () => {
       ).toMatch(/^@tanstack\/react-table@\^9\./)
     })
 
-    for (const variant of [item.name, `${item.name}-v9`]) {
+    for (const variant of hasV9Twin(item)
+      ? [item.name, `${item.name}-v9`]
+      : [item.name]) {
       it.skipIf(KNOWN_UNINSTALLABLE_IMPORTS.has(item.name))(
         `${variant}: installs self-contained and declares what it imports`,
         () => {
