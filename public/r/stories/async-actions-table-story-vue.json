@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "async-actions-table-story-vue",
+  "title": "Async Row Actions story (Vue)",
+  "description": "Storybook story + autodocs page for async-actions-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/async-actions-table.stories.ts",
+      "content": "import Demo from './AsyncActionsDemo.vue'\n\nexport default {\n  title: \"Tables/Async Row Actions\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Row actions with animated icons that reflect request state: sync spins while pending and becomes Retry on failure, archive offers Undo, and delete needs a confirming second click.\\n\\n### When to use it\\n\\nRow actions that hit an API and must show pending, failure with retry, undo, and confirm-on-delete.\\n\\n### Features\\n\\n`row-actions` · `retry` · `undo` · `confirm`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ArchiveButton.vue`\\n- `AsyncActionsDemo.vue`\\n- `AsyncActionsTable.vue`\\n- `DeleteButton.vue`\\n- `SyncButton.vue`\\n- `actionButtonStyles.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/async-actions-table/async-actions-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

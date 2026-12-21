@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "anomaly-investigation-table-story-vue",
+  "title": "Anomaly Investigation Table story (Vue)",
+  "description": "Storybook story + autodocs page for anomaly-investigation-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/anomaly-investigation-table.stories.ts",
+      "content": "import Demo from './AnomalyInvestigationDemo.vue'\n\nexport default {\n  title: \"Tables/Anomaly Investigation Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Metrics against their expected ranges with spikes and drops flagged by severity, a range bar per row, two weeks of history with a band chart on expand, spike/drop filters and a review queue.\\n\\n### When to use it\\n\\nMetrics against expected ranges with spikes/drops by severity, range bar, history band chart on expand, review queue.\\n\\n### Features\\n\\n`expand` · `filter` · `review-queue` · `chart`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AnomalyInvestigationDemo.vue`\\n- `AnomalyTable.vue`\\n- `FinanceAnomalyDemo.vue`\\n- `HistoryChart.vue`\\n- `MetricDetails.vue`\\n- `RangeBar.vue`\\n- `anomalies.ts`\\n- `columns.ts`\\n- `data.ts`\\n- `finance.ts`\\n- `styles.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/anomaly-investigation-table/anomaly-investigation-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

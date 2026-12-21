@@ -3,6 +3,7 @@ import { CodeBlock } from '#/components/docs/code-block.tsx'
 import overrides from '../../../storybook.json'
 import published from '../../../public/r/stories/data-table-story.json'
 import publishedSvelte from '../../../public/r/stories/data-table-story-svelte.json'
+import publishedVue from '../../../public/r/stories/data-table-story-vue.json'
 import catalog from '../../../skills/shad-table/references/catalog.json'
 
 const REPO = 'https://github.com/coros-hq/shadcn-table-library'
@@ -24,6 +25,9 @@ export const sampleStory = published.files[0].content
 
 /** The same story in a Svelte project. */
 export const sampleSvelteStory = publishedSvelte.files[0].content
+
+/** The same story in a Vue project. */
+export const sampleVueStory = publishedVue.files[0].content
 
 const tree = `components/tables/data-table/
 ├── columns.tsx
@@ -109,6 +113,13 @@ export function StorybookPage() {
             >
               Jump to the Svelte section
             </a>
+            . Using Vue?{' '}
+            <a
+              href="#vue"
+              className="text-foreground underline underline-offset-4"
+            >
+              Jump to the Vue section
+            </a>
             .
           </p>
         </div>
@@ -121,7 +132,7 @@ export function StorybookPage() {
             code="npx shad-table add data-table"
           />
           <p className="text-muted-foreground">
-            Needs a shadcn or shadcn-svelte project (a{' '}
+            Needs a shadcn, shadcn-svelte or shadcn-vue project (a{' '}
             <code>components.json</code>). The CLI sees which one you have.
             Every docs page has this command: pick{' '}
             <span className="font-mono">CLI</span> in its install box.
@@ -197,6 +208,33 @@ export function StorybookPage() {
             filename="data-table.stories.ts"
             language="ts"
             code={sampleSvelteStory}
+          />
+        </div>
+
+        <div id="vue" className="scroll-mt-20 space-y-3">
+          <h2 className="group text-xl font-medium tracking-tight">
+            <a href="#vue" className="no-underline">
+              Vue
+              <span
+                aria-hidden
+                className="ml-2 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100"
+              >
+                #
+              </span>
+            </a>
+          </h2>
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            In a shadcn-vue project the CLI installs the Vue table with{' '}
+            <code>shadcn-vue</code> (TanStack Table v8), asks about Storybook,
+            and writes <code>data-table.stories.ts</code> next to the table. The
+            story renders the Vue demo, and Storybook reads the component&apos;s
+            props for its Controls and docs page. <code>storybook init</code>{' '}
+            runs Storybook&apos;s own Vue or Nuxt setup.
+          </p>
+          <CodeBlock
+            filename="data-table.stories.ts"
+            language="ts"
+            code={sampleVueStory}
           />
         </div>
 
@@ -283,6 +321,15 @@ export function StorybookPage() {
             filename="terminal"
             language="bash"
             code="npx shadcn-svelte@latest add https://www.shad-table.dev/r/stories/data-table-story-svelte.json"
+          />
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            In a Vue project, use shadcn-vue and the <code>-story-vue</code>{' '}
+            item:
+          </p>
+          <CodeBlock
+            filename="terminal"
+            language="bash"
+            code="npx shadcn-vue@latest add https://www.shad-table.dev/r/stories/data-table-story-vue.json"
           />
           <p className="max-w-2xl text-sm text-muted-foreground">
             {tablesWithoutStory.length} tables have no story because their demo

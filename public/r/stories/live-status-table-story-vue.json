@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "live-status-table-story-vue",
+  "title": "Live Status Indicators story (Vue)",
+  "description": "Storybook story + autodocs page for live-status-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/live-status-table.stories.ts",
+      "content": "import Demo from './LiveStatusTableDemo.vue'\n\nexport default {\n  title: \"Tables/Live Status Indicators\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"A service-health table whose status and latency columns update on their own on a timer, with a pulsing indicator for actively-monitored states and a Live/Paused toggle.\\n\\n### When to use it\\n\\nService health / monitoring: status and latency update on a timer, pulsing indicators, Live/Paused toggle.\\n\\n### Features\\n\\n`realtime` · `pause`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `LiveStatusTable.vue`\\n- `LiveStatusTableDemo.vue`\\n- `StatusIndicator.vue`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/live-status-table/live-status-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

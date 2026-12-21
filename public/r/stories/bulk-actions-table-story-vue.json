@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "bulk-actions-table-story-vue",
+  "title": "Table with Bulk Actions Bar story (Vue)",
+  "description": "Storybook story + autodocs page for bulk-actions-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/bulk-actions-table.stories.ts",
+      "content": "import Demo from './BulkActionsDemo.vue'\n\nexport default {\n  title: \"Tables/Table with Bulk Actions Bar\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Select rows and a floating toolbar appears to assign, change status or delete them with undo, or to select every row matching the filter across pages.\\n\\n### When to use it\\n\\nSelect rows and act on them together (assign, change status, delete with undo), including select-all-matching across pages.\\n\\n### Features\\n\\n`select` · `bulk-actions` · `undo`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `BulkActionsBar.vue`\\n- `BulkActionsDemo.vue`\\n- `BulkActionsTable.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `selection.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/bulk-actions-table/bulk-actions-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

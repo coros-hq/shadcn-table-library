@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "mobile-cards-table-story-vue",
+  "title": "Mobile Cards Table story (Vue)",
+  "description": "Storybook story + autodocs page for mobile-cards-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/mobile-cards-table.stories.ts",
+      "content": "import Demo from './MobileCardsTableDemo.vue'\n\nexport default {\n  title: \"Tables/Mobile Cards Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Transforms into stacked, labeled cards below a container-query breakpoint using pure CSS display overrides on the same markup — no separate mobile component, no JS media query, no viewport dependency.\\n\\n### When to use it\\n\\nTable must work on phones: becomes labelled stacked cards below a container-query breakpoint, pure CSS, same markup.\\n\\n### Features\\n\\n`responsive`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `DataTable.vue`\\n- `MobileCardsTableDemo.vue`\\n- `ViewportToggle.vue`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/mobile-cards-table/mobile-cards-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

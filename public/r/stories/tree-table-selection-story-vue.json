@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "tree-table-selection-story-vue",
+  "title": "Tree Table — Selection story (Vue)",
+  "description": "Storybook story + autodocs page for tree-table-selection. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/tree-table-selection.stories.ts",
+      "content": "import Demo from './TreeSelectDemo.vue'\n\nexport default {\n  title: \"Tables/Tree Table — Selection\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Tree table with cascading checkbox selection and indeterminate state for partially-selected branches.\\n\\n### When to use it\\n\\nHierarchical checkbox picking with cascading and indeterminate parents (folders, permissions groups, category pickers).\\n\\n### Features\\n\\n`expand` · `select`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `TreeSelectDataTable.vue`\\n- `TreeSelectDemo.vue`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/tree-table-selection/tree-table-selection.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "export-selected-table-story-vue",
+  "title": "Export Selected Rows story (Vue)",
+  "description": "Storybook story + autodocs page for export-selected-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/export-selected-table.stories.ts",
+      "content": "import Demo from './ExportSelectedDemo.vue'\n\nexport default {\n  title: \"Tables/Export Selected Rows\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Row checkboxes with selection that persists across pages, a page-level select-all plus a Select all shortcut, and CSV or Excel export of only the selected rows.\\n\\n### When to use it\\n\\nCheckbox selection that persists across pages, select-all, export only selected rows.\\n\\n### Features\\n\\n`select` · `export` · `paginate`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ExportSelectedDemo.vue`\\n- `ExportSelectedTable.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `export.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/export-selected-table/export-selected-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

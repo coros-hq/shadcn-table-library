@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "deployments-table-story-vue",
+  "title": "Deployments Table story (Vue)",
+  "description": "Storybook story + autodocs page for deployments-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/deployments-table.stories.ts",
+      "content": "import Demo from './DeploymentsDemo.vue'\n\nexport default {\n  title: \"Tables/Deployments Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Hosting-platform style deployment history with status and build time, branch and commit, search, and environment, status, branch, and date filters with faceted counts.\\n\\n### When to use it\\n\\nEvent/history list (deploys, builds, runs, orders) with status badges and faceted multi-filters showing counts.\\n\\n### Features\\n\\n`sort` · `search` · `faceted-filter` · `date-filter`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `DeploymentsDemo.vue`\\n- `DeploymentsTable.vue`\\n- `FacetedFilter.vue`\\n- `StatusIcon.vue`\\n- `columns.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/deployments-table/deployments-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

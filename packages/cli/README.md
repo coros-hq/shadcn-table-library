@@ -10,7 +10,7 @@ npx shad-table stories                     # add stories for installed tables th
 
 In a Svelte project (shadcn-svelte `components.json`, or `svelte` without `react` in `package.json`) `add` runs `shadcn-svelte add` with the `-svelte` items instead, picks v8 or v9 from `@tanstack/svelte-table`, and offers Storybook stories the same way as in React: `<table>.stories.ts` next to the table, with an autodocs page. `storybook init` runs Storybook's own Svelte/SvelteKit setup. The story renders the Svelte demo, and Storybook reads the component's props for Controls. If shadcn-svelte finds files that already exist and can't ask, pass `-o`.
 
-In a Vue project (shadcn-vue `components.json`, or `vue` without `react` or `svelte` in `package.json`) `add` runs `shadcn-vue add` with the `-vue` items. They use TanStack Table v8 (`--v9` installs the same v8 items), and there are no Storybook stories for them yet.
+In a Vue project (shadcn-vue `components.json`, or `vue` without `react` or `svelte` in `package.json`) `add` runs `shadcn-vue add` with the `-vue` items. They use TanStack Table v8 (`--v9` installs the same v8 items). Storybook stories work the same way as in React: `<table>.stories.ts` next to the table, rendering the Vue demo, with Controls read from the component's props. `storybook init` runs Storybook's own Vue or Nuxt setup.
 
 `add` runs `shadcn add` for you and picks the TanStack Table v8 or v9 build from your `package.json` (force one with `--v8` / `--v9`). Then it **asks** before it touches Storybook:
 

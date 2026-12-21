@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "tree-table-story-vue",
+  "title": "Tree Table story (Vue)",
+  "description": "Storybook story + autodocs page for tree-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/tree-table.stories.ts",
+      "content": "import Demo from './TreeTableDemo.vue'\n\nexport default {\n  title: \"Tables/Tree Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Hierarchical rows with expand/collapse, sorting, and search that keeps a matching row's ancestors visible.\\n\\n### When to use it\\n\\nParent/child records of arbitrary depth (org chart, categories, accounts) with expand/collapse and search that keeps ancestors visible.\\n\\n### Features\\n\\n`expand` · `sort` · `search`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `TreeDataTable.vue`\\n- `TreeTableDemo.vue`\\n- `columns.ts`\\n- `DetailPanelTable.vue`\\n- `DetailPanelTableDemo.vue`\\n- `ShipmentCard.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `ProductActions.vue`\\n- `VariantsTable.vue`\\n- `VariantsTableDemo.vue`\\n- `columns.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/tree-table/tree-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

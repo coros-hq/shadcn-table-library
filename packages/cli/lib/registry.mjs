@@ -9,8 +9,12 @@ export const baseName = (name) => name.replace(/(-v9)?(-svelte|-vue)?$/, '')
 export const tableUrl = (name, major, framework = 'react') =>
   `${REGISTRY_BASE}/r/${baseName(name)}${major === 9 ? '-v9' : ''}${framework === 'svelte' ? '-svelte' : framework === 'vue' ? '-vue' : ''}.json`
 
+/** React stories have no framework suffix. */
+const storySuffix = (framework) =>
+  framework === 'react' ? '-story' : `-story-${framework}`
+
 export const storyUrl = (name, framework = 'react') =>
-  `${REGISTRY_BASE}/r/stories/${baseName(name)}-story${framework === 'svelte' ? '-svelte' : ''}.json`
+  `${REGISTRY_BASE}/r/stories/${baseName(name)}${storySuffix(framework)}.json`
 
 /**
  * Names of tables that ship a story (some demos can't render outside the app,
@@ -22,7 +26,7 @@ export async function tablesWithStories(framework = 'react') {
     const res = await fetch(`${REGISTRY_BASE}/r/stories/registry.json`)
     if (!res.ok) return null
     const index = await res.json()
-    const suffix = framework === 'svelte' ? '-story-svelte' : '-story'
+    const suffix = storySuffix(framework)
     return new Set(
       index.items
         .filter((item) => item.name.endsWith(suffix))

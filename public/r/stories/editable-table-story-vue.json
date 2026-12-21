@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "editable-table-story-vue",
+  "title": "Editable Table story (Vue)",
+  "description": "Storybook story + autodocs page for editable-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/editable-table.stories.ts",
+      "content": "import Demo from './EditableTableDemo.vue'\n\nexport default {\n  title: \"Tables/Editable Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Inline cell editing with per-cell validation, optimistic updates against a simulated save, and single-step undo.\\n\\n### When to use it\\n\\nInline cell editing with per-cell validation, optimistic save and undo, without a data-fetching library.\\n\\n### Features\\n\\n`edit` · `validate` · `undo`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `EditableTable.vue`\\n- `EditableTableDemo.vue`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/editable-table/editable-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

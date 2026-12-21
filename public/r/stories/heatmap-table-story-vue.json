@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "heatmap-table-story-vue",
+  "title": "Heatmap Table story (Vue)",
+  "description": "Storybook story + autodocs page for heatmap-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/heatmap-table.stories.ts",
+      "content": "import Demo from './HeatmapTableDemo.vue'\n\nexport default {\n  title: \"Tables/Heatmap Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Matrix data with cell background intensity mapped to value, normalized globally across the whole table.\\n\\n### When to use it\\n\\nNumeric matrix where colour intensity shows magnitude (hour × weekday, region × product).\\n\\n### Features\\n\\n`color-scale`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `HeatmapTable.vue`\\n- `HeatmapTableDemo.vue`\\n- `data.ts`\\n- `heatmap.ts`\\n\\n### Dependencies\\n\\n`@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/heatmap-table/heatmap-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "logs-table-side-panel-story-vue",
+  "title": "Logs Table — Side Panel story (Vue)",
+  "description": "Storybook story + autodocs page for logs-table-side-panel. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/logs-table-side-panel.stories.ts",
+      "content": "import Demo from './LogsSidePanelDemo.vue'\n\nexport default {\n  title: \"Tables/Logs Table — Side Panel\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"The logs explorer with a details panel on the right: click or arrow through events while the table hides columns to make room.\\n\\n### When to use it\\n\\nLog explorer where the user inspects events one by one in a right-hand panel with keyboard stepping.\\n\\n### Features\\n\\n`search` · `faceted-filter` · `date-filter` · `side-panel` · `keyboard`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `DateRangeFilter.vue`\\n- `FacetedFilter.vue`\\n- `Highlight.vue`\\n- `LevelDot.vue`\\n- `LevelLabel.vue`\\n- `LoadOlderEvents.vue`\\n- `LogFields.vue`\\n- `LogPanel.vue`\\n- `LogsDemo.vue`\\n- `LogsSidePanelDemo.vue`\\n- `LogsSidePanelTable.vue`\\n- `LogsTable.vue`\\n- `LogsToolbar.vue`\\n- `NoResults.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `date-range.ts`\\n- `level-styles.ts`\\n- `toolbar.ts`\\n- `use-logs-table.ts`\\n\\n### Dependencies\\n\\n`@internationalized/date` · `@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/logs-table-side-panel/logs-table-side-panel.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

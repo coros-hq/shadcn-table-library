@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "reorderable-table-story-vue",
+  "title": "Reorderable Table story (Vue)",
+  "description": "Storybook story + autodocs page for reorderable-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/reorderable-table.stories.ts",
+      "content": "import Demo from './ReorderableTableDemo.vue'\n\nexport default {\n  title: \"Tables/Reorderable Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Drag rows to reorder them, built on @dnd-kit/sortable.\\n\\n### When to use it\\n\\nUsers set row order by drag (priorities, playlist, steps).\\n\\n### Features\\n\\n`reorder`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ReorderableTable.vue`\\n- `ReorderableTableDemo.vue`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3` · `vue-draggable-plus`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/reorderable-table/reorderable-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

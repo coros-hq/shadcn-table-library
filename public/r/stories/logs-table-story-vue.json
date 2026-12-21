@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "logs-table-story-vue",
+  "title": "Logs Table story (Vue)",
+  "description": "Storybook story + autodocs page for logs-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/logs-table.stories.ts",
+      "content": "import Demo from './LogsDemo.vue'\n\nexport default {\n  title: \"Tables/Logs Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Observability-style log explorer with a date range picker, multi-select level, service, and status filters with live counts, highlighted search, and rows that expand into the full event.\\n\\n### When to use it\\n\\nLog or audit-event explorer: date range, multi-select level/service/status with live counts, highlighted search, rows expand into the full event.\\n\\n### Features\\n\\n`search` · `faceted-filter` · `date-filter` · `expand` · `highlight`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `DateRangeFilter.vue`\\n- `FacetedFilter.vue`\\n- `Highlight.vue`\\n- `LevelDot.vue`\\n- `LevelLabel.vue`\\n- `LoadOlderEvents.vue`\\n- `LogFields.vue`\\n- `LogPanel.vue`\\n- `LogsDemo.vue`\\n- `LogsSidePanelDemo.vue`\\n- `LogsSidePanelTable.vue`\\n- `LogsTable.vue`\\n- `LogsToolbar.vue`\\n- `NoResults.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `date-range.ts`\\n- `level-styles.ts`\\n- `toolbar.ts`\\n- `use-logs-table.ts`\\n\\n### Dependencies\\n\\n`@internationalized/date` · `@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/logs-table/logs-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

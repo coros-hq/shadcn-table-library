@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "saved-views-table-story-vue",
+  "title": "Table with Saved Views story (Vue)",
+  "description": "Storybook story + autodocs page for saved-views-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/saved-views-table.stories.ts",
+      "content": "import Demo from './SavedViewsDemo.vue'\n\nexport default {\n  title: \"Tables/Table with Saved Views\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"View tabs that each store filters, sort, visible columns and density, with unsaved-change markers, reset, save, and Save as view persisted to localStorage.\\n\\n### When to use it\\n\\nPower users switch between named views (filters, sort, visible columns, density) as tabs, like Linear or Airtable views.\\n\\n### Features\\n\\n`sort` · `filter` · `column-visibility` · `density` · `persist`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `SaveAsViewButton.vue`\\n- `SavedViewsDemo.vue`\\n- `SavedViewsTable.vue`\\n- `ViewTabs.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `views.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/saved-views-table/saved-views-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

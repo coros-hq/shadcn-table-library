@@ -53,9 +53,9 @@ Usage
 
 Options
   --v8 / --v9        TanStack Table major (default: what package.json has, else v8)
-                     Svelte (shadcn-svelte) and Vue (shadcn-vue, v8 only, no stories)
+                     Svelte (shadcn-svelte) and Vue (shadcn-vue, v8 only)
                      projects are detected: their tables are installed instead
-  --stories          Add <table>.stories.tsx (.ts in Svelte) without asking
+  --stories          Add <table>.stories.tsx (.ts in Svelte and Vue) without asking
   --no-stories       Don't ask about Storybook
   -y, --yes          Skip prompts. Storybook is left alone unless --stories
   -o, --overwrite    Overwrite existing files
@@ -88,7 +88,8 @@ const installer = svelte
   : vue
     ? 'shadcn-vue@latest'
     : 'shadcn@latest'
-const storyFile = (name) => `${name}.stories.${svelte ? 'ts' : 'tsx'}`
+const storyFile = (name) =>
+  `${name}.stories.${projectFramework === 'react' ? 'tsx' : 'ts'}`
 const [command, ...args] = positionals
 
 function log(message) {
@@ -149,7 +150,7 @@ function shadcnAdd(urls) {
 
 /** Install story items for `names`; skips tables that don't ship a story. */
 async function addStories(names) {
-  const available = await tablesWithStories(svelte ? 'svelte' : 'react')
+  const available = await tablesWithStories(projectFramework)
   const installed = new Set(installedTables(cwd).names)
   const wanted = [...new Set(names.map(baseName))]
   const toAdd = []
@@ -170,7 +171,7 @@ async function addStories(names) {
   }
   if (toAdd.length === 0) return fixStorybookMain()
   log(`Adding Storybook stories: ${toAdd.join(', ')}`)
-  shadcnAdd(toAdd.map((name) => storyUrl(name, svelte ? 'svelte' : 'react')))
+  shadcnAdd(toAdd.map((name) => storyUrl(name, projectFramework)))
   checkPreviewCss()
   fixStorybookMain()
 }
@@ -274,20 +275,20 @@ function importCssInPreview() {
  * missing, a Svelte project gets the v8 port, which installs on its own.
  */
 async function tableUrls(names, major) {
-  const framework = svelte ? 'svelte' : vue ? 'vue' : 'react'
   if (vue && major === 9) {
     log('The Vue tables use TanStack Table v8: installing those.')
-    return names.map((name) => tableUrl(name, 8, framework))
+    return names.map((name) => tableUrl(name, 8, projectFramework))
   }
   if (!svelte || major !== 9) {
-    return names.map((name) => tableUrl(name, major, framework))
+    return names.map((name) => tableUrl(name, major, projectFramework))
   }
   const published = await publishedItems()
   return names.map((name) => {
     const v9 = `${baseName(name)}-v9-svelte`
-    if (!published || published.has(v9)) return tableUrl(name, 9, framework)
+    if (!published || published.has(v9))
+      return tableUrl(name, 9, projectFramework)
     log(`${baseName(name)} has no v9 Svelte port yet: installing the v8 port.`)
-    return tableUrl(name, 8, framework)
+    return tableUrl(name, 8, projectFramework)
   })
 }
 
@@ -303,9 +304,6 @@ async function add(names) {
   const major = opts.v9 ? 9 : opts.v8 ? 8 : (tableMajor(cwd) ?? 8)
   shadcnAdd(await tableUrls(names, major))
 
-  if (vue) {
-    return log('Storybook stories are not available for the Vue tables yet.')
-  }
   await offerStories(names)
 }
 
@@ -384,8 +382,6 @@ if (opts.help || !command) {
   console.log(HELP)
 } else if (command === 'add') {
   await add(args)
-} else if (vue && (command === 'stories' || command === 'storybook')) {
-  fail('Storybook stories are not available for the Vue tables yet.')
 } else if (command === 'stories') {
   await stories(args)
 } else if (command === 'storybook' && args[0] === 'init') {

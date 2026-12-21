@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "draft-rows-table-story-vue",
+  "title": "Table with Draft Rows story (Vue)",
+  "description": "Storybook story + autodocs page for draft-rows-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/draft-rows-table.stories.ts",
+      "content": "import Demo from './DraftRowsDemo.vue'\n\nexport default {\n  title: \"Tables/Table with Draft Rows\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Add several rows inline as drafts, validate them as you type with errors shown once a field is left, flag likely duplicates, then save or discard the whole batch.\\n\\n### When to use it\\n\\nQuick batch entry: add several new rows inline, validate as you type, flag duplicates, then save or discard the batch.\\n\\n### Features\\n\\n`create` · `validate` · `batch-save`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `DraftField.vue`\\n- `DraftRowsDemo.vue`\\n- `DraftRowsTable.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `drafts.ts`\\n- `types.ts`\\n\\n### Dependencies\\n\\n`@internationalized/date` · `@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/draft-rows-table/draft-rows-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

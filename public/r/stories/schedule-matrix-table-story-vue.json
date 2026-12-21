@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "schedule-matrix-table-story-vue",
+  "title": "Schedule Matrix Table story (Vue)",
+  "description": "Storybook story + autodocs page for schedule-matrix-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/schedule-matrix-table.stories.ts",
+      "content": "import Demo from './ScheduleMatrixDemo.vue'\n\nexport default {\n  title: \"Tables/Schedule Matrix Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Staff schedule with people as rows and days as columns: editable shift cells by click or keyboard, coverage per shift, rest-rule conflicts and hours against contract, with draft and publish.\\n\\n### When to use it\\n\\nPeople × days (or resources × slots) matrix with editable cells, coverage counts, rule conflicts, draft/publish.\\n\\n### Features\\n\\n`edit` · `keyboard` · `validate` · `batch-save`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ScheduleMatrixDemo.vue`\\n- `ScheduleTable.vue`\\n- `ShiftCell.vue`\\n- `ShiftChip.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `schedule.ts`\\n- `tone.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/schedule-matrix-table/schedule-matrix-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

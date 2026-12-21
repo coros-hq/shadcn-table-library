@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "crm-employees-table-story-vue",
+  "title": "CRM Employees Table story (Vue)",
+  "description": "Storybook story + autodocs page for crm-employees-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/crm-employees-table.stories.ts",
+      "content": "import Demo from './CrmEmployeesTableDemo.vue'\n\nexport default {\n  title: \"Tables/CRM Employees Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"A data-dense employee directory with stacked cells, status badges, performance bars, salary formatting, search, department and status filters, sorting, row selection and pagination.\\n\\n### When to use it\\n\\nData-dense directory of people or entities with stacked avatar cells, status badges, progress bars, currency, single-select filters and row selection.\\n\\n### Features\\n\\n`sort` · `search` · `filter` · `select` · `paginate`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `CrmEmployeesTableDemo.vue`\\n- `DataTable.vue`\\n- `ToolbarSelect.vue`\\n- `columns.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/crm-employees-table/crm-employees-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

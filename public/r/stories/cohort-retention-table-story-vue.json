@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "cohort-retention-table-story-vue",
+  "title": "Cohort Retention Table story (Vue)",
+  "description": "Storybook story + autodocs page for cohort-retention-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/cohort-retention-table.stories.ts",
+      "content": "import Demo from './CohortRetentionDemo.vue'\n\nexport default {\n  title: \"Tables/Cohort Retention Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Users grouped by signup month with retention for each month since: a one-hue heatmap, counts or percentages, a weighted average row, cohort highlighting, and months not reached yet kept distinct from real zeros.\\n\\n### When to use it\\n\\nRetention by signup cohort × months since: one-hue heatmap, counts/percent toggle, weighted average row.\\n\\n### Features\\n\\n`color-scale` · `toggle-units` · `highlight`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `CohortRetentionDemo.vue`\\n- `CohortTable.vue`\\n- `RetentionCell.vue`\\n- `cohorts.ts`\\n- `columns.ts`\\n- `data.ts`\\n- `styles.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/cohort-retention-table/cohort-retention-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "kpi-table-story-vue",
+  "title": "Summary / KPI Table story (Vue)",
+  "description": "Storybook story + autodocs page for kpi-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/kpi-table.stories.ts",
+      "content": "import Demo from './KpiTableDemo.vue'\n\nexport default {\n  title: \"Tables/Summary / KPI Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Compact metrics table with period-over-period change and a hand-rolled SVG sparkline per row.\\n\\n### When to use it\\n\\nCompact metric list with period-over-period change and a sparkline per row.\\n\\n### Features\\n\\n`sparkline` · `delta`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `KpiTable.vue`\\n- `KpiTableDemo.vue`\\n- `Sparkline.vue`\\n- `columns.ts`\\n- `kpi.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/kpi-table/kpi-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

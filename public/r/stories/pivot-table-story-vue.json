@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "pivot-table-story-vue",
+  "title": "Pivot Table story (Vue)",
+  "description": "Storybook story + autodocs page for pivot-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/pivot-table.stories.ts",
+      "content": "import Demo from './PivotTableDemo.vue'\n\nexport default {\n  title: \"Tables/Pivot Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Dashboard-style analytics: pick which dimension becomes rows, which becomes columns, and how to aggregate (sum, average, count).\\n\\n### When to use it\\n\\nAd-hoc analysis: user picks the row dimension, column dimension and aggregation (sum/avg/count).\\n\\n### Features\\n\\n`pivot` · `aggregate`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `PivotTable.vue`\\n- `PivotTableDemo.vue`\\n- `data.ts`\\n- `pivot.ts`\\n\\n### Dependencies\\n\\n`@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/pivot-table/pivot-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

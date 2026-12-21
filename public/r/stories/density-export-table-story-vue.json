@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "density-export-table-story-vue",
+  "title": "Density & Export story (Vue)",
+  "description": "Storybook story + autodocs page for density-export-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/density-export-table.stories.ts",
+      "content": "import Demo from './UtilityTableDemo.vue'\n\nexport default {\n  title: \"Tables/Density & Export\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Compact/comfortable/spacious density toggle, CSV/Excel export, and a print-optimized PDF view via window.print().\\n\\n### When to use it\\n\\nDensity toggle plus one-click CSV/Excel export and print-to-PDF of the current view.\\n\\n### Features\\n\\n`density` · `export` · `print`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `UtilityTable.vue`\\n- `UtilityTableDemo.vue`\\n- `columns.ts`\\n- `export.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/density-export-table/density-export-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

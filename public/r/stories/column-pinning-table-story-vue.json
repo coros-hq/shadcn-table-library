@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "column-pinning-table-story-vue",
+  "title": "Column Pinning Table story (Vue)",
+  "description": "Storybook story + autodocs page for column-pinning-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/column-pinning-table.stories.ts",
+      "content": "import Demo from './ColumnPinningTableDemo.vue'\n\nexport default {\n  title: \"Tables/Column Pinning Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Excel/AG Grid-style column pinning — freeze columns to the left or right edge from a hover control in the header while the rest of the table scrolls underneath.\\n\\n### When to use it\\n\\nWide tables where key columns stay frozen left/right while the rest scrolls horizontally.\\n\\n### Features\\n\\n`column-pin` · `horizontal-scroll`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ColumnPinningTableDemo.vue`\\n- `DataTable.vue`\\n- `PinControls.vue`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/column-pinning-table/column-pinning-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

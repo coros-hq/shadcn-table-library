@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "tree-table-reorder-story-vue",
+  "title": "Tree Table — Reorder story (Vue)",
+  "description": "Storybook story + autodocs page for tree-table-reorder. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/tree-table-reorder.stories.ts",
+      "content": "import Demo from './TreeReorderDemo.vue'\n\nexport default {\n  title: \"Tables/Tree Table — Reorder\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Drag-handle row reordering scoped to siblings within the same parent, built on @dnd-kit/sortable.\\n\\n### When to use it\\n\\nUsers reorder items within their own parent (menu builder, outline, nested priorities).\\n\\n### Features\\n\\n`expand` · `reorder`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `TreeReorderDataTable.vue`\\n- `TreeReorderDemo.vue`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3` · `vue-draggable-plus`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/tree-table-reorder/tree-table-reorder.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

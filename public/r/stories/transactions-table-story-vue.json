@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "transactions-table-story-vue",
+  "title": "Bank Transactions Table story (Vue)",
+  "description": "Storybook story + autodocs page for transactions-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/transactions-table.stories.ts",
+      "content": "import Demo from './TransactionsDemo.vue'\n\nexport default {\n  title: \"Tables/Bank Transactions Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"A bank statement: transactions grouped by day with debit and credit columns, a running balance computed before filtering, and pending transactions kept out of the balance until they clear.\\n\\n### When to use it\\n\\nBank statement / ledger: grouped by day, debit and credit columns, running balance computed before filtering, pending excluded.\\n\\n### Features\\n\\n`group` · `search` · `filter`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `TransactionsDemo.vue`\\n- `TransactionsTable.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `ledger.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/transactions-table/transactions-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

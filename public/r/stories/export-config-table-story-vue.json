@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "export-config-table-story-vue",
+  "title": "Export Configuration story (Vue)",
+  "description": "Storybook story + autodocs page for export-config-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/export-config-table.stories.ts",
+      "content": "import Demo from './ExportConfigDemo.vue'\n\nexport default {\n  title: \"Tables/Export Configuration\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Export button opens a dialog to filter by status, region, and date, pick columns and CSV or Excel, with a live count of matching rows before download.\\n\\n### When to use it\\n\\nExport dialog: filter by status/region/date, pick columns and CSV or Excel, live count before download.\\n\\n### Features\\n\\n`export` · `dialog`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `CheckboxGroup.vue`\\n- `ExportConfigDemo.vue`\\n- `ExportConfigTable.vue`\\n- `ExportDialog.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `export-config.ts`\\n- `export.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/export-config-table/export-config-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

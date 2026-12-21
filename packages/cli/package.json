@@ -1,6 +1,6 @@
 {
   "name": "shad-table",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Add shad-table.dev tables to your app, with a Storybook story for each one when you use Storybook.",
   "type": "module",
   "bin": {

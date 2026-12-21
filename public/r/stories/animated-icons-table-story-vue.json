@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "animated-icons-table-story-vue",
+  "title": "Animated Icons Table story (Vue)",
+  "description": "Storybook story + autodocs page for animated-icons-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/animated-icons-table.stories.ts",
+      "content": "import Demo from './AnimatedIconsTableDemo.vue'\n\nexport default {\n  title: \"Tables/Animated Icons Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Row actions built with Iconimate animated icons (favorite, notify, archive, delete) that animate on hover, focus, and click instead of static glyphs.\\n\\n### When to use it\\n\\nPolished row actions (favorite, notify, archive, delete) with animated icons.\\n\\n### Features\\n\\n`row-actions` · `animation`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `AnimatedIconsTable.vue`\\n- `AnimatedIconsTableDemo.vue`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/animated-icons-table/animated-icons-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

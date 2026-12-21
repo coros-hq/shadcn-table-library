@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "crm-employees-multi-select-table-story-vue",
+  "title": "CRM Employees Table (Multi-select Filters) story (Vue)",
+  "description": "Storybook story + autodocs page for crm-employees-multi-select-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/crm-employees-multi-select-table.stories.ts",
+      "content": "import Demo from './CrmEmployeesMultiTableDemo.vue'\n\nexport default {\n  title: \"Tables/CRM Employees Table (Multi-select Filters)\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"The CRM employees table with multi-select department and status filters, live option counts from the faceted model, a reset button, density toggle, search, sorting and pagination.\\n\\n### When to use it\\n\\nSame dense directory with multi-select faceted filters, live option counts, reset and density toggle.\\n\\n### Features\\n\\n`sort` · `search` · `faceted-filter` · `density` · `paginate`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ColumnMultiSelect.vue`\\n- `CrmEmployeesMultiTableDemo.vue`\\n- `DataTable.vue`\\n- `MultiSelectFilter.vue`\\n- `columns.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/crm-employees-multi-select-table/crm-employees-multi-select-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

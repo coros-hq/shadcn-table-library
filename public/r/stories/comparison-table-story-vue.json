@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "comparison-table-story-vue",
+  "title": "Comparison Table story (Vue)",
+  "description": "Storybook story + autodocs page for comparison-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/comparison-table.stories.ts",
+      "content": "import Demo from './ComparisonTableDemo.vue'\n\nexport default {\n  title: \"Tables/Comparison Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Pricing plans as columns in an ordinary bordered table, with dynamically generated columns and the recommended plan tinted.\\n\\n### When to use it\\n\\nEntities as columns, features as rows (pricing plans, product comparison) with a highlighted recommended column.\\n\\n### Features\\n\\n`dynamic-columns`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ComparisonTable.vue`\\n- `ComparisonTableDemo.vue`\\n- `comparison.ts`\\n- `data.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/comparison-table/comparison-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

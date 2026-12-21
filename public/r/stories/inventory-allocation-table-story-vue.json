@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "inventory-allocation-table-story-vue",
+  "title": "Inventory Allocation Table story (Vue)",
+  "description": "Storybook story + autodocs page for inventory-allocation-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/inventory-allocation-table.stories.ts",
+      "content": "import Demo from './InventoryAllocationDemo.vue'\n\nexport default {\n  title: \"Tables/Inventory Allocation Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Editable inventory grid with expandable batch allocation and live formula columns — reorder point, days of cover, and suggested PO recalculate on every edit, with FEFO auto-allocation.\\n\\n### When to use it\\n\\nEditable operational grid with derived formula columns that recalc on every edit and expandable sub-allocations (stock, budgets, capacity).\\n\\n### Features\\n\\n`edit` · `expand` · `formula`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `BatchDetail.vue`\\n- `EditableNumberCell.vue`\\n- `InventoryAllocationDemo.vue`\\n- `InventoryTable.vue`\\n- `columns.ts`\\n- `formulas.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/inventory-allocation-table/inventory-allocation-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

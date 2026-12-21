@@ -83,10 +83,10 @@ export function globalCss(cwd) {
 }
 
 /**
- * Resolve the shadcn `components` alias (e.g. "@/components") to a folder,
- * using tsconfig/jsconfig paths, with common layouts as a fallback.
+ * Where components may live: the shadcn `components` alias (e.g.
+ * "@/components") resolved through tsconfig/jsconfig paths, then common layouts.
  */
-export function componentsDir(cwd) {
+function componentCandidates(cwd) {
   const alias = componentsJson(cwd)?.aliases?.components
   const candidates = []
   if (alias) {
@@ -109,13 +109,27 @@ export function componentsDir(cwd) {
   // SvelteKit: `$lib` (or a `#lib` import alias) is src/lib
   const lib = alias?.match(/^[$#]lib(\/.*)?$/)
   if (lib) candidates.push(join(cwd, 'src/lib', lib[1] ?? ''))
-  candidates.push(join(cwd, 'src/components'), join(cwd, 'components'))
-  return candidates.find((dir) => existsSync(dir)) ?? null
+  // app/components: Nuxt 4 and React Router
+  candidates.push(
+    join(cwd, 'src/components'),
+    join(cwd, 'app/components'),
+    join(cwd, 'components'),
+  )
+  return candidates
+}
+
+export function componentsDir(cwd) {
+  return componentCandidates(cwd).find((dir) => existsSync(dir)) ?? null
 }
 
 /** Folder names under <components>/tables, i.e. tables already installed. */
 export function installedTables(cwd) {
-  const dir = componentsDir(cwd)
+  // Not always inside componentsDir: in Nuxt 4, shadcn-vue writes tables to
+  // components/tables and its own primitives to app/components.
+  const withTables = componentCandidates(cwd).find((dir) =>
+    existsSync(join(dir, 'tables')),
+  )
+  const dir = withTables ?? componentsDir(cwd)
   const tables = dir && join(dir, 'tables')
   if (!tables || !existsSync(tables)) return { dir: tables, names: [] }
   const names = readdirSync(tables).filter((name) =>

@@ -36,8 +36,9 @@
     "check": "prettier --check .",
     "storybook": "npm run stories:local && storybook dev -p 6006",
     "build-storybook": "npm run stories:local && storybook build",
-    "stories:build": "node scripts/build-stories.mjs && npx shadcn@latest build registry-stories.json -o public/r/stories && npm run stories:svelte",
+    "stories:build": "node scripts/build-stories.mjs && npx shadcn@latest build registry-stories.json -o public/r/stories && npm run stories:svelte && npm run stories:vue",
     "stories:svelte": "node scripts/build-stories-svelte.mjs && npx shadcn-svelte@latest registry build registry-stories-svelte.json -o registry-stories-svelte/dist && node scripts/build-stories-svelte.mjs publish",
+    "stories:vue": "node scripts/build-stories-vue.mjs && npx shadcn-vue@latest build registry-stories-vue.json -o registry-stories-vue/dist && node scripts/build-stories-vue.mjs publish",
     "stories:local": "node scripts/build-stories.mjs --local",
     "test:stories": "npm run stories:local && vitest run --project storybook",
     "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"

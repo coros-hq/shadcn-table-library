@@ -1094,6 +1094,720 @@
       "description": "Storybook story + autodocs page for mobile-cards-table. Works with the v8 and v9 Svelte install.",
       "registryDependencies": [],
       "relativeUrl": "mobile-cards-table-story-svelte.json"
+    },
+    {
+      "name": "data-table-story-vue",
+      "type": "registry:block",
+      "title": "Data Table story (Vue)",
+      "description": "Storybook story + autodocs page for data-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/data-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/data-table/data-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "deployments-table-story-vue",
+      "type": "registry:block",
+      "title": "Deployments Table story (Vue)",
+      "description": "Storybook story + autodocs page for deployments-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/deployments-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/deployments-table/deployments-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "logs-table-story-vue",
+      "type": "registry:block",
+      "title": "Logs Table story (Vue)",
+      "description": "Storybook story + autodocs page for logs-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/logs-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table/logs-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "logs-table-side-panel-story-vue",
+      "type": "registry:block",
+      "title": "Logs Table — Side Panel story (Vue)",
+      "description": "Storybook story + autodocs page for logs-table-side-panel. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/logs-table-side-panel.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/logs-table-side-panel/logs-table-side-panel.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-story-vue",
+      "type": "registry:block",
+      "title": "Tree Table story (Vue)",
+      "description": "Storybook story + autodocs page for tree-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/tree-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table/tree-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-variants-story-vue",
+      "type": "registry:block",
+      "title": "Tree Table — Product Variants story (Vue)",
+      "description": "Storybook story + autodocs page for tree-table-variants. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/tree-table-variants.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-variants/tree-table-variants.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-detail-card-story-vue",
+      "type": "registry:block",
+      "title": "Tree Table — Detail Card story (Vue)",
+      "description": "Storybook story + autodocs page for tree-table-detail-card. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/tree-table-detail-card.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-detail-card/tree-table-detail-card.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-selection-story-vue",
+      "type": "registry:block",
+      "title": "Tree Table — Selection story (Vue)",
+      "description": "Storybook story + autodocs page for tree-table-selection. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/tree-table-selection.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-selection/tree-table-selection.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "tree-table-reorder-story-vue",
+      "type": "registry:block",
+      "title": "Tree Table — Reorder story (Vue)",
+      "description": "Storybook story + autodocs page for tree-table-reorder. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/tree-table-reorder.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/tree-table-reorder/tree-table-reorder.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "reorderable-table-story-vue",
+      "type": "registry:block",
+      "title": "Reorderable Table story (Vue)",
+      "description": "Storybook story + autodocs page for reorderable-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/reorderable-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/reorderable-table/reorderable-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "resizable-reorderable-columns-table-story-vue",
+      "type": "registry:block",
+      "title": "Resizable / Reorderable Columns story (Vue)",
+      "description": "Storybook story + autodocs page for resizable-reorderable-columns-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/resizable-reorderable-columns-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/resizable-reorderable-columns-table/resizable-reorderable-columns-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "column-pinning-table-story-vue",
+      "type": "registry:block",
+      "title": "Column Pinning Table story (Vue)",
+      "description": "Storybook story + autodocs page for column-pinning-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/column-pinning-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/column-pinning-table/column-pinning-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "grouped-table-story-vue",
+      "type": "registry:block",
+      "title": "Grouped Table story (Vue)",
+      "description": "Storybook story + autodocs page for grouped-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/grouped-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/grouped-table/grouped-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "pivot-table-story-vue",
+      "type": "registry:block",
+      "title": "Pivot Table story (Vue)",
+      "description": "Storybook story + autodocs page for pivot-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/pivot-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/pivot-table/pivot-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "master-detail-table-story-vue",
+      "type": "registry:block",
+      "title": "Master-Detail Table story (Vue)",
+      "description": "Storybook story + autodocs page for master-detail-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/master-detail-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/master-detail-table/master-detail-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "editable-table-story-vue",
+      "type": "registry:block",
+      "title": "Editable Table story (Vue)",
+      "description": "Storybook story + autodocs page for editable-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/editable-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/editable-table/editable-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "animated-icons-table-story-vue",
+      "type": "registry:block",
+      "title": "Animated Icons Table story (Vue)",
+      "description": "Storybook story + autodocs page for animated-icons-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/animated-icons-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/animated-icons-table/animated-icons-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "async-actions-table-story-vue",
+      "type": "registry:block",
+      "title": "Async Row Actions story (Vue)",
+      "description": "Storybook story + autodocs page for async-actions-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/async-actions-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/async-actions-table/async-actions-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "infinite-scroll-table-story-vue",
+      "type": "registry:block",
+      "title": "Infinite Scroll Table story (Vue)",
+      "description": "Storybook story + autodocs page for infinite-scroll-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/infinite-scroll-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/infinite-scroll-table/infinite-scroll-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet-table-story-vue",
+      "type": "registry:block",
+      "title": "Excel-like Table story (Vue)",
+      "description": "Storybook story + autodocs page for spreadsheet-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/spreadsheet-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/spreadsheet-table/spreadsheet-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "live-status-table-story-vue",
+      "type": "registry:block",
+      "title": "Live Status Indicators story (Vue)",
+      "description": "Storybook story + autodocs page for live-status-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/live-status-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/live-status-table/live-status-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "kpi-table-story-vue",
+      "type": "registry:block",
+      "title": "Summary / KPI Table story (Vue)",
+      "description": "Storybook story + autodocs page for kpi-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/kpi-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/kpi-table/kpi-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "comparison-table-story-vue",
+      "type": "registry:block",
+      "title": "Comparison Table story (Vue)",
+      "description": "Storybook story + autodocs page for comparison-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/comparison-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/comparison-table/comparison-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "heatmap-table-story-vue",
+      "type": "registry:block",
+      "title": "Heatmap Table story (Vue)",
+      "description": "Storybook story + autodocs page for heatmap-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/heatmap-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/heatmap-table/heatmap-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "conditional-formatting-table-story-vue",
+      "type": "registry:block",
+      "title": "Conditional Formatting Table story (Vue)",
+      "description": "Storybook story + autodocs page for conditional-formatting-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/conditional-formatting-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/conditional-formatting-table/conditional-formatting-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "production-dashboard-table-story-vue",
+      "type": "registry:block",
+      "title": "Production Dashboard Table story (Vue)",
+      "description": "Storybook story + autodocs page for production-dashboard-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/production-dashboard-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/production-dashboard-table/production-dashboard-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "crm-employees-table-story-vue",
+      "type": "registry:block",
+      "title": "CRM Employees Table story (Vue)",
+      "description": "Storybook story + autodocs page for crm-employees-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/crm-employees-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-table/crm-employees-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "crm-employees-multi-select-table-story-vue",
+      "type": "registry:block",
+      "title": "CRM Employees Table (Multi-select Filters) story (Vue)",
+      "description": "Storybook story + autodocs page for crm-employees-multi-select-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/crm-employees-multi-select-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/crm-employees-multi-select-table/crm-employees-multi-select-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "loading-state-table-story-vue",
+      "type": "registry:block",
+      "title": "Loading State Table story (Vue)",
+      "description": "Storybook story + autodocs page for loading-state-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/loading-state-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/loading-state-table/loading-state-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "empty-state-table-story-vue",
+      "type": "registry:block",
+      "title": "Empty State Table story (Vue)",
+      "description": "Storybook story + autodocs page for empty-state-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/empty-state-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/empty-state-table/empty-state-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "error-state-table-story-vue",
+      "type": "registry:block",
+      "title": "Error State Table story (Vue)",
+      "description": "Storybook story + autodocs page for error-state-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/error-state-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/error-state-table/error-state-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "inventory-allocation-table-story-vue",
+      "type": "registry:block",
+      "title": "Inventory Allocation Table story (Vue)",
+      "description": "Storybook story + autodocs page for inventory-allocation-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/inventory-allocation-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/inventory-allocation-table/inventory-allocation-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "permissions-matrix-table-story-vue",
+      "type": "registry:block",
+      "title": "Permissions Matrix Table story (Vue)",
+      "description": "Storybook story + autodocs page for permissions-matrix-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/permissions-matrix-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/permissions-matrix-table/permissions-matrix-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "csv-import-table-story-vue",
+      "type": "registry:block",
+      "title": "CSV Import Review Table story (Vue)",
+      "description": "Storybook story + autodocs page for csv-import-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/csv-import-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/csv-import-table/csv-import-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "change-review-table-story-vue",
+      "type": "registry:block",
+      "title": "Diff / Change Review Table story (Vue)",
+      "description": "Storybook story + autodocs page for change-review-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/change-review-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/change-review-table/change-review-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "job-queue-table-story-vue",
+      "type": "registry:block",
+      "title": "Job Queue Table story (Vue)",
+      "description": "Storybook story + autodocs page for job-queue-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/job-queue-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/job-queue-table/job-queue-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "schedule-matrix-table-story-vue",
+      "type": "registry:block",
+      "title": "Schedule Matrix Table story (Vue)",
+      "description": "Storybook story + autodocs page for schedule-matrix-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/schedule-matrix-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/schedule-matrix-table/schedule-matrix-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "draft-rows-table-story-vue",
+      "type": "registry:block",
+      "title": "Table with Draft Rows story (Vue)",
+      "description": "Storybook story + autodocs page for draft-rows-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/draft-rows-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/draft-rows-table/draft-rows-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "file-browser-table-story-vue",
+      "type": "registry:block",
+      "title": "File Browser Table story (Vue)",
+      "description": "Storybook story + autodocs page for file-browser-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/file-browser-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/file-browser-table/file-browser-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "split-detail-table-story-vue",
+      "type": "registry:block",
+      "title": "Table with Split Detail Panel story (Vue)",
+      "description": "Storybook story + autodocs page for split-detail-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/split-detail-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/split-detail-table/split-detail-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "saved-views-table-story-vue",
+      "type": "registry:block",
+      "title": "Table with Saved Views story (Vue)",
+      "description": "Storybook story + autodocs page for saved-views-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/saved-views-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/saved-views-table/saved-views-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "query-mutations-table-story-vue",
+      "type": "registry:block",
+      "title": "Table with TanStack Query Mutations story (Vue)",
+      "description": "Storybook story + autodocs page for query-mutations-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/query-mutations-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/query-mutations-table/query-mutations-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "bulk-actions-table-story-vue",
+      "type": "registry:block",
+      "title": "Table with Bulk Actions Bar story (Vue)",
+      "description": "Storybook story + autodocs page for bulk-actions-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/bulk-actions-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/bulk-actions-table/bulk-actions-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "transactions-table-story-vue",
+      "type": "registry:block",
+      "title": "Bank Transactions Table story (Vue)",
+      "description": "Storybook story + autodocs page for transactions-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/transactions-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/transactions-table/transactions-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "cohort-retention-table-story-vue",
+      "type": "registry:block",
+      "title": "Cohort Retention Table story (Vue)",
+      "description": "Storybook story + autodocs page for cohort-retention-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/cohort-retention-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/cohort-retention-table/cohort-retention-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "anomaly-investigation-table-story-vue",
+      "type": "registry:block",
+      "title": "Anomaly Investigation Table story (Vue)",
+      "description": "Storybook story + autodocs page for anomaly-investigation-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/anomaly-investigation-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-table/anomaly-investigation-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "anomaly-investigation-finance-table-story-vue",
+      "type": "registry:block",
+      "title": "Anomaly Investigation Table (Finance) story (Vue)",
+      "description": "Storybook story + autodocs page for anomaly-investigation-finance-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/anomaly-investigation-finance-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/anomaly-investigation-finance-table/anomaly-investigation-finance-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "density-export-table-story-vue",
+      "type": "registry:block",
+      "title": "Density & Export story (Vue)",
+      "description": "Storybook story + autodocs page for density-export-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/density-export-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/density-export-table/density-export-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "export-config-table-story-vue",
+      "type": "registry:block",
+      "title": "Export Configuration story (Vue)",
+      "description": "Storybook story + autodocs page for export-config-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/export-config-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/export-config-table/export-config-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "export-selected-table-story-vue",
+      "type": "registry:block",
+      "title": "Export Selected Rows story (Vue)",
+      "description": "Storybook story + autodocs page for export-selected-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/export-selected-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/export-selected-table/export-selected-table.stories.ts"
+        }
+      ]
+    },
+    {
+      "name": "mobile-cards-table-story-vue",
+      "type": "registry:block",
+      "title": "Mobile Cards Table story (Vue)",
+      "description": "Storybook story + autodocs page for mobile-cards-table. For the Vue install (TanStack Table v8).",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry-stories-vue/mobile-cards-table.stories.ts",
+          "type": "registry:component",
+          "target": "components/tables/mobile-cards-table/mobile-cards-table.stories.ts"
+        }
+      ]
     }
   ]
 }

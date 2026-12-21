@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "permissions-matrix-table-story-vue",
+  "title": "Permissions Matrix Table story (Vue)",
+  "description": "Storybook story + autodocs page for permissions-matrix-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/permissions-matrix-table.stories.ts",
+      "content": "import Demo from './PermissionsMatrixDemo.vue'\n\nexport default {\n  title: \"Tables/Permissions Matrix Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Roles and access management grid: resources as rows, actions as columns, with inherited, required and unavailable checkbox states, tri-state group and column toggles, and unsaved-change tracking.\\n\\n### When to use it\\n\\nRoles/access grid: resources as rows, actions as columns, inherited/required/unavailable checkbox states, tri-state group toggles, unsaved changes.\\n\\n### Features\\n\\n`select` · `group` · `batch-save`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `PermissionCheckbox.vue`\\n- `PermissionsMatrixDemo.vue`\\n- `PermissionsTable.vue`\\n- `SummaryCheckbox.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `permissions.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/permissions-matrix-table/permissions-matrix-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

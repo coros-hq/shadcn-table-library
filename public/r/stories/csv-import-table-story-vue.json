@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "csv-import-table-story-vue",
+  "title": "CSV Import Review Table story (Vue)",
+  "description": "Storybook story + autodocs page for csv-import-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/csv-import-table.stories.ts",
+      "content": "import Demo from './CsvImportDemo.vue'\n\nexport default {\n  title: \"Tables/CSV Import Review Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Review a CSV before importing: map its columns to fields in the table header, highlight invalid cells, flag duplicate emails, fix rows inline or skip them, and import only the rows that are ready.\\n\\n### When to use it\\n\\nImport a CSV: map columns to fields in the header, highlight invalid cells, flag duplicates, fix or skip rows, import only valid rows.\\n\\n### Features\\n\\n`column-mapping` · `validate` · `edit` · `select`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `CsvImportDemo.vue`\\n- `MappingSelect.vue`\\n- `ReviewCell.vue`\\n- `ReviewTable.vue`\\n- `columns.ts`\\n- `csv.ts`\\n- `review.ts`\\n- `sample.ts`\\n- `schema.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/csv-import-table/csv-import-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "resizable-reorderable-columns-table-story-vue",
+  "title": "Resizable / Reorderable Columns story (Vue)",
+  "description": "Storybook story + autodocs page for resizable-reorderable-columns-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/resizable-reorderable-columns-table.stories.ts",
+      "content": "import Demo from './ResizableTableDemo.vue'\n\nexport default {\n  title: \"Tables/Resizable / Reorderable Columns\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Drag a header's grip to reorder columns, drag its edge to resize, with the resulting layout persisted to localStorage.\\n\\n### When to use it\\n\\nUsers customize column width and order, persisted to localStorage.\\n\\n### Features\\n\\n`column-resize` · `column-reorder` · `persist`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `ResizableTable.vue`\\n- `ResizableTableDemo.vue`\\n- `columns.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-table@^8.21.3` · `vue-draggable-plus`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/resizable-reorderable-columns-table/resizable-reorderable-columns-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

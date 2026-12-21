@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "query-mutations-table-story-vue",
+  "title": "Table with TanStack Query Mutations story (Vue)",
+  "description": "Storybook story + autodocs page for query-mutations-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/query-mutations-table.stories.ts",
+      "content": "import Demo from './QueryMutationsDemo.vue'\n\nexport default {\n  title: \"Tables/Table with TanStack Query Mutations\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"Inline edits saved with TanStack Query: optimistic updates, per-row Saving… and error states, rollback with retry on failure, and cache invalidation once saves settle.\\n\\n### When to use it\\n\\nInline edits persisted to an API via TanStack Query: optimistic update, per-row saving/error, rollback and retry, cache invalidation.\\n\\n### Features\\n\\n`edit` · `optimistic` · `retry`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `EditableText.vue`\\n- `ProjectsTable.vue`\\n- `QueryMutationsDemo.vue`\\n- `SaveStatus.vue`\\n- `StatusSelect.vue`\\n- `api.ts`\\n- `columns.ts`\\n- `data.ts`\\n- `use-projects.ts`\\n\\n### Dependencies\\n\\n`@lucide/vue` · `@tanstack/vue-query@^5.0.0` · `@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/query-mutations-table/query-mutations-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}

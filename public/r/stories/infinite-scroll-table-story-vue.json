@@ -1,0 +1,16 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "infinite-scroll-table-story-vue",
+  "title": "Infinite Scroll Table story (Vue)",
+  "description": "Storybook story + autodocs page for infinite-scroll-table. For the Vue install (TanStack Table v8).",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry-stories-vue/infinite-scroll-table.stories.ts",
+      "content": "import Demo from './InfiniteScrollDemo.vue'\n\nexport default {\n  title: \"Tables/Infinite Scroll Table\",\n  component: Demo,\n  tags: ['autodocs'],\n  parameters: {\n    layout: 'padded',\n    docs: {\n      description: {\n        component: \"A table that loads the next page as you scroll: an IntersectionObserver sentinel, a reusable cursor-based useInfiniteRows hook, skeleton loading rows, inline retry on errors, and a sticky header.\\n\\n### When to use it\\n\\nLong feeds loaded page by page as the user scrolls: cursor-based hook, skeleton rows, inline retry, sticky header.\\n\\n### Features\\n\\n`infinite-scroll` · `retry`\\n\\n<details>\\n<summary>Files and dependencies</summary>\\n\\n\\n### Files\\n\\n- `InfiniteScrollDemo.vue`\\n- `InfiniteScrollTable.vue`\\n- `columns.ts`\\n- `data.ts`\\n- `use-infinite-rows.ts`\\n\\n### Dependencies\\n\\n`@tanstack/vue-table@^8.21.3`\\n\\n</details>\",\n      },\n    },\n  },\n}\n\nexport const Default = {}\n",
+      "type": "registry:component",
+      "target": "components/tables/infinite-scroll-table/infinite-scroll-table.stories.ts"
+    }
+  ],
+  "type": "registry:block"
+}
