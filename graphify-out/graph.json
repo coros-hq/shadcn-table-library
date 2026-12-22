@@ -63322,7 +63322,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_bulk_actions_bulk_actions_table_page",
-      "community": 117,
+      "community": 669,
       "norm_label": "bulk-actions-table-page.tsx"
     },
     {
@@ -63332,7 +63332,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "src_components_bulk_actions_bulk_actions_table_page_files",
-      "community": 117,
+      "community": 669,
       "norm_label": "files"
     },
     {
@@ -63342,7 +63342,7 @@
       "source_location": "L40",
       "_origin": "ast",
       "id": "src_components_bulk_actions_bulk_actions_table_page_vuefiles",
-      "community": 117,
+      "community": 669,
       "norm_label": "vuefiles"
     },
     {
@@ -63352,7 +63352,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "src_components_bulk_actions_bulk_actions_table_page_vuedeps",
-      "community": 117,
+      "community": 669,
       "norm_label": "vuedeps"
     },
     {
@@ -63362,7 +63362,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_components_bulk_actions_bulk_actions_table_page_sveltefiles",
-      "community": 117,
+      "community": 669,
       "norm_label": "sveltefiles"
     },
     {
@@ -63372,7 +63372,7 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "src_components_bulk_actions_bulk_actions_table_page_sveltedeps",
-      "community": 117,
+      "community": 669,
       "norm_label": "sveltedeps"
     },
     {
@@ -63382,7 +63382,7 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "src_components_bulk_actions_bulk_actions_table_page_steps",
-      "community": 117,
+      "community": 669,
       "norm_label": "steps"
     },
     {
@@ -63392,7 +63392,7 @@
       "source_location": "L182",
       "_origin": "ast",
       "id": "src_components_bulk_actions_bulk_actions_table_page_bulkactionstablepage",
-      "community": 117,
+      "community": 669,
       "norm_label": "bulkactionstablepage()"
     },
     {
@@ -79692,7 +79692,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_columns",
-      "community": 3,
+      "community": 507,
       "norm_label": "columns.tsx"
     },
     {
@@ -79702,7 +79702,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_columns_user",
-      "community": 3,
+      "community": 507,
       "norm_label": "user"
     },
     {
@@ -79712,7 +79712,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_columns_statusstyle",
-      "community": 3,
+      "community": 507,
       "norm_label": "statusstyle"
     },
     {
@@ -79722,7 +79722,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_columns_statuspill",
-      "community": 3,
+      "community": 507,
       "norm_label": "statuspill()"
     },
     {
@@ -79732,7 +79732,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_columns_columns",
-      "community": 3,
+      "community": 507,
       "norm_label": "columns"
     },
     {
@@ -79742,7 +79742,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_data_table",
-      "community": 3,
+      "community": 507,
       "norm_label": "data-table.tsx"
     },
     {
@@ -79752,7 +79752,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_data_table_datatableprops",
-      "community": 3,
+      "community": 507,
       "norm_label": "datatableprops"
     },
     {
@@ -79762,7 +79762,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_data_table_pages_size",
-      "community": 3,
+      "community": 507,
       "norm_label": "pages_size"
     },
     {
@@ -79772,7 +79772,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_data_table_datatable",
-      "community": 3,
+      "community": 507,
       "norm_label": "datatable()"
     },
     {
@@ -79862,7 +79862,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_index",
-      "community": 3,
+      "community": 507,
       "norm_label": "index.tsx"
     },
     {
@@ -79872,7 +79872,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_ssr_filter_example_index_serverfilterdemo",
-      "community": 3,
+      "community": 507,
       "norm_label": "serverfilterdemo()"
     },
     {
@@ -81520,7 +81520,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_bulk_actions_bulkactionsbar",
-      "community": 91,
+      "community": 240,
       "norm_label": "./bulkactionsbar.svelte"
     },
     {
@@ -81530,7 +81530,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "chevron_down",
-      "community": 91,
+      "community": 240,
       "norm_label": "@lucide/svelte/icons/chevron-down"
     },
     {
@@ -81550,7 +81550,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "user_round",
-      "community": 91,
+      "community": 240,
       "norm_label": "@lucide/svelte/icons/user-round"
     },
     {
@@ -83307,7 +83307,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_comparison_comparisontable",
-      "community": 240,
+      "community": 342,
       "norm_label": "./comparisontable.svelte"
     },
     {
@@ -83318,7 +83318,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_comparison_featurelabel",
-      "community": 240,
+      "community": 342,
       "norm_label": "featurelabel.svelte"
     },
     {
@@ -83329,7 +83329,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_comparison_featurevaluecell",
-      "community": 240,
+      "community": 342,
       "norm_label": "featurevaluecell.svelte"
     },
     {
@@ -83339,7 +83339,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_comparison_comparison",
-      "community": 240,
+      "community": 342,
       "norm_label": "./comparison"
     },
     {
@@ -83349,7 +83349,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_comparison_comparisontabledemo",
-      "community": 240,
+      "community": 342,
       "norm_label": "comparisontabledemo.svelte"
     },
     {
@@ -83359,7 +83359,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_comparison_data",
-      "community": 240,
+      "community": 342,
       "norm_label": "./data"
     },
     {
@@ -83611,7 +83611,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_crm_employees_multi_columnmultiselect",
-      "community": 240,
+      "community": 199,
       "norm_label": "./columnmultiselect.svelte"
     },
     {
@@ -83622,7 +83622,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_crm_employees_multi_multiselectfilter",
-      "community": 240,
+      "community": 199,
       "norm_label": "multiselectfilter.svelte"
     },
     {
@@ -83663,7 +83663,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_crm_employees_multi_datatable",
-      "community": 11,
+      "community": 199,
       "norm_label": "datatable.svelte"
     },
     {
@@ -83673,7 +83673,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "src_components_svelte_crm_employees_multi_datatable_data",
-      "community": 11,
+      "community": 199,
       "norm_label": "data()"
     },
     {
@@ -83683,7 +83683,7 @@
       "source_location": "L78",
       "_origin": "ast",
       "id": "src_components_svelte_crm_employees_multi_datatable_columns",
-      "community": 11,
+      "community": 199,
       "norm_label": "columns()"
     },
     {
@@ -83693,7 +83693,7 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "src_components_svelte_crm_employees_multi_datatable_sorting",
-      "community": 11,
+      "community": 199,
       "norm_label": "sorting()"
     },
     {
@@ -83703,7 +83703,7 @@
       "source_location": "L106",
       "_origin": "ast",
       "id": "src_components_svelte_crm_employees_multi_datatable_globalfilter",
-      "community": 11,
+      "community": 199,
       "norm_label": "globalfilter()"
     },
     {
@@ -87459,7 +87459,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_filter_toolbar_daterangefilter",
-      "community": 342,
+      "community": 30,
       "norm_label": "./daterangefilter.svelte"
     },
     {
@@ -88328,7 +88328,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_inventory_allocation_batchdetail",
-      "community": 91,
+      "community": 220,
       "norm_label": "./batchdetail.svelte"
     },
     {
@@ -88338,7 +88338,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "wand_sparkles",
-      "community": 91,
+      "community": 220,
       "norm_label": "@lucide/svelte/icons/wand-sparkles"
     },
     {
@@ -88358,7 +88358,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_inventory_allocation_columns",
-      "community": 91,
+      "community": 220,
       "norm_label": "./columns"
     },
     {
@@ -88369,7 +88369,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_inventory_allocation_editablenumbercell",
-      "community": 91,
+      "community": 220,
       "norm_label": "editablenumbercell.svelte"
     },
     {
@@ -88379,7 +88379,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_inventory_allocation_formulas",
-      "community": 91,
+      "community": 220,
       "norm_label": "./formulas"
     },
     {
@@ -88399,7 +88399,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_inventory_allocation_inventoryallocationdemo",
-      "community": 91,
+      "community": 220,
       "norm_label": "inventoryallocationdemo.svelte"
     },
     {
@@ -88410,7 +88410,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_inventory_allocation_inventorytable",
-      "community": 11,
+      "community": 220,
       "norm_label": "inventorytable.svelte"
     },
     {
@@ -88420,7 +88420,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_components_svelte_inventory_allocation_inventorytable_sorting",
-      "community": 11,
+      "community": 220,
       "norm_label": "sorting()"
     },
     {
@@ -88430,7 +88430,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_components_svelte_inventory_allocation_inventorytable_expanded",
-      "community": 11,
+      "community": 220,
       "norm_label": "expanded()"
     },
     {
@@ -88460,7 +88460,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_inventory_allocation_statusbadge",
-      "community": 91,
+      "community": 220,
       "norm_label": "statusbadge.svelte"
     },
     {
@@ -89274,7 +89274,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_live_status_livestatustable",
-      "community": 91,
+      "community": 442,
       "norm_label": "./livestatustable.svelte"
     },
     {
@@ -89284,7 +89284,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_live_status_columns",
-      "community": 91,
+      "community": 442,
       "norm_label": "./columns"
     },
     {
@@ -89294,7 +89294,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_livestatustabledemo",
-      "community": 91,
+      "community": 442,
       "norm_label": "livestatustabledemo.svelte"
     },
     {
@@ -89314,7 +89314,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_live_status_statusindicator",
-      "community": 91,
+      "community": 442,
       "norm_label": "statusindicator.svelte"
     },
     {
@@ -89589,7 +89589,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_logs_highlight",
-      "community": 669,
+      "community": 91,
       "norm_label": "./highlight.svelte"
     },
     {
@@ -89808,7 +89808,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_logs_messagecell",
-      "community": 669,
+      "community": 91,
       "norm_label": "messagecell.svelte"
     },
     {
@@ -89828,7 +89828,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_logs_timecell",
-      "community": 669,
+      "community": 91,
       "norm_label": "timecell.svelte"
     },
     {
@@ -89838,7 +89838,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_logs_columns",
-      "community": 669,
+      "community": 91,
       "norm_label": "columns.ts"
     },
     {
@@ -89848,7 +89848,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_svelte_logs_columns_statustone",
-      "community": 669,
+      "community": 91,
       "norm_label": "statustone()"
     },
     {
@@ -89858,7 +89858,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_svelte_logs_columns_inlist",
-      "community": 669,
+      "community": 91,
       "norm_label": "inlist()"
     },
     {
@@ -89868,7 +89868,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_components_svelte_logs_columns_indaterange",
-      "community": 669,
+      "community": 91,
       "norm_label": "indaterange()"
     },
     {
@@ -89878,7 +89878,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_components_svelte_logs_columns_columns",
-      "community": 669,
+      "community": 91,
       "norm_label": "columns"
     },
     {
@@ -90078,7 +90078,7 @@
       "source_location": "L149",
       "_origin": "ast",
       "id": "src_components_svelte_logs_data_tostatusclass",
-      "community": 669,
+      "community": 91,
       "norm_label": "tostatusclass()"
     },
     {
@@ -90138,7 +90138,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_logs_date_range",
-      "community": 669,
+      "community": 91,
       "norm_label": "date-range.ts"
     },
     {
@@ -90148,7 +90148,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_svelte_logs_date_range_daterangevalue",
-      "community": 669,
+      "community": 91,
       "norm_label": "daterangevalue"
     },
     {
@@ -90158,7 +90158,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_svelte_logs_date_range_utcdaystart",
-      "community": 669,
+      "community": 91,
       "norm_label": "utcdaystart()"
     },
     {
@@ -90168,7 +90168,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_svelte_logs_date_range_calendardate",
-      "community": 669,
+      "community": 91,
       "norm_label": "calendardate()"
     },
     {
@@ -90178,7 +90178,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_components_svelte_logs_date_range_tocalendardate",
-      "community": 669,
+      "community": 91,
       "norm_label": "tocalendardate()"
     },
     {
@@ -90188,7 +90188,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_components_svelte_logs_date_range_fromcalendardate",
-      "community": 669,
+      "community": 91,
       "norm_label": "fromcalendardate()"
     },
     {
@@ -90392,7 +90392,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_mobile_cards_datatable",
-      "community": 240,
+      "community": 342,
       "norm_label": "./datatable.svelte"
     },
     {
@@ -90402,7 +90402,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_mobile_cards_mobilecardstabledemo",
-      "community": 240,
+      "community": 342,
       "norm_label": "mobilecardstabledemo.svelte"
     },
     {
@@ -90412,7 +90412,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_mobile_cards_columns",
-      "community": 240,
+      "community": 342,
       "norm_label": "./columns"
     },
     {
@@ -90423,7 +90423,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_mobile_cards_viewporttoggle",
-      "community": 240,
+      "community": 342,
       "norm_label": "viewporttoggle.svelte"
     },
     {
@@ -92361,7 +92361,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "grip_vertical",
-      "community": 11,
+      "community": 921,
       "norm_label": "@lucide/svelte/icons/grip-vertical"
     },
     {
@@ -92462,7 +92462,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_resizable_reorder_resizabletable",
-      "community": 240,
+      "community": 921,
       "norm_label": "./resizabletable.svelte"
     },
     {
@@ -92472,7 +92472,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "src_components_svelte_resizable_reorder_resizabletable_data",
-      "community": 240,
+      "community": 921,
       "norm_label": "data()"
     },
     {
@@ -92482,7 +92482,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_components_svelte_resizable_reorder_resizabletable_columns",
-      "community": 240,
+      "community": 921,
       "norm_label": "columns()"
     },
     {
@@ -92492,7 +92492,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_components_svelte_resizable_reorder_resizabletable_columnorder",
-      "community": 240,
+      "community": 921,
       "norm_label": "columnorder()"
     },
     {
@@ -92502,7 +92502,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "src_components_svelte_resizable_reorder_resizabletable_columnsizing",
-      "community": 240,
+      "community": 921,
       "norm_label": "columnsizing()"
     },
     {
@@ -92512,7 +92512,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_resizable_reorder_sortable",
-      "community": 240,
+      "community": 921,
       "norm_label": "./sortable"
     },
     {
@@ -92522,7 +92522,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_resizable_reorder_resizabletabledemo",
-      "community": 240,
+      "community": 921,
       "norm_label": "resizabletabledemo.svelte"
     },
     {
@@ -92532,7 +92532,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_resizable_reorder_columns",
-      "community": 240,
+      "community": 921,
       "norm_label": "./columns"
     },
     {
@@ -93899,7 +93899,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_split_detail_prioritylabel",
-      "community": 220,
+      "community": 240,
       "norm_label": "./prioritylabel.svelte"
     },
     {
@@ -93909,7 +93909,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_split_detail_data",
-      "community": 220,
+      "community": 240,
       "norm_label": "./data"
     },
     {
@@ -93919,7 +93919,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_split_detail_styles",
-      "community": 220,
+      "community": 240,
       "norm_label": "./styles"
     },
     {
@@ -93939,7 +93939,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_splitdetaildemo",
-      "community": 220,
+      "community": 240,
       "norm_label": "splitdetaildemo.svelte"
     },
     {
@@ -93949,7 +93949,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_split_detail_table",
-      "community": 220,
+      "community": 240,
       "norm_label": "./table"
     },
     {
@@ -93960,7 +93960,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_split_detail_ticketpanel",
-      "community": 220,
+      "community": 240,
       "norm_label": "ticketpanel.svelte"
     },
     {
@@ -93971,7 +93971,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_split_detail_tickettable",
-      "community": 220,
+      "community": 240,
       "norm_label": "tickettable.svelte"
     },
     {
@@ -93981,7 +93981,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_split_detail_tickets",
-      "community": 220,
+      "community": 240,
       "norm_label": "./tickets"
     },
     {
@@ -93991,7 +93991,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_statusbadge",
-      "community": 220,
+      "community": 240,
       "norm_label": "statusbadge.svelte"
     },
     {
@@ -94001,7 +94001,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_subjectcell",
-      "community": 220,
+      "community": 240,
       "norm_label": "subjectcell.svelte"
     },
     {
@@ -94021,7 +94021,7 @@
       "source_location": "L100",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_ticketpanel_onkeydown",
-      "community": 220,
+      "community": 240,
       "norm_label": "onkeydown()"
     },
     {
@@ -94031,7 +94031,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "send_horizontal",
-      "community": 220,
+      "community": 240,
       "norm_label": "@lucide/svelte/icons/send-horizontal"
     },
     {
@@ -94041,7 +94041,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_tickettable_openid",
-      "community": 220,
+      "community": 240,
       "norm_label": "openid"
     },
     {
@@ -94051,7 +94051,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_tickettable_pageindex",
-      "community": 220,
+      "community": 240,
       "norm_label": "pageindex"
     },
     {
@@ -94061,7 +94061,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_components_svelte_split_detail_tickettable_total",
-      "community": 220,
+      "community": 240,
       "norm_label": "total"
     },
     {
@@ -94071,7 +94071,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_split_detail_columns",
-      "community": 220,
+      "community": 240,
       "norm_label": "./columns"
     },
     {
@@ -95569,7 +95569,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_tree_reorder_treereorderdatatable",
-      "community": 11,
+      "community": 921,
       "norm_label": "./treereorderdatatable.svelte"
     },
     {
@@ -95579,7 +95579,7 @@
       "source_location": "L74",
       "_origin": "ast",
       "id": "src_components_svelte_tree_reorder_treereorderdatatable_expanded",
-      "community": 11,
+      "community": 921,
       "norm_label": "expanded()"
     },
     {
@@ -95589,7 +95589,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_tree_reorder_sortable",
-      "community": 11,
+      "community": 921,
       "norm_label": "./sortable"
     },
     {
@@ -95599,7 +95599,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_tree_reorder_treereorderdemo",
-      "community": 11,
+      "community": 921,
       "norm_label": "treereorderdemo.svelte"
     },
     {
@@ -95609,7 +95609,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_tree_reorder_columns",
-      "community": 11,
+      "community": 921,
       "norm_label": "./columns"
     },
     {
@@ -96243,7 +96243,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_tree_variants_thumbnailcell",
-      "community": 240,
+      "community": 202,
       "norm_label": "thumbnailcell.svelte"
     },
     {
@@ -96253,7 +96253,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "backpack",
-      "community": 240,
+      "community": 202,
       "norm_label": "@lucide/svelte/icons/backpack"
     },
     {
@@ -96263,7 +96263,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "camera",
-      "community": 240,
+      "community": 202,
       "norm_label": "@lucide/svelte/icons/camera"
     },
     {
@@ -96273,7 +96273,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "droplet",
-      "community": 240,
+      "community": 202,
       "norm_label": "@lucide/svelte/icons/droplet"
     },
     {
@@ -96283,7 +96283,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "headphones",
-      "community": 240,
+      "community": 202,
       "norm_label": "@lucide/svelte/icons/headphones"
     },
     {
@@ -96293,7 +96293,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "shirt",
-      "community": 240,
+      "community": 202,
       "norm_label": "@lucide/svelte/icons/shirt"
     },
     {
@@ -96303,7 +96303,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "watch",
-      "community": 240,
+      "community": 202,
       "norm_label": "@lucide/svelte/icons/watch"
     },
     {
@@ -99448,7 +99448,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_v9_inventory_allocation_batchdetail",
-      "community": 91,
+      "community": 220,
       "norm_label": "./batchdetail.svelte"
     },
     {
@@ -99458,7 +99458,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_inventory_allocation_columns",
-      "community": 11,
+      "community": 220,
       "norm_label": "./columns"
     },
     {
@@ -99469,7 +99469,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_v9_inventory_allocation_editablenumbercell",
-      "community": 91,
+      "community": 220,
       "norm_label": "editablenumbercell.svelte"
     },
     {
@@ -99479,7 +99479,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_inventory_allocation_formulas",
-      "community": 91,
+      "community": 220,
       "norm_label": "./formulas"
     },
     {
@@ -99499,7 +99499,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_inventory_allocation_inventoryallocationdemo",
-      "community": 11,
+      "community": 220,
       "norm_label": "inventoryallocationdemo.svelte"
     },
     {
@@ -99510,7 +99510,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_v9_inventory_allocation_inventorytable",
-      "community": 11,
+      "community": 220,
       "norm_label": "inventorytable.svelte"
     },
     {
@@ -99520,7 +99520,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_components_svelte_v9_inventory_allocation_inventorytable_sorting",
-      "community": 11,
+      "community": 220,
       "norm_label": "sorting()"
     },
     {
@@ -99530,7 +99530,7 @@
       "source_location": "L35",
       "_origin": "ast",
       "id": "src_components_svelte_v9_inventory_allocation_inventorytable_expanded",
-      "community": 11,
+      "community": 220,
       "norm_label": "expanded()"
     },
     {
@@ -99560,7 +99560,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_inventory_allocation_statusbadge",
-      "community": 91,
+      "community": 220,
       "norm_label": "statusbadge.svelte"
     },
     {
@@ -99871,7 +99871,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_latencycell",
-      "community": 91,
+      "community": 628,
       "norm_label": "latencycell.svelte"
     },
     {
@@ -99882,7 +99882,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_v9_live_status_livestatustable",
-      "community": 91,
+      "community": 628,
       "norm_label": "./livestatustable.svelte"
     },
     {
@@ -99892,7 +99892,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_live_status_columns",
-      "community": 91,
+      "community": 628,
       "norm_label": "./columns"
     },
     {
@@ -99902,7 +99902,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_livestatustabledemo",
-      "community": 91,
+      "community": 628,
       "norm_label": "livestatustabledemo.svelte"
     },
     {
@@ -99912,7 +99912,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_servicecell",
-      "community": 91,
+      "community": 628,
       "norm_label": "servicecell.svelte"
     },
     {
@@ -99922,7 +99922,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_statusindicator",
-      "community": 91,
+      "community": 628,
       "norm_label": "statusindicator.svelte"
     },
     {
@@ -99932,7 +99932,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_uptimecell",
-      "community": 91,
+      "community": 628,
       "norm_label": "uptimecell.svelte"
     },
     {
@@ -99942,7 +99942,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_columns",
-      "community": 91,
+      "community": 628,
       "norm_label": "columns.ts"
     },
     {
@@ -99952,7 +99952,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_columns_servicestatus",
-      "community": 91,
+      "community": 628,
       "norm_label": "servicestatus"
     },
     {
@@ -99962,7 +99962,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_columns_service",
-      "community": 91,
+      "community": 628,
       "norm_label": "service"
     },
     {
@@ -99972,7 +99972,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_svelte_v9_live_status_columns_columns",
-      "community": 91,
+      "community": 628,
       "norm_label": "columns"
     },
     {
@@ -100849,7 +100849,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_v9_mobile_cards_datatable",
-      "community": 30,
+      "community": 240,
       "norm_label": "./datatable.svelte"
     },
     {
@@ -100859,7 +100859,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_mobile_cards_mobilecardstabledemo",
-      "community": 30,
+      "community": 240,
       "norm_label": "mobilecardstabledemo.svelte"
     },
     {
@@ -100869,7 +100869,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_mobile_cards_columns",
-      "community": 30,
+      "community": 240,
       "norm_label": "./columns"
     },
     {
@@ -100880,7 +100880,7 @@
       "_origin": "ast",
       "source_location": "L1",
       "id": "src_components_svelte_v9_mobile_cards_viewporttoggle",
-      "community": 30,
+      "community": 240,
       "norm_label": "viewporttoggle.svelte"
     },
     {
@@ -102454,7 +102454,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_v9_tree_reorder_treereorderdatatable",
-      "community": 30,
+      "community": 921,
       "norm_label": "./treereorderdatatable.svelte"
     },
     {
@@ -102464,7 +102464,7 @@
       "source_location": "L71",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_reorder_treereorderdatatable_expanded",
-      "community": 30,
+      "community": 921,
       "norm_label": "expanded()"
     },
     {
@@ -102474,7 +102474,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_tree_reorder_sortable",
-      "community": 30,
+      "community": 921,
       "norm_label": "./sortable"
     },
     {
@@ -102484,7 +102484,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_reorder_treereorderdemo",
-      "community": 30,
+      "community": 921,
       "norm_label": "treereorderdemo.svelte"
     },
     {
@@ -102494,7 +102494,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_tree_reorder_columns",
-      "community": 30,
+      "community": 921,
       "norm_label": "./columns"
     },
     {
@@ -103038,7 +103038,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_namecell",
-      "community": 248,
+      "community": 202,
       "norm_label": "namecell.svelte"
     },
     {
@@ -103058,7 +103058,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_reservedcell",
-      "community": 248,
+      "community": 202,
       "norm_label": "reservedcell.svelte"
     },
     {
@@ -103068,7 +103068,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_selectcheckbox",
-      "community": 248,
+      "community": 202,
       "norm_label": "selectcheckbox.svelte"
     },
     {
@@ -103078,7 +103078,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_skucell",
-      "community": 248,
+      "community": 202,
       "norm_label": "skucell.svelte"
     },
     {
@@ -103088,7 +103088,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_stockcell",
-      "community": 248,
+      "community": 202,
       "norm_label": "stockcell.svelte"
     },
     {
@@ -103098,7 +103098,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_tree_variants_data",
-      "community": 248,
+      "community": 202,
       "norm_label": "./data"
     },
     {
@@ -103108,7 +103108,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_thumbnailcell",
-      "community": 240,
+      "community": 202,
       "norm_label": "thumbnailcell.svelte"
     },
     {
@@ -103118,7 +103118,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_updatedcell",
-      "community": 248,
+      "community": 202,
       "norm_label": "updatedcell.svelte"
     },
     {
@@ -103129,7 +103129,7 @@
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "id": "src_components_svelte_v9_tree_variants_variantstable",
-      "community": 248,
+      "community": 202,
       "norm_label": "./variantstable.svelte"
     },
     {
@@ -103139,7 +103139,7 @@
       "source_location": "L47",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_variantstable_expanded",
-      "community": 248,
+      "community": 202,
       "norm_label": "expanded()"
     },
     {
@@ -103149,7 +103149,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_variantstable_rowselection",
-      "community": 248,
+      "community": 202,
       "norm_label": "rowselection()"
     },
     {
@@ -103159,7 +103159,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_variantstabledemo",
-      "community": 248,
+      "community": 202,
       "norm_label": "variantstabledemo.svelte"
     },
     {
@@ -103169,7 +103169,7 @@
       "confidence": "EXTRACTED",
       "_origin": "ast",
       "id": "users_oussama_alya222_documents_side_shadcn_table_library_src_components_svelte_v9_tree_variants_columns",
-      "community": 248,
+      "community": 202,
       "norm_label": "./columns"
     },
     {
@@ -103179,7 +103179,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_columns",
-      "community": 248,
+      "community": 202,
       "norm_label": "columns.ts"
     },
     {
@@ -103189,7 +103189,7 @@
       "source_location": "L18",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_columns_columns",
-      "community": 248,
+      "community": 202,
       "norm_label": "columns"
     },
     {
@@ -103199,7 +103199,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_data",
-      "community": 248,
+      "community": 202,
       "norm_label": "data.ts"
     },
     {
@@ -103209,7 +103209,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_data_stockstatus",
-      "community": 248,
+      "community": 202,
       "norm_label": "stockstatus"
     },
     {
@@ -103219,7 +103219,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_data_productkind",
-      "community": 248,
+      "community": 202,
       "norm_label": "productkind"
     },
     {
@@ -103229,7 +103229,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_data_product",
-      "community": 248,
+      "community": 202,
       "norm_label": "product"
     },
     {
@@ -103239,7 +103239,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_svelte_v9_tree_variants_data_products",
-      "community": 248,
+      "community": 202,
       "norm_label": "products"
     },
     {
@@ -107400,7 +107400,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_async_actions_data_table",
-      "community": 409,
+      "community": 2,
       "norm_label": "data-table.tsx"
     },
     {
@@ -107410,7 +107410,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_components_v9_async_actions_data_table_statusstyle",
-      "community": 409,
+      "community": 2,
       "norm_label": "statusstyle"
     },
     {
@@ -107420,7 +107420,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_components_v9_async_actions_data_table_asyncactionstableprops",
-      "community": 409,
+      "community": 815,
       "norm_label": "asyncactionstableprops"
     },
     {
@@ -107430,7 +107430,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_components_v9_async_actions_data_table_asyncactionstable",
-      "community": 409,
+      "community": 815,
       "norm_label": "asyncactionstable()"
     },
     {
@@ -107440,7 +107440,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_async_actions_data",
-      "community": 409,
+      "community": 815,
       "norm_label": "data.ts"
     },
     {
@@ -107450,7 +107450,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_async_actions_data_syncstatus",
-      "community": 409,
+      "community": 815,
       "norm_label": "syncstatus"
     },
     {
@@ -107460,7 +107460,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "src_components_v9_async_actions_data_source",
-      "community": 409,
+      "community": 815,
       "norm_label": "source"
     },
     {
@@ -107470,7 +107470,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_v9_async_actions_data_initialsources",
-      "community": 409,
+      "community": 815,
       "norm_label": "initialsources"
     },
     {
@@ -107480,7 +107480,7 @@
       "source_location": "L62",
       "_origin": "ast",
       "id": "src_components_v9_async_actions_data_formatlastsynced",
-      "community": 409,
+      "community": 815,
       "norm_label": "formatlastsynced()"
     },
     {
@@ -107490,7 +107490,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_async_actions_index",
-      "community": 409,
+      "community": 815,
       "norm_label": "index.tsx"
     },
     {
@@ -108680,7 +108680,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_editable_editable_table_page",
-      "community": 815,
+      "community": 253,
       "norm_label": "editable-table-page.tsx"
     },
     {
@@ -108690,7 +108690,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_v9_editable_editable_table_page_files",
-      "community": 815,
+      "community": 253,
       "norm_label": "files"
     },
     {
@@ -108700,7 +108700,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_components_v9_editable_editable_table_page_sveltefiles",
-      "community": 815,
+      "community": 253,
       "norm_label": "sveltefiles"
     },
     {
@@ -108710,7 +108710,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "src_components_v9_editable_editable_table_page_sveltedeps",
-      "community": 815,
+      "community": 253,
       "norm_label": "sveltedeps"
     },
     {
@@ -108720,7 +108720,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "src_components_v9_editable_editable_table_page_steps",
-      "community": 815,
+      "community": 253,
       "norm_label": "steps"
     },
     {
@@ -108730,7 +108730,7 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "src_components_v9_editable_editable_table_page_editabletablepage",
-      "community": 815,
+      "community": 253,
       "norm_label": "editabletablepage()"
     },
     {
@@ -109290,7 +109290,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_export_selected_export_selected_page",
-      "community": 238,
+      "community": 117,
       "norm_label": "export-selected-page.tsx"
     },
     {
@@ -109300,7 +109300,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_components_v9_export_selected_export_selected_page_files",
-      "community": 238,
+      "community": 117,
       "norm_label": "files"
     },
     {
@@ -109310,7 +109310,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_components_v9_export_selected_export_selected_page_sveltefiles",
-      "community": 238,
+      "community": 117,
       "norm_label": "sveltefiles"
     },
     {
@@ -109320,7 +109320,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "src_components_v9_export_selected_export_selected_page_sveltedeps",
-      "community": 238,
+      "community": 117,
       "norm_label": "sveltedeps"
     },
     {
@@ -109330,7 +109330,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "src_components_v9_export_selected_export_selected_page_steps",
-      "community": 238,
+      "community": 117,
       "norm_label": "steps"
     },
     {
@@ -109340,7 +109340,7 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "src_components_v9_export_selected_export_selected_page_exportselectedpage",
-      "community": 238,
+      "community": 117,
       "norm_label": "exportselectedpage()"
     },
     {
@@ -109850,7 +109850,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_filter_toolbar_filter_toolbar_page",
-      "community": 628,
+      "community": 117,
       "norm_label": "filter-toolbar-page.tsx"
     },
     {
@@ -109860,7 +109860,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_components_v9_filter_toolbar_filter_toolbar_page_files",
-      "community": 628,
+      "community": 117,
       "norm_label": "files"
     },
     {
@@ -109870,7 +109870,7 @@
       "source_location": "L70",
       "_origin": "ast",
       "id": "src_components_v9_filter_toolbar_filter_toolbar_page_sveltefiles",
-      "community": 628,
+      "community": 117,
       "norm_label": "sveltefiles"
     },
     {
@@ -109880,7 +109880,7 @@
       "source_location": "L129",
       "_origin": "ast",
       "id": "src_components_v9_filter_toolbar_filter_toolbar_page_sveltedeps",
-      "community": 628,
+      "community": 117,
       "norm_label": "sveltedeps"
     },
     {
@@ -109890,7 +109890,7 @@
       "source_location": "L145",
       "_origin": "ast",
       "id": "src_components_v9_filter_toolbar_filter_toolbar_page_steps",
-      "community": 628,
+      "community": 117,
       "norm_label": "steps"
     },
     {
@@ -109900,7 +109900,7 @@
       "source_location": "L218",
       "_origin": "ast",
       "id": "src_components_v9_filter_toolbar_filter_toolbar_page_filtertoolbarpage",
-      "community": 628,
+      "community": 117,
       "norm_label": "filtertoolbarpage()"
     },
     {
@@ -110960,7 +110960,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_inventory_allocation_data_table",
-      "community": 120,
+      "community": 2,
       "norm_label": "data-table.tsx"
     },
     {
@@ -111200,7 +111200,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_kpi_kpi_table_page",
-      "community": 507,
+      "community": 497,
       "norm_label": "kpi-table-page.tsx"
     },
     {
@@ -111210,7 +111210,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_v9_kpi_kpi_table_page_files",
-      "community": 507,
+      "community": 497,
       "norm_label": "files"
     },
     {
@@ -111220,7 +111220,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_components_v9_kpi_kpi_table_page_sveltefiles",
-      "community": 507,
+      "community": 497,
       "norm_label": "sveltefiles"
     },
     {
@@ -111230,7 +111230,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "src_components_v9_kpi_kpi_table_page_sveltedeps",
-      "community": 507,
+      "community": 497,
       "norm_label": "sveltedeps"
     },
     {
@@ -111240,7 +111240,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "src_components_v9_kpi_kpi_table_page_steps",
-      "community": 507,
+      "community": 497,
       "norm_label": "steps"
     },
     {
@@ -111250,7 +111250,7 @@
       "source_location": "L138",
       "_origin": "ast",
       "id": "src_components_v9_kpi_kpi_table_page_kpitablepage",
-      "community": 507,
+      "community": 497,
       "norm_label": "kpitablepage()"
     },
     {
@@ -112440,7 +112440,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_columns",
-      "community": 409,
+      "community": 248,
       "norm_label": "columns.tsx"
     },
     {
@@ -112450,7 +112450,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_columns_orderitem",
-      "community": 409,
+      "community": 248,
       "norm_label": "orderitem"
     },
     {
@@ -112460,7 +112460,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_columns_order",
-      "community": 409,
+      "community": 248,
       "norm_label": "order"
     },
     {
@@ -112470,7 +112470,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_columns_currency",
-      "community": 409,
+      "community": 248,
       "norm_label": "currency()"
     },
     {
@@ -112480,7 +112480,7 @@
       "source_location": "L26",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_columns_statusstyle",
-      "community": 409,
+      "community": 248,
       "norm_label": "statusstyle"
     },
     {
@@ -112490,7 +112490,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_columns_statuspill",
-      "community": 409,
+      "community": 248,
       "norm_label": "statuspill()"
     },
     {
@@ -112500,7 +112500,7 @@
       "source_location": "L42",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_columns_columns",
-      "community": 409,
+      "community": 248,
       "norm_label": "columns"
     },
     {
@@ -112510,7 +112510,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_data_table",
-      "community": 409,
+      "community": 248,
       "norm_label": "data-table.tsx"
     },
     {
@@ -112520,7 +112520,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_data_table_masterdetailtableprops",
-      "community": 409,
+      "community": 248,
       "norm_label": "masterdetailtableprops"
     },
     {
@@ -112530,7 +112530,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_data_table_masterdetailtable",
-      "community": 409,
+      "community": 248,
       "norm_label": "masterdetailtable()"
     },
     {
@@ -112540,7 +112540,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_index",
-      "community": 409,
+      "community": 248,
       "norm_label": "index.tsx"
     },
     {
@@ -112550,7 +112550,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_index_data",
-      "community": 409,
+      "community": 248,
       "norm_label": "data"
     },
     {
@@ -112630,7 +112630,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_order_detail",
-      "community": 2,
+      "community": 248,
       "norm_label": "order-detail.tsx"
     },
     {
@@ -112640,7 +112640,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_v9_master_detail_order_detail_orderdetail",
-      "community": 409,
+      "community": 248,
       "norm_label": "orderdetail()"
     },
     {
@@ -112940,7 +112940,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_pivot_data_table",
-      "community": 409,
+      "community": 2,
       "norm_label": "data-table.tsx"
     },
     {
@@ -112950,7 +112950,7 @@
       "source_location": "L31",
       "_origin": "ast",
       "id": "src_components_v9_pivot_data_table_dimensions",
-      "community": 409,
+      "community": 2,
       "norm_label": "dimensions"
     },
     {
@@ -112960,7 +112960,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_components_v9_pivot_data_table_aggregations",
-      "community": 409,
+      "community": 2,
       "norm_label": "aggregations"
     },
     {
@@ -114110,7 +114110,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_spreadsheet_spreadsheet_page",
-      "community": 497,
+      "community": 924,
       "norm_label": "spreadsheet-page.tsx"
     },
     {
@@ -114120,7 +114120,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_v9_spreadsheet_spreadsheet_page_files",
-      "community": 497,
+      "community": 924,
       "norm_label": "files"
     },
     {
@@ -114130,7 +114130,7 @@
       "source_location": "L25",
       "_origin": "ast",
       "id": "src_components_v9_spreadsheet_spreadsheet_page_sveltefiles",
-      "community": 497,
+      "community": 924,
       "norm_label": "sveltefiles"
     },
     {
@@ -114140,7 +114140,7 @@
       "source_location": "L48",
       "_origin": "ast",
       "id": "src_components_v9_spreadsheet_spreadsheet_page_sveltedeps",
-      "community": 497,
+      "community": 924,
       "norm_label": "sveltedeps"
     },
     {
@@ -114150,7 +114150,7 @@
       "source_location": "L54",
       "_origin": "ast",
       "id": "src_components_v9_spreadsheet_spreadsheet_page_steps",
-      "community": 497,
+      "community": 924,
       "norm_label": "steps"
     },
     {
@@ -114160,7 +114160,7 @@
       "source_location": "L116",
       "_origin": "ast",
       "id": "src_components_v9_spreadsheet_spreadsheet_page_spreadsheetpage",
-      "community": 497,
+      "community": 924,
       "norm_label": "spreadsheetpage()"
     },
     {
@@ -114820,7 +114820,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_toolbar_filter_toolbar_filter_table_page",
-      "community": 238,
+      "community": 940,
       "norm_label": "toolbar-filter-table-page.tsx"
     },
     {
@@ -114830,7 +114830,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_v9_toolbar_filter_toolbar_filter_table_page_files",
-      "community": 238,
+      "community": 940,
       "norm_label": "files"
     },
     {
@@ -114840,7 +114840,7 @@
       "source_location": "L20",
       "_origin": "ast",
       "id": "src_components_v9_toolbar_filter_toolbar_filter_table_page_sveltefiles",
-      "community": 238,
+      "community": 940,
       "norm_label": "sveltefiles"
     },
     {
@@ -114850,7 +114850,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "src_components_v9_toolbar_filter_toolbar_filter_table_page_sveltedeps",
-      "community": 238,
+      "community": 940,
       "norm_label": "sveltedeps"
     },
     {
@@ -114860,7 +114860,7 @@
       "source_location": "L45",
       "_origin": "ast",
       "id": "src_components_v9_toolbar_filter_toolbar_filter_table_page_steps",
-      "community": 238,
+      "community": 940,
       "norm_label": "steps"
     },
     {
@@ -114870,7 +114870,7 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "src_components_v9_toolbar_filter_toolbar_filter_table_page_toolbarfiltertablepage",
-      "community": 238,
+      "community": 940,
       "norm_label": "toolbarfiltertablepage()"
     },
     {
@@ -115020,7 +115020,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_v9_tree_reorder_tree_reorder_page",
-      "community": 924,
+      "community": 238,
       "norm_label": "tree-reorder-page.tsx"
     },
     {
@@ -115030,7 +115030,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_components_v9_tree_reorder_tree_reorder_page_files",
-      "community": 924,
+      "community": 238,
       "norm_label": "files"
     },
     {
@@ -115040,7 +115040,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_v9_tree_reorder_tree_reorder_page_sveltefiles",
-      "community": 924,
+      "community": 238,
       "norm_label": "sveltefiles"
     },
     {
@@ -115050,7 +115050,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "src_components_v9_tree_reorder_tree_reorder_page_sveltedeps",
-      "community": 924,
+      "community": 238,
       "norm_label": "sveltedeps"
     },
     {
@@ -115060,7 +115060,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_components_v9_tree_reorder_tree_reorder_page_steps",
-      "community": 924,
+      "community": 238,
       "norm_label": "steps"
     },
     {
@@ -115070,7 +115070,7 @@
       "source_location": "L112",
       "_origin": "ast",
       "id": "src_components_v9_tree_reorder_tree_reorder_page_treereorderpage",
-      "community": 924,
+      "community": 238,
       "norm_label": "treereorderpage()"
     },
     {
@@ -116640,7 +116640,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_rangebar",
-      "community": 189,
+      "community": 207,
       "norm_label": "rangebar.vue"
     },
     {
@@ -116650,7 +116650,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_rangebar_props",
-      "community": 189,
+      "community": 207,
       "norm_label": "props"
     },
     {
@@ -116660,7 +116660,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_rangebar_geometry",
-      "community": 189,
+      "community": 207,
       "norm_label": "geometry"
     },
     {
@@ -116670,7 +116670,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_rangebar_kind",
-      "community": 189,
+      "community": 207,
       "norm_label": "kind"
     },
     {
@@ -116820,7 +116820,7 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_anomalies_formatchange",
-      "community": 189,
+      "community": 207,
       "norm_label": "formatchange()"
     },
     {
@@ -116850,7 +116850,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_columns",
-      "community": 189,
+      "community": 207,
       "norm_label": "columns.ts"
     },
     {
@@ -116860,7 +116860,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_columns_getmeta",
-      "community": 189,
+      "community": 207,
       "norm_label": "getmeta()"
     },
     {
@@ -116870,7 +116870,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_columns_icons",
-      "community": 189,
+      "community": 207,
       "norm_label": "icons"
     },
     {
@@ -116920,7 +116920,7 @@
       "source_location": "L12",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_data_metric",
-      "community": 189,
+      "community": 207,
       "norm_label": "metric"
     },
     {
@@ -117050,7 +117050,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_styles",
-      "community": 189,
+      "community": 207,
       "norm_label": "styles.ts"
     },
     {
@@ -117060,7 +117060,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_styles_kindstyle",
-      "community": 189,
+      "community": 207,
       "norm_label": "kindstyle"
     },
     {
@@ -117070,7 +117070,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_vue_anomaly_investigation_styles_anomalymeta",
-      "community": 189,
+      "community": 207,
       "norm_label": "anomalymeta"
     },
     {
@@ -130680,7 +130680,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_vue_reorder_reorderabletable",
-      "community": 2,
+      "community": 941,
       "norm_label": "reorderabletable.vue"
     },
     {
@@ -130690,7 +130690,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_components_vue_reorder_reorderabletable_props",
-      "community": 2,
+      "community": 941,
       "norm_label": "props"
     },
     {
@@ -130700,7 +130700,7 @@
       "source_location": "L27",
       "_origin": "ast",
       "id": "src_components_vue_reorder_reorderabletable_data",
-      "community": 2,
+      "community": 941,
       "norm_label": "data"
     },
     {
@@ -130710,7 +130710,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_components_vue_reorder_reorderabletable_sorting",
-      "community": 2,
+      "community": 941,
       "norm_label": "sorting"
     },
     {
@@ -130720,7 +130720,7 @@
       "source_location": "L30",
       "_origin": "ast",
       "id": "src_components_vue_reorder_reorderabletable_dataids",
-      "community": 2,
+      "community": 941,
       "norm_label": "dataids"
     },
     {
@@ -130730,7 +130730,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_components_vue_reorder_reorderabletable_table",
-      "community": 2,
+      "community": 941,
       "norm_label": "table"
     },
     {
@@ -130740,7 +130740,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_components_vue_reorder_reorderabletable_arraymove",
-      "community": 2,
+      "community": 941,
       "norm_label": "arraymove()"
     },
     {
@@ -130750,7 +130750,7 @@
       "source_location": "L63",
       "_origin": "ast",
       "id": "src_components_vue_reorder_reorderabletable_customupdate",
-      "community": 2,
+      "community": 941,
       "norm_label": "customupdate()"
     },
     {
@@ -136080,7 +136080,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_lib_table_v9_features",
-      "community": 409,
+      "community": 2,
       "norm_label": "table-v9-features.ts"
     },
     {
@@ -137530,7 +137530,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_bulk_actions_table",
-      "community": 117,
+      "community": 669,
       "norm_label": "bulk-actions-table.tsx"
     },
     {
@@ -137540,7 +137540,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_routes_bulk_actions_table_route",
-      "community": 117,
+      "community": 669,
       "norm_label": "route"
     },
     {
@@ -137700,7 +137700,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_conditional_formatting_table",
-      "community": 253,
+      "community": 238,
       "norm_label": "conditional-formatting-table.tsx"
     },
     {
@@ -137710,7 +137710,7 @@
       "source_location": "L23",
       "_origin": "ast",
       "id": "src_routes_conditional_formatting_table_files",
-      "community": 253,
+      "community": 238,
       "norm_label": "files"
     },
     {
@@ -137720,7 +137720,7 @@
       "source_location": "L39",
       "_origin": "ast",
       "id": "src_routes_conditional_formatting_table_vuefiles",
-      "community": 253,
+      "community": 238,
       "norm_label": "vuefiles"
     },
     {
@@ -137730,7 +137730,7 @@
       "source_location": "L58",
       "_origin": "ast",
       "id": "src_routes_conditional_formatting_table_vuedeps",
-      "community": 253,
+      "community": 238,
       "norm_label": "vuedeps"
     },
     {
@@ -137740,7 +137740,7 @@
       "source_location": "L64",
       "_origin": "ast",
       "id": "src_routes_conditional_formatting_table_sveltefiles",
-      "community": 253,
+      "community": 238,
       "norm_label": "sveltefiles"
     },
     {
@@ -137750,7 +137750,7 @@
       "source_location": "L95",
       "_origin": "ast",
       "id": "src_routes_conditional_formatting_table_sveltedeps",
-      "community": 253,
+      "community": 238,
       "norm_label": "sveltedeps"
     },
     {
@@ -137760,7 +137760,7 @@
       "source_location": "L101",
       "_origin": "ast",
       "id": "src_routes_conditional_formatting_table_steps",
-      "community": 253,
+      "community": 238,
       "norm_label": "steps"
     },
     {
@@ -137770,7 +137770,7 @@
       "source_location": "L164",
       "_origin": "ast",
       "id": "src_routes_conditional_formatting_table_route",
-      "community": 253,
+      "community": 238,
       "norm_label": "route"
     },
     {
@@ -137780,7 +137780,7 @@
       "source_location": "L211",
       "_origin": "ast",
       "id": "src_routes_conditional_formatting_table_conditionalformattingtablepage",
-      "community": 253,
+      "community": 238,
       "norm_label": "conditionalformattingtablepage()"
     },
     {
@@ -137830,7 +137830,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_data_table",
-      "community": 117,
+      "community": 238,
       "norm_label": "data-table.tsx"
     },
     {
@@ -137840,7 +137840,7 @@
       "source_location": "L22",
       "_origin": "ast",
       "id": "src_routes_data_table_route",
-      "community": 117,
+      "community": 238,
       "norm_label": "route"
     },
     {
@@ -137850,7 +137850,7 @@
       "source_location": "L66",
       "_origin": "ast",
       "id": "src_routes_data_table_files",
-      "community": 117,
+      "community": 238,
       "norm_label": "files"
     },
     {
@@ -137860,7 +137860,7 @@
       "source_location": "L76",
       "_origin": "ast",
       "id": "src_routes_data_table_vuefiles",
-      "community": 117,
+      "community": 238,
       "norm_label": "vuefiles"
     },
     {
@@ -137870,7 +137870,7 @@
       "source_location": "L92",
       "_origin": "ast",
       "id": "src_routes_data_table_vuedeps",
-      "community": 117,
+      "community": 238,
       "norm_label": "vuedeps"
     },
     {
@@ -137880,7 +137880,7 @@
       "source_location": "L97",
       "_origin": "ast",
       "id": "src_routes_data_table_sveltefiles",
-      "community": 117,
+      "community": 238,
       "norm_label": "sveltefiles"
     },
     {
@@ -137890,7 +137890,7 @@
       "source_location": "L120",
       "_origin": "ast",
       "id": "src_routes_data_table_sveltedeps",
-      "community": 117,
+      "community": 238,
       "norm_label": "sveltedeps"
     },
     {
@@ -137900,7 +137900,7 @@
       "source_location": "L126",
       "_origin": "ast",
       "id": "src_routes_data_table_steps",
-      "community": 117,
+      "community": 238,
       "norm_label": "steps"
     },
     {
@@ -137910,7 +137910,7 @@
       "source_location": "L195",
       "_origin": "ast",
       "id": "src_routes_data_table_home",
-      "community": 117,
+      "community": 238,
       "norm_label": "home()"
     },
     {
@@ -138240,7 +138240,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_inventory_allocation_table",
-      "community": 497,
+      "community": 238,
       "norm_label": "inventory-allocation-table.tsx"
     },
     {
@@ -138250,7 +138250,7 @@
       "source_location": "L32",
       "_origin": "ast",
       "id": "src_routes_inventory_allocation_table_files",
-      "community": 497,
+      "community": 238,
       "norm_label": "files"
     },
     {
@@ -138260,7 +138260,7 @@
       "source_location": "L56",
       "_origin": "ast",
       "id": "src_routes_inventory_allocation_table_vuefiles",
-      "community": 497,
+      "community": 238,
       "norm_label": "vuefiles"
     },
     {
@@ -138270,7 +138270,7 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "src_routes_inventory_allocation_table_vuedeps",
-      "community": 497,
+      "community": 238,
       "norm_label": "vuedeps"
     },
     {
@@ -138280,7 +138280,7 @@
       "source_location": "L89",
       "_origin": "ast",
       "id": "src_routes_inventory_allocation_table_sveltefiles",
-      "community": 497,
+      "community": 238,
       "norm_label": "sveltefiles"
     },
     {
@@ -138290,7 +138290,7 @@
       "source_location": "L140",
       "_origin": "ast",
       "id": "src_routes_inventory_allocation_table_sveltedeps",
-      "community": 497,
+      "community": 238,
       "norm_label": "sveltedeps"
     },
     {
@@ -138300,7 +138300,7 @@
       "source_location": "L146",
       "_origin": "ast",
       "id": "src_routes_inventory_allocation_table_steps",
-      "community": 497,
+      "community": 238,
       "norm_label": "steps"
     },
     {
@@ -138310,7 +138310,7 @@
       "source_location": "L216",
       "_origin": "ast",
       "id": "src_routes_inventory_allocation_table_route",
-      "community": 497,
+      "community": 238,
       "norm_label": "route"
     },
     {
@@ -138320,7 +138320,7 @@
       "source_location": "L263",
       "_origin": "ast",
       "id": "src_routes_inventory_allocation_table_inventoryallocationtablepage",
-      "community": 497,
+      "community": 238,
       "norm_label": "inventoryallocationtablepage()"
     },
     {
@@ -138690,7 +138690,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_production_dashboard_table",
-      "community": 238,
+      "community": 117,
       "norm_label": "production-dashboard-table.tsx"
     },
     {
@@ -138700,7 +138700,7 @@
       "source_location": "L29",
       "_origin": "ast",
       "id": "src_routes_production_dashboard_table_files",
-      "community": 238,
+      "community": 117,
       "norm_label": "files"
     },
     {
@@ -138710,7 +138710,7 @@
       "source_location": "L50",
       "_origin": "ast",
       "id": "src_routes_production_dashboard_table_vuefiles",
-      "community": 238,
+      "community": 117,
       "norm_label": "vuefiles"
     },
     {
@@ -138720,7 +138720,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "src_routes_production_dashboard_table_vuedeps",
-      "community": 238,
+      "community": 117,
       "norm_label": "vuedeps"
     },
     {
@@ -138730,7 +138730,7 @@
       "source_location": "L83",
       "_origin": "ast",
       "id": "src_routes_production_dashboard_table_sveltefiles",
-      "community": 238,
+      "community": 117,
       "norm_label": "sveltefiles"
     },
     {
@@ -138740,7 +138740,7 @@
       "source_location": "L122",
       "_origin": "ast",
       "id": "src_routes_production_dashboard_table_sveltedeps",
-      "community": 238,
+      "community": 117,
       "norm_label": "sveltedeps"
     },
     {
@@ -138750,7 +138750,7 @@
       "source_location": "L128",
       "_origin": "ast",
       "id": "src_routes_production_dashboard_table_steps",
-      "community": 238,
+      "community": 117,
       "norm_label": "steps"
     },
     {
@@ -138760,7 +138760,7 @@
       "source_location": "L174",
       "_origin": "ast",
       "id": "src_routes_production_dashboard_table_route",
-      "community": 238,
+      "community": 117,
       "norm_label": "route"
     },
     {
@@ -138770,7 +138770,7 @@
       "source_location": "L221",
       "_origin": "ast",
       "id": "src_routes_production_dashboard_table_productiondashboardtablepage",
-      "community": 238,
+      "community": 117,
       "norm_label": "productiondashboardtablepage()"
     },
     {
@@ -138950,7 +138950,7 @@
       "source_location": "L5",
       "_origin": "ast",
       "id": "src_routes_server_filter_route",
-      "community": 3,
+      "community": 507,
       "norm_label": "route"
     },
     {
@@ -139450,7 +139450,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_v9_editable_table",
-      "community": 815,
+      "community": 253,
       "norm_label": "editable-table.ts"
     },
     {
@@ -139460,7 +139460,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_routes_v9_editable_table_route",
-      "community": 815,
+      "community": 253,
       "norm_label": "route"
     },
     {
@@ -139490,7 +139490,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_v9_export_selected_table",
-      "community": 238,
+      "community": 117,
       "norm_label": "export-selected-table.tsx"
     },
     {
@@ -139500,7 +139500,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_routes_v9_export_selected_table_route",
-      "community": 238,
+      "community": 117,
       "norm_label": "route"
     },
     {
@@ -139530,7 +139530,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_v9_filter_toolbar_table",
-      "community": 628,
+      "community": 117,
       "norm_label": "filter-toolbar-table.ts"
     },
     {
@@ -139540,7 +139540,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_routes_v9_filter_toolbar_table_route",
-      "community": 628,
+      "community": 117,
       "norm_label": "route"
     },
     {
@@ -139700,7 +139700,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_v9_kpi_table",
-      "community": 507,
+      "community": 497,
       "norm_label": "kpi-table.ts"
     },
     {
@@ -139710,7 +139710,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_routes_v9_kpi_table_route",
-      "community": 507,
+      "community": 497,
       "norm_label": "route"
     },
     {
@@ -139850,7 +139850,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_v9_params_filter_table",
-      "community": 238,
+      "community": 497,
       "norm_label": "params-filter-table.tsx"
     },
     {
@@ -139860,7 +139860,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_routes_v9_params_filter_table_files",
-      "community": 238,
+      "community": 497,
       "norm_label": "files"
     },
     {
@@ -139870,7 +139870,7 @@
       "source_location": "L34",
       "_origin": "ast",
       "id": "src_routes_v9_params_filter_table_sveltefiles",
-      "community": 238,
+      "community": 497,
       "norm_label": "sveltefiles"
     },
     {
@@ -139880,7 +139880,7 @@
       "source_location": "L53",
       "_origin": "ast",
       "id": "src_routes_v9_params_filter_table_sveltedeps",
-      "community": 238,
+      "community": 497,
       "norm_label": "sveltedeps"
     },
     {
@@ -139890,7 +139890,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "src_routes_v9_params_filter_table_steps",
-      "community": 238,
+      "community": 497,
       "norm_label": "steps"
     },
     {
@@ -139900,7 +139900,7 @@
       "source_location": "L136",
       "_origin": "ast",
       "id": "src_routes_v9_params_filter_table_route",
-      "community": 238,
+      "community": 497,
       "norm_label": "route"
     },
     {
@@ -139910,7 +139910,7 @@
       "source_location": "L187",
       "_origin": "ast",
       "id": "src_routes_v9_params_filter_table_paramsfiltertablepage",
-      "community": 238,
+      "community": 497,
       "norm_label": "paramsfiltertablepage()"
     },
     {
@@ -140110,7 +140110,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_v9_spreadsheet_table",
-      "community": 497,
+      "community": 924,
       "norm_label": "spreadsheet-table.ts"
     },
     {
@@ -140120,7 +140120,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_routes_v9_spreadsheet_table_route",
-      "community": 497,
+      "community": 924,
       "norm_label": "route"
     },
     {
@@ -140130,7 +140130,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_v9_toolbar_filter_table",
-      "community": 238,
+      "community": 940,
       "norm_label": "toolbar-filter-table.ts"
     },
     {
@@ -140140,7 +140140,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_routes_v9_toolbar_filter_table_route",
-      "community": 238,
+      "community": 940,
       "norm_label": "route"
     },
     {
@@ -140150,7 +140150,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_routes_v9_tree_reorder",
-      "community": 924,
+      "community": 238,
       "norm_label": "tree-reorder.ts"
     },
     {
@@ -140160,7 +140160,7 @@
       "source_location": "L4",
       "_origin": "ast",
       "id": "src_routes_v9_tree_reorder_route",
-      "community": 924,
+      "community": 238,
       "norm_label": "route"
     },
     {
@@ -141167,7 +141167,7 @@
       "label": "choose()",
       "file_type": "code",
       "source_file": "src/test/storybook-page.test.tsx",
-      "source_location": "L31",
+      "source_location": "L32",
       "_origin": "ast",
       "id": "src_test_storybook_page_test_choose",
       "community": 497,
@@ -141177,7 +141177,7 @@
       "label": "shown()",
       "file_type": "code",
       "source_file": "src/test/storybook-page.test.tsx",
-      "source_location": "L34",
+      "source_location": "L35",
       "_origin": "ast",
       "id": "src_test_storybook_page_test_shown",
       "community": 497,
@@ -294903,7 +294903,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/storybook/storybook-page.tsx",
-      "source_location": "L341",
+      "source_location": "L348",
       "weight": 1.0,
       "source": "src_components_storybook_storybook_page_storybookpage",
       "target": "src_components_storybook_storybook_page_docspath",
@@ -416413,7 +416413,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/test/storybook-page.test.tsx",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "source": "src_test_storybook_page_test",
       "target": "src_test_storybook_page_test_choose",
@@ -416423,7 +416423,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/test/storybook-page.test.tsx",
-      "source_location": "L34",
+      "source_location": "L35",
       "weight": 1.0,
       "source": "src_test_storybook_page_test",
       "target": "src_test_storybook_page_test_shown",
@@ -419971,5 +419971,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "240f5d3ecf460588c938b925045065694e0beec4"
+  "built_at_commit": "ae7d3ecab5aec6c923ecb3f148c2384bdb0f92e5"
 }

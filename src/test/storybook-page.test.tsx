@@ -9,6 +9,7 @@ import {
   StorybookPage,
   sampleStory,
   sampleSvelteStory,
+  sampleVueStory,
   tablesWithoutStory,
 } from '#/components/storybook/storybook-page.tsx'
 
@@ -159,6 +160,13 @@ describe('StorybookPage', () => {
       readFileSync('public/r/stories/data-table-story-svelte.json', 'utf8'),
     )
     expect(sampleSvelteStory).toBe(published.files[0].content)
+  })
+
+  it('shows exactly the Vue story the registry publishes', () => {
+    const published = JSON.parse(
+      readFileSync('public/r/stories/data-table-story-vue.json', 'utf8'),
+    )
+    expect(sampleVueStory).toBe(published.files[0].content)
   })
 
   it('lists the tables without a story, linked to their docs', () => {

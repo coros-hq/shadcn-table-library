@@ -10335,13 +10335,13 @@
     "semantic_hash": ""
   },
   "skills/shad-table/references/catalog.json": {
-    "mtime": 1797866329.3882072,
-    "ast_hash": "205e8d687ef16ccddc4d16094b6bc580",
+    "mtime": 1797887602.943576,
+    "ast_hash": "226c1e128cd55322452f8876913a5ad7",
     "semantic_hash": ""
   },
   "skills/shad-table/tags.json": {
-    "mtime": 1797112783.5803812,
-    "ast_hash": "1b2c1194bda22527c4826c7f7cbd34fe",
+    "mtime": 1797887602.9128635,
+    "ast_hash": "8ed67033c486020f04cf0b20633702c5",
     "semantic_hash": ""
   },
   "skills/shad-table/SKILL.md": {
@@ -10355,8 +10355,8 @@
     "semantic_hash": ""
   },
   "skills/shad-table/references/catalog.md": {
-    "mtime": 1797866329.3885744,
-    "ast_hash": "2d54a7ffb62dcf884a6aa28aea600ae6",
+    "mtime": 1797887602.9440544,
+    "ast_hash": "1995fa69121dfd7de88812d6e39604d1",
     "semantic_hash": ""
   },
   "skills/shad-table/references/decision-guide.md": {
@@ -10775,8 +10775,8 @@
     "semantic_hash": ""
   },
   "src/components/storybook/storybook-page.tsx": {
-    "mtime": 1797885936.1942418,
-    "ast_hash": "ff775c41c2a71d42b05af61434045aa9",
+    "mtime": 1797930072.802765,
+    "ast_hash": "169d30d4377c9b24f75f83efc4ce3ecb",
     "semantic_hash": ""
   },
   "src/routes/storybook.ts": {
@@ -10790,8 +10790,8 @@
     "semantic_hash": ""
   },
   "src/test/storybook-page.test.tsx": {
-    "mtime": 1797780188.8862755,
-    "ast_hash": "77f64fc465e66f9cfe3e11fc7dc15322",
+    "mtime": 1797930072.8031192,
+    "ast_hash": "bf9607b4d6c400cf7536966312f51910",
     "semantic_hash": ""
   },
   "scripts/story-docs.mjs": {

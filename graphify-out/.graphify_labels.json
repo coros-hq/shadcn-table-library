@@ -938,5 +938,7 @@
   "936": "DataTable",
   "937": "record-svelte-cli-demo.sh",
   "938": "project.d.mts",
-  "939": "registry.d.mts"
+  "939": "registry.d.mts",
+  "940": "toolbar-filter-table-page.tsx",
+  "941": "ReorderableTable.vue"
 }

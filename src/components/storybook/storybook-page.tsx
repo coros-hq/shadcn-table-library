@@ -55,7 +55,7 @@ export const Empty: StoryObj<typeof meta> = { args: { data: [] } }`
 const commands = [
   {
     command: 'npx shad-table add <table…>',
-    does: 'Installs the tables with the shadcn CLI (the v8 or v9 build, from your package.json), then asks about Storybook.',
+    does: 'Installs the tables with the shadcn, shadcn-svelte or shadcn-vue CLI (the v8 or v9 build from your package.json; Vue is v8 only), then asks about Storybook.',
   },
   {
     command: 'npx shad-table storybook init',
@@ -231,6 +231,12 @@ export function StorybookPage() {
             props for its Controls and docs page. <code>storybook init</code>{' '}
             runs Storybook&apos;s own Vue or Nuxt setup.
           </p>
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            On Nuxt 4, <code>shadcn-vue</code> currently writes{' '}
+            <code>lib/value-updater.ts</code> and{' '}
+            <code>components/tables/</code> to the project root. Move both into{' '}
+            <code>app/</code> so the <code>@/</code> imports resolve.
+          </p>
           <CodeBlock
             filename="data-table.stories.ts"
             language="ts"
@@ -305,8 +311,9 @@ export function StorybookPage() {
             Without the CLI
           </h2>
           <p className="max-w-2xl text-sm text-muted-foreground">
-            Each story is a registry item too, one per table for both the v8 and
-            v9 builds. Install the table first: the story imports its demo.
+            Each story is a registry item too, one per table and framework; in
+            React and Svelte it serves both the v8 and v9 builds. Install the
+            table first: the story imports its demo.
           </p>
           <CodeBlock
             filename="terminal"

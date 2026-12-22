@@ -1,6 +1,6 @@
 {
   "$comment": "Hand-maintained capability tags for every registry item. scripts/build-skill-catalog.mjs merges these with registry.json into references/catalog.{json,md} and fails if an item is missing here. Vocabulary: dataShape = flat | tree | grouped | matrix | time-series | ledger; dataSource = client | server | query | live; interactions from the list in references/decision-guide.md.",
-  "ref": "269be1d1414b38fcf82b3f3febc613f422803354",
+  "ref": "ae7d3ecab5aec6c923ecb3f148c2384bdb0f92e5",
   "categories": {
     "basics": "Basics",
     "server": "Server data",
